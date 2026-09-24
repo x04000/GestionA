@@ -1,24 +1,24 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
 
-window.addEventListener('beforeinstallprompt', (event) => {
-  event.preventDefault()
-  window.gestionaInstallPrompt = event
-  window.dispatchEvent(new Event('gestiona-install-prompt-ready'))
-})
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  window.gestionaInstallPrompt = event;
+  window.dispatchEvent(new Event("gestiona-install-prompt-ready"));
+});
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
   </StrictMode>,
-)
+);
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((error) => {
-      console.error('No se pudo activar el modo offline', error)
-    })
-  })
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((error) => {
+      console.error("No se pudo activar el modo offline", error);
+    });
+  });
 }
