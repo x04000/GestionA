@@ -6,12 +6,13 @@ import { Label } from "../../ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../../ui/dialog"
 import { subscriptionCatalog } from "./catalog"
+import BrandLogo from "./brand-logo"
 
 const today = () => new Date().toISOString().slice(0, 10)
-const initialForm = { name: "", price: "", currency: "EUR", cycle: "monthly", nextCharge: today(), color: "#6366f1", category: "Otra", notes: "", icon: "custom" }
+const initialForm = { name: "", price: "", currency: "EUR", cycle: "monthly", customInterval: 2, customUnit: "months", nextCharge: today(), color: "#6366f1", category: "Otra", notes: "", icon: "custom" }
 
 function fromTemplate(template) {
-  return { ...initialForm, name: template.name === "Personalizada" ? "" : template.name, color: template.color, category: template.category, icon: template.id }
+  return { ...initialForm, name: template.name === "Personalizada" ? "" : template.name, color: template.color, category: template.category, icon: template.id, logo: template.logo }
 }
 
 export default function SubscriptionDialog({ open, onOpenChange, onSave, subscription }) {
@@ -23,7 +24,7 @@ export default function SubscriptionDialog({ open, onOpenChange, onSave, subscri
   const handleOpenChange = (nextOpen) => {
     if (nextOpen) {
       setStep(subscription ? "details" : "catalog")
-      setForm(subscription ?? initialForm)
+      setForm(subscription ? { ...initialForm, ...subscription, price: String(subscription.price) } : { ...initialForm })
       setError("")
       setQuery("")
     }
@@ -68,8 +69,8 @@ export default function SubscriptionDialog({ open, onOpenChange, onSave, subscri
             <div className="grid max-h-[50vh] grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">
               {templates.map((template) => {
                 const Icon = template.icon
-                return <button key={template.id} type="button" onClick={() => chooseTemplate(template)} className="flex min-h-24 flex-col items-start justify-between rounded-xl border p-3 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <span className="flex size-9 items-center justify-center rounded-xl text-white" style={{ backgroundColor: template.color }}><Icon className="size-5" /></span>
+                return <button key={template.id} type="button" onClick={() => chooseTemplate(template)} className="flex min-h-24 flex-col items-start justify-between rounded-xl border p-3 text-left transition-colors hover:-translate-y-0.5 hover:bg-accent hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  {template.domain ? <BrandLogo subscription={template} className="size-9" /> : template.logo ? <img src={template.logo} alt="" className="size-9 rounded-xl" /> : <span className="flex size-9 items-center justify-center rounded-xl text-white" style={{ backgroundColor: template.color }}><Icon className="size-5" /></span>}
                   <span className="text-sm font-medium">{template.name}</span>
                 </button>
               })}
@@ -92,8 +93,9 @@ export default function SubscriptionDialog({ open, onOpenChange, onSave, subscri
             }} />{form.image && <img src={form.image} alt="Vista previa del logo" className="size-12 rounded-lg object-cover" />}</div>}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-2"><Label htmlFor="subscription-price">Precio</Label><div className="flex gap-2"><Input id="subscription-price" type="number" min="0.01" step="0.01" inputMode="decimal" placeholder="9,99" value={form.price} onChange={(event) => update("price", event.target.value)} required /><Select value={form.currency} onValueChange={(value) => update("currency", value)}><SelectTrigger className="w-24"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="EUR">EUR €</SelectItem><SelectItem value="USD">USD $</SelectItem><SelectItem value="GBP">GBP £</SelectItem></SelectContent></Select></div></div>
-              <div className="grid gap-2"><Label>Periodicidad</Label><Select value={form.cycle} onValueChange={(value) => update("cycle", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="weekly">Semanal</SelectItem><SelectItem value="monthly">Mensual</SelectItem><SelectItem value="yearly">Anual</SelectItem></SelectContent></Select></div>
+              <div className="grid gap-2"><Label>Periodicidad</Label><Select value={form.cycle} onValueChange={(value) => update("cycle", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="weekly">Semanal</SelectItem><SelectItem value="monthly">Mensual</SelectItem><SelectItem value="quarterly">Cada 3 meses</SelectItem><SelectItem value="semiannual">Cada 6 meses</SelectItem><SelectItem value="yearly">Anual</SelectItem><SelectItem value="custom">Personalizado</SelectItem></SelectContent></Select></div>
             </div>
+            {form.cycle === "custom" && <div className="grid gap-2"><Label>Repetir cada</Label><div className="flex gap-2"><Input type="number" min="1" max="120" value={form.customInterval ?? 2} onChange={(event) => update("customInterval", Number(event.target.value))} aria-label="Intervalo personalizado" /><Select value={form.customUnit ?? "months"} onValueChange={(value) => update("customUnit", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="weeks">Semanas</SelectItem><SelectItem value="months">Meses</SelectItem><SelectItem value="years">Años</SelectItem></SelectContent></Select></div></div>}
             <div className="grid gap-2"><Label htmlFor="subscription-date" className="gap-2"><CalendarDays className="size-4" /> Próximo cobro</Label><Input id="subscription-date" type="date" value={form.nextCharge} onChange={(event) => update("nextCharge", event.target.value)} required /></div>
             <div className="grid gap-2"><Label htmlFor="subscription-notes">Notas <span className="font-normal text-muted-foreground">(opcional)</span></Label><Input id="subscription-notes" placeholder="Por ejemplo, cuenta familiar" value={form.notes} onChange={(event) => update("notes", event.target.value)} /></div>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

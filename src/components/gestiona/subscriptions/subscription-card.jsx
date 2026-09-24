@@ -4,18 +4,17 @@ import { Button } from "../../ui/button"
 import { Badge } from "../../ui/badge"
 import { Card } from "../../ui/card"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../../ui/dropdown-menu"
-import { cycleLabels, subscriptionCatalog } from "./catalog"
+import { cycleLabels } from "./catalog"
 import { formatDate, formatMoney } from "./format"
+import BrandLogo from "./brand-logo"
 
 export default function SubscriptionCard({ subscription, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false)
-  const catalogItem = subscriptionCatalog.find((item) => item.id === subscription.icon)
-  const Icon = catalogItem?.icon
 
   return (
     <Card className="gap-4 p-5 transition-shadow hover:shadow-md">
       <div className="flex items-start gap-3">
-        {subscription.image ? <img src={subscription.image} alt="" className="size-11 shrink-0 rounded-xl object-cover" /> : <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-white" style={{ backgroundColor: subscription.color }}>{Icon ? <Icon className="size-5" /> : <span className="font-semibold">{subscription.name.slice(0, 1).toUpperCase()}</span>}</span>}
+        <BrandLogo subscription={subscription} />
         <div className="min-w-0 flex-1"><h3 className="truncate font-heading font-semibold">{subscription.name}</h3><p className="mt-0.5 truncate text-xs text-muted-foreground">{subscription.category || "Personalizada"}</p></div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={`Opciones de ${subscription.name}`}><MoreHorizontal /></Button></DropdownMenuTrigger>

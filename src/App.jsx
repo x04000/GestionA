@@ -62,7 +62,7 @@ function App() {
 				</div>)}
 
 				{authed && (
-					<GestionASidebar encryptionKey={encryptionKey} onLogout={() => { setEncryptionKey(null); setAuthed(false) }} />
+					<GestionASidebar encryptionKey={encryptionKey} onKeyChanged={setEncryptionKey} onLogout={() => { setEncryptionKey(null); setAuthed(false) }} />
 				)}
 
 				{!authed && <DarkModeButton />}

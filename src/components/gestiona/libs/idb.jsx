@@ -133,3 +133,34 @@ export async function getEncryptedObjects(storeName, key) {
     }
     return values;
 }
+
+export async function replacePinAndReencryptData(oldKey, newPin) {
+    const subscriptions = await getEncryptedObjects('objetos', oldKey);
+    const newSalt = crypto.getRandomValues(new Uint8Array(16));
+    const newKey = await deriveKey(newPin, newSalt);
+    const newVerifier = await encrypt({ purpose: 'gestiona-pin-check-v1' }, newKey);
+    const encryptedSubscriptions = await Promise.all(subscriptions.map(async (subscription) => ({
+        id: subscription.id,
+        encrypted: true,
+        ...(await encrypt(subscription, newKey)),
+    })));
+
+    const db = await getDb();
+    const transaction = db.transaction(['priv', 'objetos'], 'readwrite');
+    const privateStore = transaction.objectStore('priv');
+    const objectStore = transaction.objectStore('objetos');
+    for (const record of await objectStore.getAll()) {
+        if (record.encrypted) await objectStore.delete(record.id);
+    }
+    for (const record of encryptedSubscriptions) await objectStore.put(record);
+    await privateStore.put({
+        id: 'pin', version: 2, salt: encode(newSalt), verifier: newVerifier,
+        createdAt: new Date().toISOString(),
+    });
+    await transaction.done;
+    return newKey;
+}
+
+export async function deleteEncryptedObject(storeName, id) {
+    return deleteObject(storeName, id);
+}
