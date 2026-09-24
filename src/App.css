@@ -1,0 +1,33 @@
+.center{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 1rem;
+    position: relative;
+}
+
+.center img {
+    display: block;
+    max-width: 220px;
+    height: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.DarkModeButton {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+}
+
+.loginLogo {
+    margin-top: -18%;
+    margin-bottom: 12%;
+}

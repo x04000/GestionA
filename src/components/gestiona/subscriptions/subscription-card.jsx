@@ -1,0 +1,30 @@
+import { useState } from "react"
+import { CalendarClock, MoreHorizontal, Pencil, Trash2 } from "lucide-react"
+import { Button } from "../../ui/button"
+import { Badge } from "../../ui/badge"
+import { Card } from "../../ui/card"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../../ui/dropdown-menu"
+import { cycleLabels, subscriptionCatalog } from "./catalog"
+import { formatDate, formatMoney } from "./format"
+
+export default function SubscriptionCard({ subscription, onEdit, onDelete }) {
+  const [confirming, setConfirming] = useState(false)
+  const catalogItem = subscriptionCatalog.find((item) => item.id === subscription.icon)
+  const Icon = catalogItem?.icon
+
+  return (
+    <Card className="gap-4 p-5 transition-shadow hover:shadow-md">
+      <div className="flex items-start gap-3">
+        {subscription.image ? <img src={subscription.image} alt="" className="size-11 shrink-0 rounded-xl object-cover" /> : <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-white" style={{ backgroundColor: subscription.color }}>{Icon ? <Icon className="size-5" /> : <span className="font-semibold">{subscription.name.slice(0, 1).toUpperCase()}</span>}</span>}
+        <div className="min-w-0 flex-1"><h3 className="truncate font-heading font-semibold">{subscription.name}</h3><p className="mt-0.5 truncate text-xs text-muted-foreground">{subscription.category || "Personalizada"}</p></div>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={`Opciones de ${subscription.name}`}><MoreHorizontal /></Button></DropdownMenuTrigger>
+          <DropdownMenuContent align="end"><DropdownMenuItem onClick={() => onEdit(subscription)}><Pencil />Editar</DropdownMenuItem><DropdownMenuItem variant="destructive" onClick={() => setConfirming(true)}><Trash2 />Eliminar</DropdownMenuItem></DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <div className="flex items-end justify-between gap-2"><div><p className="font-heading text-2xl font-semibold tabular-nums">{formatMoney(subscription.price, subscription.currency)}</p><p className="text-xs text-muted-foreground">{cycleLabels[subscription.cycle] ?? "Mensual"}</p></div><Badge variant="muted" className="gap-1.5 font-normal"><CalendarClock className="size-3.5" />{formatDate(subscription.nextCharge)}</Badge></div>
+      {subscription.notes && <p className="truncate border-t pt-3 text-xs text-muted-foreground">{subscription.notes}</p>}
+      {confirming && <div className="flex items-center justify-between gap-2 rounded-lg bg-destructive/5 p-3"><span className="text-xs">¿Eliminar esta suscripción?</span><div className="flex gap-1"><Button size="sm" variant="ghost" onClick={() => setConfirming(false)}>No</Button><Button size="sm" variant="destructive" onClick={() => onDelete(subscription.id)}>Eliminar</Button></div></div>}
+    </Card>
+  )
+}

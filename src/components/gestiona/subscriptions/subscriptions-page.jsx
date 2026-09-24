@@ -1,0 +1,92 @@
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { Plus, Search, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react"
+import { Button } from "../../ui/button"
+import { Input } from "../../ui/input"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select"
+import { saveEncryptedObject, getEncryptedObjects, deleteObject } from "../libs/idb"
+import SubscriptionDialog from "./subscription-dialog"
+import SubscriptionCard from "./subscription-card"
+import SubscriptionSummary from "./subscription-summary"
+
+export default function SubscriptionsPage({ encryptionKey }) {
+  const [subscriptions, setSubscriptions] = useState([])
+  const [query, setQuery] = useState("")
+  const [filter, setFilter] = useState("all")
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [editing, setEditing] = useState(null)
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState(true)
+
+  const load = useCallback(async () => {
+    if (!encryptionKey) return
+    try {
+      setSubscriptions(await getEncryptedObjects("objetos", encryptionKey))
+      setError("")
+    } catch (cause) {
+      console.error("No se pudieron descifrar las suscripciones", cause)
+      setError("No se pudieron leer las suscripciones cifradas.")
+    } finally {
+      setLoading(false)
+    }
+  }, [encryptionKey])
+
+  useEffect(() => {
+    let cancelled = false
+    const loadSubscriptions = async () => {
+      if (!encryptionKey) return
+      try {
+        const values = await getEncryptedObjects("objetos", encryptionKey)
+        if (!cancelled) { setSubscriptions(values); setError(""); setLoading(false) }
+      } catch (cause) {
+        console.error("No se pudieron descifrar las suscripciones", cause)
+        if (!cancelled) { setError("No se pudieron leer las suscripciones cifradas."); setLoading(false) }
+      }
+    }
+    loadSubscriptions()
+    return () => { cancelled = true }
+  }, [encryptionKey])
+
+  const visibleSubscriptions = useMemo(() => subscriptions
+    .filter((subscription) => subscription.name.toLowerCase().includes(query.toLowerCase()))
+    .filter((subscription) => filter === "all" || subscription.cycle === filter)
+    .sort((a, b) => a.nextCharge.localeCompare(b.nextCharge)), [subscriptions, query, filter])
+
+  const save = async (subscription) => {
+    await saveEncryptedObject("objetos", subscription, encryptionKey)
+    await load()
+  }
+
+  const remove = async (id) => {
+    try {
+      await deleteObject("objetos", id)
+      await load()
+    } catch (cause) {
+      console.error("No se pudo eliminar la suscripción", cause)
+      setError("No se pudo eliminar la suscripción.")
+    }
+  }
+
+  const openCreate = () => { setEditing(null); setDialogOpen(true) }
+  const openEdit = (subscription) => { setEditing(subscription); setDialogOpen(true) }
+
+  return (
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-7 p-5 md:p-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div><p className="text-sm text-muted-foreground">Todo lo que se renueva, en un mismo sitio.</p><h2 className="mt-1 font-heading text-2xl font-semibold tracking-tight">Mis suscripciones</h2></div>
+        <Button onClick={openCreate} className="gap-2"><Plus className="size-4" /> Añadir suscripción</Button>
+      </div>
+
+      <SubscriptionSummary subscriptions={subscriptions} />
+
+      <section className="flex flex-col gap-4" aria-labelledby="subscriptions-heading">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 id="subscriptions-heading" className="font-heading text-lg font-semibold">Tus servicios</h3><p className="text-sm text-muted-foreground">{subscriptions.length} {subscriptions.length === 1 ? "suscripción activa" : "suscripciones activas"}</p></div><div className="flex w-full gap-2 sm:w-auto"><div className="relative min-w-0 flex-1 sm:w-56"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input className="pl-9" placeholder="Buscar…" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Buscar suscripciones" /></div><Select value={filter} onValueChange={setFilter}><SelectTrigger className="w-36"><SlidersHorizontal className="size-4" /><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Todas</SelectItem><SelectItem value="monthly">Mensuales</SelectItem><SelectItem value="weekly">Semanales</SelectItem><SelectItem value="yearly">Anuales</SelectItem></SelectContent></Select></div></div>
+
+        {error && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
+        {loading ? <div className="rounded-xl border p-10 text-center text-sm text-muted-foreground">Cargando datos cifrados…</div> : visibleSubscriptions.length ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{visibleSubscriptions.map((subscription) => <SubscriptionCard key={subscription.id} subscription={subscription} onEdit={openEdit} onDelete={remove} />)}</div> : <div className="flex flex-col items-center rounded-2xl border border-dashed bg-card px-6 py-12 text-center"><span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Sparkles className="size-6" /></span><h4 className="font-heading font-semibold">{query || filter !== "all" ? "No hay resultados" : "Aún no tienes suscripciones"}</h4><p className="mt-1 max-w-sm text-sm text-muted-foreground">{query || filter !== "all" ? "Prueba a cambiar la búsqueda o el filtro." : "Añade Netflix, Spotify u otro servicio y controla cuándo renueva."}</p>{!query && filter === "all" && <Button className="mt-5 gap-2" variant="outline" onClick={openCreate}><Plus className="size-4" />Añadir primera suscripción</Button>}</div>}
+      </section>
+
+      <div className="flex items-start gap-2 rounded-xl border bg-muted/30 p-4 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" /><p>Tu información se cifra en este dispositivo con AES-GCM. La clave se deriva de tu PIN y no se guarda en el almacenamiento.</p></div>
+      <SubscriptionDialog open={dialogOpen} onOpenChange={setDialogOpen} onSave={save} subscription={editing} />
+    </main>
+  )
+}
