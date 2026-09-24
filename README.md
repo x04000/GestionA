@@ -1,19 +1,23 @@
-# React + Vite
+# GestionA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación PWA para gestionar suscripciones y tickets con almacenamiento local cifrado.
 
-Currently, two official plugins are available:
+## Sincronización opcional con Google Drive
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+La sincronización usa OAuth para subir una copia cifrada de la bóveda al espacio privado de GestionA en Drive (`appDataFolder`). Google no recibe el PIN ni los datos sin cifrar. Cada dispositivo que se vincule debe usar la misma bóveda y su PIN. Si Drive contiene otra bóveda, GestionA pide el PIN de esa copia y confirma antes de reemplazar los datos locales.
 
-## React Compiler
+Para habilitarla:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+1. En Google Cloud, configura la pantalla de consentimiento, crea un cliente OAuth de tipo aplicación web y habilita Google Drive API. Usa ese mismo cliente en todos los dispositivos y despliegues de GestionA.
+2. Añade los orígenes de desarrollo y producción de la aplicación a los orígenes JavaScript autorizados del cliente OAuth.
+3. En cada instalación nueva de GestionA, abre **Ajustes**, pega el ID de cliente y guárdalo antes de conectar Drive. El ID se almacena cifrado en IndexedDB y luego viaja dentro de la bóveda sincronizada.
+4. Conecta Drive desde **Ajustes**.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+La app sincroniza cambios cuando recupera internet mientras la sesión autorizada siga activa. Por seguridad, el token OAuth solo se conserva en memoria: después de recargar la app o cuando Google lo caduque, hay que volver a autorizar Drive. Si caduca mientras se está offline, los cambios siguen en IndexedDB y se subirán al volver a autorizar.
 
-## Expanding the ESLint configuration
+## Desarrollo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm install
+npm run dev
+```

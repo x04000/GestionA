@@ -11,6 +11,8 @@ import SubscriptionCard from "./subscription-card"
 import SubscriptionSummary from "./subscription-summary"
 import SpendingChart from "./spending-chart"
 
+const isSubscription = (item) => !["charge", "ticket", "ticket-category", "payment-method"].includes(item.recordType) && typeof item.name === "string" && Number.isFinite(Number(item.price)) && typeof item.nextCharge === "string"
+
 export default function SubscriptionsPage({ encryptionKey }) {
   const [subscriptions, setSubscriptions] = useState([])
   const [query, setQuery] = useState("")
@@ -20,6 +22,7 @@ export default function SubscriptionsPage({ encryptionKey }) {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(true)
   const [historyVersion, setHistoryVersion] = useState(0)
+  const [paymentMethods, setPaymentMethods] = useState([])
 
   useEffect(() => {
     let cancelled = false
@@ -27,14 +30,15 @@ export default function SubscriptionsPage({ encryptionKey }) {
       if (!encryptionKey) return
       try {
         const values = await getEncryptedObjects("objetos", encryptionKey)
-        if (!cancelled) { setSubscriptions(values.filter((item) => item.recordType !== "charge")); setError(""); setLoading(false) }
+        if (!cancelled) { setSubscriptions(values.filter(isSubscription)); setPaymentMethods(values.filter((item) => item.recordType === "payment-method")); setError(""); setLoading(false) }
       } catch (cause) {
         console.error("No se pudieron descifrar las suscripciones", cause)
         if (!cancelled) { setError("No se pudieron leer las suscripciones cifradas."); setLoading(false) }
       }
     }
     loadSubscriptions()
-    return () => { cancelled = true }
+    window.addEventListener("gestiona-vault-updated", loadSubscriptions)
+    return () => { cancelled = true; window.removeEventListener("gestiona-vault-updated", loadSubscriptions) }
   }, [encryptionKey])
 
   const visibleSubscriptions = useMemo(() => subscriptions
@@ -43,8 +47,9 @@ export default function SubscriptionsPage({ encryptionKey }) {
     .sort((a, b) => a.nextCharge.localeCompare(b.nextCharge)), [subscriptions, query, filter])
 
   const refresh = async () => {
-    const values = (await getEncryptedObjects("objetos", encryptionKey)).filter((item) => item.recordType !== "charge")
-    setSubscriptions(values)
+    const values = await getEncryptedObjects("objetos", encryptionKey)
+    setSubscriptions(values.filter(isSubscription))
+    setPaymentMethods(values.filter((item) => item.recordType === "payment-method"))
   }
   const save = async (subscription) => {
     const savedSubscription = { ...subscription, createdAt: subscription.createdAt ?? new Date().toISOString() }
@@ -55,7 +60,7 @@ export default function SubscriptionsPage({ encryptionKey }) {
     for (const chargeDate of occurrences.filter((date) => date <= today)) {
       const date = chargeDate.toISOString().slice(0, 10)
       const id = `charge:${savedSubscription.id}:${date}`
-      if (!existing.some((record) => record.id === id)) await saveEncryptedObject("objetos", { id, recordType: "charge", subscriptionId: savedSubscription.id, subscriptionName: savedSubscription.name, amount: savedSubscription.price, currency: savedSubscription.currency, date, status: "estimated" }, encryptionKey)
+      if (!existing.some((record) => record.id === id)) await saveEncryptedObject("objetos", { id, recordType: "charge", subscriptionId: savedSubscription.id, subscriptionName: savedSubscription.name, paymentMethodId: savedSubscription.paymentMethodId || null, amount: savedSubscription.price, currency: savedSubscription.currency, date, status: "estimated" }, encryptionKey)
     }
     await refresh()
     setHistoryVersion((version) => version + 1)
@@ -64,8 +69,8 @@ export default function SubscriptionsPage({ encryptionKey }) {
   const remove = async (id) => {
     try {
       const all = await getEncryptedObjects("objetos", encryptionKey)
-      await deleteEncryptedObject("objetos", id)
-      await Promise.all(all.filter((item) => item.recordType === "charge" && item.subscriptionId === id && new Date(`${item.date}T12:00:00`) > new Date()).map((item) => deleteEncryptedObject("objetos", item.id)))
+      await deleteEncryptedObject("objetos", id, encryptionKey)
+      await Promise.all(all.filter((item) => item.recordType === "charge" && item.subscriptionId === id && new Date(`${item.date}T12:00:00`) > new Date()).map((item) => deleteEncryptedObject("objetos", item.id, encryptionKey)))
       await refresh()
       setHistoryVersion((version) => version + 1)
     }
@@ -84,6 +89,6 @@ export default function SubscriptionsPage({ encryptionKey }) {
       {loading ? <div className="rounded-xl border p-10 text-center text-sm text-muted-foreground">Cargando datos cifrados…</div> : visibleSubscriptions.length ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{visibleSubscriptions.map((subscription) => <SubscriptionCard key={subscription.id} subscription={subscription} onEdit={openEdit} onDelete={remove} />)}</div> : <div className="flex flex-col items-center rounded-2xl border border-dashed bg-card px-6 py-12 text-center"><span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Sparkles className="size-6" /></span><h4 className="font-heading font-semibold">{query || filter !== "all" ? "No hay resultados" : "Aún no tienes suscripciones"}</h4><p className="mt-1 max-w-sm text-sm text-muted-foreground">{query || filter !== "all" ? "Prueba a cambiar la búsqueda o el filtro." : "Añade Netflix, Spotify u otro servicio y controla cuándo renueva."}</p>{!query && filter === "all" && <Button className="mt-5 gap-2" variant="outline" onClick={openCreate}><Plus className="size-4" />Añadir primera suscripción</Button>}</div>}
     </section>
     <div className="flex items-start gap-2 rounded-xl border bg-muted/30 p-4 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" /><p>Tu información se cifra en este dispositivo con AES-GCM. La clave se deriva de tu PIN y no se guarda en el almacenamiento.</p></div>
-    <SubscriptionDialog open={dialogOpen} onOpenChange={setDialogOpen} onSave={save} subscription={editing} />
+    <SubscriptionDialog open={dialogOpen} onOpenChange={setDialogOpen} onSave={save} subscription={editing} paymentMethods={paymentMethods} />
   </main>
 }

@@ -16,7 +16,7 @@ function fromWorld({ x, y }) {
   return { lon: wrappedX / worldSize * 360 - 180, lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * clampedY / worldSize))) * 180 / Math.PI }
 }
 
-export default function StoreMapPicker({ location, onChange }) {
+export default function StoreMapPicker({ location, onChange = () => {}, interactive = true }) {
   const [center, setCenter] = useState(() => location)
   const [size, setSize] = useState({ width: 560, height: 220 })
   const [dragged, setDragged] = useState(false)
@@ -73,10 +73,10 @@ export default function StoreMapPicker({ location, onChange }) {
   }
 
   return <div className="overflow-hidden rounded-xl border">
-    {center ? <div ref={mapRef} className={`relative h-56 w-full overflow-hidden bg-muted ${dragged ? "cursor-grabbing" : "cursor-crosshair"}`} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={() => { pointerRef.current = null }}>
+    {center ? <div ref={mapRef} className={`relative h-56 w-full overflow-hidden bg-muted ${interactive ? dragged ? "cursor-grabbing" : "cursor-crosshair" : "cursor-default"}`} onPointerDown={interactive ? pointerDown : undefined} onPointerMove={interactive ? pointerMove : undefined} onPointerUp={interactive ? pointerUp : undefined} onPointerCancel={() => { pointerRef.current = null }}>
       {tiles.map((tile) => <img key={tile.key} src={tile.src} alt="" draggable="false" referrerPolicy="strict-origin-when-cross-origin" className="pointer-events-none absolute max-w-none select-none" style={{ left: tile.left, top: tile.top, width: TILE, height: TILE }} />)}
       <span className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-full text-primary drop-shadow"><MapPin className="size-9 fill-primary/20" /></span>
-      <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-md bg-background/90 px-2 py-1 text-xs shadow">Arrastra el mapa y toca para fijar la tienda</span>
+      {interactive && <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-md bg-background/90 px-2 py-1 text-xs shadow">Arrastra el mapa y toca para fijar la tienda</span>}
     </div> : <div className="flex h-32 items-center justify-center bg-muted/30 px-6 text-center text-sm text-muted-foreground">Pulsa «Mi ubicación» para centrar el mapa. Después puedes moverlo hasta la tienda.</div>}
     <div className="flex items-center justify-between gap-2 bg-muted/40 px-3 py-2 text-xs text-muted-foreground"><span>© OpenStreetMap contributors</span>{location && <span>{location.lat.toFixed(5)}, {location.lon.toFixed(5)}</span>}</div>
   </div>

@@ -15,7 +15,7 @@ function fromTemplate(template) {
   return { ...initialForm, name: template.name === "Personalizada" ? "" : template.name, color: template.color, category: template.category, icon: template.id, logo: template.logo }
 }
 
-export default function SubscriptionDialog({ open, onOpenChange, onSave, subscription }) {
+export default function SubscriptionDialog({ open, onOpenChange, onSave, subscription, paymentMethods = [] }) {
   const [step, setStep] = useState("catalog")
   const [form, setForm] = useState(initialForm)
   const [query, setQuery] = useState("")
@@ -97,6 +97,7 @@ export default function SubscriptionDialog({ open, onOpenChange, onSave, subscri
             </div>
             {form.cycle === "custom" && <div className="grid gap-2"><Label>Repetir cada</Label><div className="flex gap-2"><Input type="number" min="1" max="120" value={form.customInterval ?? 2} onChange={(event) => update("customInterval", Number(event.target.value))} aria-label="Intervalo personalizado" /><Select value={form.customUnit ?? "months"} onValueChange={(value) => update("customUnit", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="weeks">Semanas</SelectItem><SelectItem value="months">Meses</SelectItem><SelectItem value="years">Años</SelectItem></SelectContent></Select></div></div>}
             <div className="grid gap-2"><Label htmlFor="subscription-date" className="gap-2"><CalendarDays className="size-4" /> Próximo cobro</Label><Input id="subscription-date" type="date" value={form.nextCharge} onChange={(event) => update("nextCharge", event.target.value)} required /></div>
+            <div className="grid gap-2"><Label>Método de pago <span className="font-normal text-muted-foreground">(opcional)</span></Label><Select value={form.paymentMethodId || "none"} onValueChange={(value) => update("paymentMethodId", value === "none" ? null : value)}><SelectTrigger><SelectValue placeholder="Sin asignar" /></SelectTrigger><SelectContent><SelectItem value="none">Sin asignar</SelectItem>{paymentMethods.map((method) => <SelectItem key={method.id} value={method.id}>{method.name}{method.last4 ? ` ···· ${method.last4}` : ""}</SelectItem>)}</SelectContent></Select></div>
             <div className="grid gap-2"><Label htmlFor="subscription-notes">Notas <span className="font-normal text-muted-foreground">(opcional)</span></Label><Input id="subscription-notes" placeholder="Por ejemplo, cuenta familiar" value={form.notes} onChange={(event) => update("notes", event.target.value)} /></div>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           </form>

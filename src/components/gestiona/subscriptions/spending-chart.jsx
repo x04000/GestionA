@@ -24,10 +24,12 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
 
   useEffect(() => {
     let cancelled = false
-    getEncryptedObjects("objetos", encryptionKey).then((records) => {
+    const refresh = () => getEncryptedObjects("objetos", encryptionKey).then((records) => {
       if (!cancelled) setCharges(records.filter((record) => record.recordType === "charge"))
     }).catch((error) => console.error("No se pudo cargar el historial cifrado", error))
-    return () => { cancelled = true }
+    refresh()
+    window.addEventListener("gestiona-vault-updated", refresh)
+    return () => { cancelled = true; window.removeEventListener("gestiona-vault-updated", refresh) }
   }, [encryptionKey, refreshKey])
 
   const chart = useMemo(() => {

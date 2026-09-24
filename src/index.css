@@ -129,3 +129,20 @@
     @apply font-sans;
     }
 }
+
+@keyframes login-brand-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-brand-title {
+  color: transparent;
+  background: linear-gradient(100deg, var(--foreground) 0%, var(--primary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: login-brand-enter 650ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brand-title { animation: none; }
+}
