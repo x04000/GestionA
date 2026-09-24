@@ -1,4 +1,4 @@
-const CACHE_NAME = "gestiona-shell-v1";
+const CACHE_NAME = "gestiona-shell-v2";
 const CORE_FILES = [
   "/",
   "/index.html",

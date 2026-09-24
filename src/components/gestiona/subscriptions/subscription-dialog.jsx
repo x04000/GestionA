@@ -163,7 +163,7 @@ export default function SubscriptionDialog({
                       <img
                         src={template.logo}
                         alt=""
-                        className="size-9 rounded-xl"
+                        className="size-9 rounded-xl bg-white p-1 object-contain"
                       />
                     ) : (
                       <span
