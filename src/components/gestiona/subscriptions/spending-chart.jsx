@@ -1,12 +1,30 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
   ChartNoAxesCombined,
+  Plus,
   Trash2,
 } from "lucide-react";
+import { Label } from "../../ui/label";
+import { Input } from "../../ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../ui/select";
 import { Button } from "../../ui/button";
 import { Card } from "../../ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../../ui/dialog";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -16,7 +34,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../ui/alert-dialog";
-import { deleteEncryptedObject, getEncryptedObjects } from "../libs/idb";
+import {
+  deleteEncryptedObject,
+  getEncryptedObjects,
+  saveEncryptedObject,
+} from "../libs/idb";
 
 const periods = [
   { value: 1, label: "1 mes" },
@@ -33,6 +55,16 @@ const keyOf = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 const monthLabel = (date) =>
   new Intl.DateTimeFormat("es-ES", { month: "short" }).format(date);
+const localDateString = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const emptyManualCharge = () => ({
+  subscriptionId: "none",
+  name: "",
+  amount: "",
+  currency: "EUR",
+  date: localDateString(new Date()),
+  paymentMethodId: null,
+});
 
 function Line({ points, color, fillId, dashed = false, dots = false, series, selectedPoint, onSelect }) {
   const path = points
@@ -65,10 +97,14 @@ function Line({ points, color, fillId, dashed = false, dots = false, series, sel
             tabIndex="0"
             aria-label={`${monthLabel(point.date)} ${series}: ${formatter.format(point.value)}. Pulsa para ver el detalle.`}
             className="cursor-pointer outline-none focus-visible:stroke-[5]"
-            onClick={() => onSelect({ ...point, series })}
+            onClick={(event) => {
+              event.stopPropagation();
+              onSelect({ ...point, series });
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
+                event.stopPropagation();
                 onSelect({ ...point, series });
               }
             }}
@@ -80,16 +116,35 @@ function Line({ points, color, fillId, dashed = false, dots = false, series, sel
   );
 }
 
-export default function SpendingChart({ encryptionKey, refreshKey }) {
+export default function SpendingChart({
+  encryptionKey,
+  refreshKey,
+  subscriptions = [],
+}) {
   const [period, setPeriod] = useState(6);
   const [charges, setCharges] = useState([]);
   const [chargeToDelete, setChargeToDelete] = useState(null);
   const [deletingCharge, setDeletingCharge] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [selectedPoint, setSelectedPoint] = useState(null);
+  const [manualDialogOpen, setManualDialogOpen] = useState(false);
+  const [manualCharge, setManualCharge] = useState(emptyManualCharge);
+  const [savingManualCharge, setSavingManualCharge] = useState(false);
+  const [manualChargeError, setManualChargeError] = useState("");
+  const chartAreaRef = useRef(null);
   const now = new Date();
   const month = now.getMonth();
   const year = now.getFullYear();
+
+  useEffect(() => {
+    if (!selectedPoint) return undefined;
+    const dismissOnOutsideClick = (event) => {
+      if (!chartAreaRef.current?.contains(event.target)) setSelectedPoint(null);
+    };
+    document.addEventListener("pointerdown", dismissOnOutsideClick);
+    return () =>
+      document.removeEventListener("pointerdown", dismissOnOutsideClick);
+  }, [selectedPoint]);
 
   useEffect(() => {
     let cancelled = false;
@@ -164,6 +219,77 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
     ? (chart.difference / chart.previousTotal) * 100
     : 0;
   const canCompare = chart.hasCurrent && chart.hasPrevious;
+  const tooltipWidth = 150;
+  const tooltipX = selectedPoint
+    ? selectedPoint.x + 12 + tooltipWidth <= 356
+      ? selectedPoint.x + 12
+      : selectedPoint.x - tooltipWidth - 12
+    : 0;
+  const tooltipY = selectedPoint
+    ? selectedPoint.y < 65
+      ? selectedPoint.y + 12
+      : selectedPoint.y - 52
+    : 0;
+  const selectPoint = (point) =>
+    setSelectedPoint((current) =>
+      current?.series === point.series &&
+      keyOf(current.date) === keyOf(point.date)
+        ? null
+        : point,
+    );
+  const updateManualSubscription = (subscriptionId) => {
+    const selected = subscriptions.find((item) => item.id === subscriptionId);
+    setManualCharge((current) => ({
+      ...current,
+      subscriptionId,
+      name: selected?.name ?? current.name,
+      amount: selected ? String(selected.price) : current.amount,
+      currency: selected?.currency ?? current.currency,
+      paymentMethodId: selected?.paymentMethodId || null,
+    }));
+  };
+  const addManualCharge = async (event) => {
+    event.preventDefault();
+    setManualChargeError("");
+    const amount = Number(manualCharge.amount);
+    const today = localDateString(new Date());
+    if (!manualCharge.name.trim() || !Number.isFinite(amount) || amount <= 0) {
+      setManualChargeError("Indica un concepto y un importe válido.");
+      return;
+    }
+    if (!manualCharge.date || manualCharge.date > today) {
+      setManualChargeError("La fecha debe ser hoy o anterior.");
+      return;
+    }
+
+    setSavingManualCharge(true);
+    try {
+      const record = {
+        id: `charge:manual:${crypto.randomUUID()}`,
+        recordType: "charge",
+        subscriptionId:
+          manualCharge.subscriptionId === "none"
+            ? null
+            : manualCharge.subscriptionId,
+        subscriptionName: manualCharge.name.trim(),
+        paymentMethodId: manualCharge.paymentMethodId || null,
+        amount,
+        currency: manualCharge.currency,
+        date: manualCharge.date,
+        status: "paid",
+        manual: true,
+      };
+      await saveEncryptedObject("objetos", record, encryptionKey);
+      setCharges((items) => [...items, record]);
+      setManualDialogOpen(false);
+      setManualCharge(emptyManualCharge());
+    } catch (cause) {
+      console.error("No se pudo guardar el cobro manual", cause);
+      setManualChargeError("No se pudo guardar el cobro. Inténtalo de nuevo.");
+    } finally {
+      setSavingManualCharge(false);
+    }
+  };
   const removeCharge = async () => {
     if (!chargeToDelete) return;
     setDeletingCharge(true);
@@ -217,26 +343,43 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
             )}
           </p>
         </div>
-        <div className="flex rounded-xl bg-muted p-1">
-          {periods.map((item) => (
-            <Button
-              key={item.value}
-              variant={period === item.value ? "secondary" : "ghost"}
-              size="sm"
-              className="h-7 px-2 text-xs"
-              onClick={() => setPeriod(item.value)}
-            >
-              {item.label}
-            </Button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="gap-1.5"
+            onClick={() => {
+              setManualChargeError("");
+              setManualCharge(emptyManualCharge());
+              setManualDialogOpen(true);
+            }}
+          >
+            <Plus className="size-4" />
+            Añadir cobro
+          </Button>
+          <div className="flex rounded-xl bg-muted p-1">
+            {periods.map((item) => (
+              <Button
+                key={item.value}
+                variant={period === item.value ? "secondary" : "ghost"}
+                size="sm"
+                className="h-7 px-2 text-xs"
+                onClick={() => setPeriod(item.value)}
+              >
+                {item.label}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="relative mt-5 h-52 w-full">
+      <div ref={chartAreaRef} className="relative mt-5 h-52 w-full">
         <svg
           viewBox="0 0 360 190"
           className="size-full overflow-visible"
           role="img"
           aria-label={`Gasto en suscripciones durante ${period} meses`}
+          onClick={() => setSelectedPoint(null)}
         >
           <defs>
             <linearGradient id="spend-fill" x1="0" x2="0" y1="0" y2="1">
@@ -281,7 +424,7 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
             dots
             series="Mes anterior"
             selectedPoint={selectedPoint}
-            onSelect={setSelectedPoint}
+            onSelect={selectPoint}
           />
           <Line
             points={chart.current}
@@ -290,15 +433,39 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
             dots
             series="Período seleccionado"
             selectedPoint={selectedPoint}
-            onSelect={setSelectedPoint}
+            onSelect={selectPoint}
           />
+          {selectedPoint && (
+            <g pointerEvents="none" aria-hidden="true">
+              <rect
+                x={tooltipX}
+                y={tooltipY}
+                width="150"
+                height="44"
+                rx="8"
+                fill="var(--popover)"
+                stroke="var(--border)"
+              />
+              <text
+                x={tooltipX + 8}
+                y={tooltipY + 15}
+                fill="var(--muted-foreground)"
+                fontSize="9"
+              >
+                {monthLabel(selectedPoint.date)} · {selectedPoint.series}
+              </text>
+              <text
+                x={tooltipX + 8}
+                y={tooltipY + 33}
+                fill="var(--popover-foreground)"
+                fontSize="12"
+                fontWeight="600"
+              >
+                {formatter.format(selectedPoint.value)}
+              </text>
+            </g>
+          )}
         </svg>
-        {selectedPoint && (
-          <div role="status" className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full -mt-2 rounded-lg border bg-popover px-3 py-2 text-xs shadow-lg" style={{ left: `${Math.max(15, Math.min(85, (selectedPoint.x / 360) * 100))}%`, top: `${(Math.max(30, selectedPoint.y) / 190) * 100}%` }}>
-            <p className="whitespace-nowrap text-muted-foreground">{monthLabel(selectedPoint.date)} · {selectedPoint.series}</p>
-            <p className="mt-0.5 whitespace-nowrap font-semibold text-popover-foreground">{formatter.format(selectedPoint.value)}</p>
-          </div>
-        )}
       </div>
       <div
         className="mt-2 grid pl-[17%] pr-[2%]"
@@ -329,8 +496,7 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
             : "Sin datos"}
         </span>
         <span className="basis-full text-[11px]">
-          Cobros estimados guardados en la app; no está conectada al banco. Solo
-          incluye EUR.
+          Cobros guardados en el historial.
         </span>
       </div>
       <details className="mt-4 rounded-xl border bg-muted/20">
@@ -344,7 +510,14 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
               <li key={charge.id} className="flex items-center gap-3 px-4 py-2.5">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{charge.subscriptionName || "Suscripción eliminada"}</p>
-                  <p className="text-xs text-muted-foreground">{new Date(`${charge.date}T12:00:00`).toLocaleDateString("es-ES")}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {new Date(`${charge.date}T12:00:00`).toLocaleDateString("es-ES")}
+                    {charge.manual && (
+                      <span className="ml-2 font-medium text-primary">
+                        Manual
+                      </span>
+                    )}
+                  </p>
                 </div>
                 <span className="shrink-0 text-sm font-semibold tabular-nums">{new Intl.NumberFormat("es-ES", { style: "currency", currency: charge.currency || "EUR" }).format(Number(charge.amount) || 0)}</span>
                 <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground hover:text-destructive" aria-label={`Eliminar cobro de ${charge.subscriptionName || "suscripción"}`} title="Eliminar registro" onClick={() => { setDeleteError(""); setChargeToDelete(charge); }}><Trash2 className="size-4" /></Button>
@@ -355,6 +528,136 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
           <p className="border-t px-4 py-4 text-sm text-muted-foreground">Todavía no hay cobros guardados.</p>
         )}
       </details>
+      <Dialog
+        open={manualDialogOpen}
+        onOpenChange={(open) => {
+          if (!savingManualCharge) setManualDialogOpen(open);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Añadir cobro al historial</DialogTitle>
+            <DialogDescription>
+              Guarda un pago realizado para incluirlo en la gráfica y el
+              historial.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={addManualCharge} className="grid gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="manual-charge-subscription">
+                Vincular a una suscripción (opcional)
+              </Label>
+              <Select
+                value={manualCharge.subscriptionId}
+                onValueChange={updateManualSubscription}
+              >
+                <SelectTrigger id="manual-charge-subscription">
+                  <SelectValue placeholder="Sin vincular" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Sin vincular</SelectItem>
+                  {subscriptions.map((subscription) => (
+                    <SelectItem
+                      key={subscription.id}
+                      value={subscription.id}
+                    >
+                      {subscription.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="manual-charge-name">Concepto</Label>
+              <Input
+                id="manual-charge-name"
+                value={manualCharge.name}
+                onChange={(event) =>
+                  setManualCharge((current) => ({
+                    ...current,
+                    name: event.target.value,
+                  }))
+                }
+                placeholder="Ej. Netflix"
+                maxLength={100}
+                required
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-2">
+                <Label htmlFor="manual-charge-amount">Importe</Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="manual-charge-amount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder="9,99"
+                    value={manualCharge.amount}
+                    onChange={(event) =>
+                      setManualCharge((current) => ({
+                        ...current,
+                        amount: event.target.value,
+                      }))
+                    }
+                    required
+                  />
+                  <Select
+                    value={manualCharge.currency}
+                    onValueChange={(currency) =>
+                      setManualCharge((current) => ({ ...current, currency }))
+                    }
+                  >
+                    <SelectTrigger className="w-24">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="EUR">EUR €</SelectItem>
+                      <SelectItem value="USD">USD $</SelectItem>
+                      <SelectItem value="GBP">GBP £</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="manual-charge-date">Fecha del cobro</Label>
+                <Input
+                  id="manual-charge-date"
+                  type="date"
+                  max={localDateString(new Date())}
+                  value={manualCharge.date}
+                  onChange={(event) =>
+                    setManualCharge((current) => ({
+                      ...current,
+                      date: event.target.value,
+                    }))
+                  }
+                  required
+                />
+              </div>
+            </div>
+            {manualChargeError && (
+              <p role="alert" className="text-sm text-destructive">
+                {manualChargeError}
+              </p>
+            )}
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={savingManualCharge}
+                onClick={() => setManualDialogOpen(false)}
+              >
+                Cancelar
+              </Button>
+              <Button type="submit" disabled={savingManualCharge}>
+                {savingManualCharge ? "Guardando…" : "Guardar cobro"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
       <AlertDialog
         open={Boolean(chargeToDelete)}
         onOpenChange={(open) => {

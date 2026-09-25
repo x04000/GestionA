@@ -20,7 +20,7 @@ import {
   saveEncryptedObject,
   deleteEncryptedObject,
 } from "../libs/idb";
-import { billingDatesInMonth } from "./billing";
+import { advanceBillingDate, billingDatesInMonth } from "./billing";
 import { cycleLabels } from "./catalog";
 import SubscriptionDialog from "./subscription-dialog";
 import SubscriptionCard from "./subscription-card";
@@ -34,6 +34,15 @@ const isSubscription = (item) =>
   typeof item.name === "string" &&
   Number.isFinite(Number(item.price)) &&
   typeof item.nextCharge === "string";
+
+const localDateKey = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+const todayAtNoon = () => {
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  return today;
+};
 
 export default function SubscriptionsPage({ encryptionKey }) {
   const [subscriptions, setSubscriptions] = useState([]);
@@ -49,15 +58,80 @@ export default function SubscriptionsPage({ encryptionKey }) {
 
   useEffect(() => {
     let cancelled = false;
+    let catchingUp = false;
     const loadSubscriptions = async () => {
-      if (!encryptionKey) return;
+      if (!encryptionKey || catchingUp) return;
+      catchingUp = true;
       try {
         const values = await getEncryptedObjects("objetos", encryptionKey);
+        const existingIds = new Set(values.map((value) => value.id));
+        const today = todayAtNoon();
+        let historyChanged = false;
+
+        for (const subscription of values.filter(isSubscription)) {
+          let nextCharge = new Date(`${subscription.nextCharge}T12:00:00`);
+          if (Number.isNaN(nextCharge.getTime()) || nextCharge >= today)
+            continue;
+
+          const overdueDates = [];
+          let advances = 0;
+          while (nextCharge < today && advances < 2400) {
+            overdueDates.push(nextCharge);
+            nextCharge = advanceBillingDate(nextCharge, subscription);
+            advances += 1;
+          }
+
+          if (
+            !overdueDates.length ||
+            Number.isNaN(nextCharge.getTime()) ||
+            nextCharge < today
+          )
+            continue;
+
+          const updatedSubscription = {
+            ...subscription,
+            nextCharge: localDateKey(nextCharge),
+          };
+          await Promise.all(
+            overdueDates.map(async (chargeDate) => {
+              const date = localDateKey(chargeDate);
+              const id = `charge:${subscription.id}:${date}`;
+              if (existingIds.has(id)) return;
+              existingIds.add(id);
+              const charge = {
+                id,
+                recordType: "charge",
+                subscriptionId: subscription.id,
+                subscriptionName: subscription.name,
+                paymentMethodId: subscription.paymentMethodId || null,
+                amount: subscription.price,
+                currency: subscription.currency,
+                date,
+                status: "estimated",
+              };
+              await saveEncryptedObject("objetos", charge, encryptionKey);
+              values.push(charge);
+            }),
+          );
+          await saveEncryptedObject(
+            "objetos",
+            updatedSubscription,
+            encryptionKey,
+          );
+          const subscriptionIndex = values.findIndex(
+            (value) => value.id === subscription.id,
+          );
+          values[subscriptionIndex] = updatedSubscription;
+          historyChanged = true;
+        }
+
         if (!cancelled) {
           setSubscriptions(values.filter(isSubscription));
           setPaymentMethods(
             values.filter((item) => item.recordType === "payment-method"),
           );
+          if (historyChanged)
+            setHistoryVersion((version) => version + 1);
           setError("");
           setLoading(false);
         }
@@ -67,13 +141,38 @@ export default function SubscriptionsPage({ encryptionKey }) {
           setError("No se pudieron leer las suscripciones cifradas.");
           setLoading(false);
         }
+      } finally {
+        catchingUp = false;
       }
     };
     loadSubscriptions();
     window.addEventListener("gestiona-vault-updated", loadSubscriptions);
+    const checkAtMidnight = () => {
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0,
+        0,
+        1,
+      );
+      timer = window.setTimeout(() => {
+        loadSubscriptions();
+        checkAtMidnight();
+      }, nextMidnight.getTime() - now.getTime());
+    };
+    let timer;
+    checkAtMidnight();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") loadSubscriptions();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
       window.removeEventListener("gestiona-vault-updated", loadSubscriptions);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, [encryptionKey]);
 
@@ -104,7 +203,7 @@ export default function SubscriptionsPage({ encryptionKey }) {
     };
     const existing = await getEncryptedObjects("objetos", encryptionKey);
     await saveEncryptedObject("objetos", savedSubscription, encryptionKey);
-    const today = new Date();
+    const today = todayAtNoon();
     const occurrences = billingDatesInMonth(
       savedSubscription,
       today.getFullYear(),
@@ -188,6 +287,7 @@ export default function SubscriptionsPage({ encryptionKey }) {
       <SpendingChart
         encryptionKey={encryptionKey}
         refreshKey={historyVersion}
+        subscriptions={subscriptions}
       />
       <section
         className="flex flex-col gap-4"

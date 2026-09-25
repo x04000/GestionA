@@ -136,10 +136,11 @@ export default function GestionASidebar({
   const [activePage, setActivePage] = useState("Suscripciones");
   const [driveConfigPrompt, setDriveConfigPrompt] = useState(false);
   const [driveStatus, setDriveStatus] = useState({
+    clientConfigured: false,
     connected: false,
     authorized: false,
     profile: null,
-    pending: localStorage.getItem("gestiona-drive-sync-pending") === "true",
+    pending: false,
     syncing: false,
     online: navigator.onLine,
   });
@@ -147,6 +148,7 @@ export default function GestionASidebar({
   const updateDriveActions = useCallback((actions) => {
     driveActions.current = actions;
   }, []);
+  const syncPending = driveStatus.clientConfigured && driveStatus.pending;
   return (
     <TooltipProvider>
       <SidebarProvider defaultOpen>
@@ -270,12 +272,12 @@ export default function GestionASidebar({
               <div className="grid min-w-0 gap-2 group-data-[collapsible=icon]:hidden">
                 <div className="flex min-w-0 items-center gap-1.5 text-[11px]">
                   <span
-                    className={`size-1.5 shrink-0 rounded-full ${driveStatus.pending ? "bg-amber-500" : driveStatus.authorized ? "bg-emerald-500" : "bg-muted-foreground/50"}`}
+                    className={`size-1.5 shrink-0 rounded-full ${syncPending ? "bg-amber-500" : driveStatus.authorized ? "bg-emerald-500" : "bg-muted-foreground/50"}`}
                   />
                   <span
-                    className={`truncate ${driveStatus.pending ? "font-medium text-amber-700 dark:text-amber-400" : "text-muted-foreground"}`}
+                    className={`truncate ${syncPending ? "font-medium text-amber-700 dark:text-amber-400" : "text-muted-foreground"}`}
                   >
-                    {driveStatus.pending
+                    {syncPending
                       ? "Cambios pendientes"
                       : driveStatus.authorized
                         ? "Drive sincronizado"
@@ -360,7 +362,7 @@ export default function GestionASidebar({
           </SidebarFooter>
         </Sidebar>
         <SidebarInset className="min-h-svh bg-muted/30 md:peer-data-[variant=inset]:mt-0">
-          <AppHeader onLogout={onLogout} syncPending={driveStatus.pending} />
+          <AppHeader onLogout={onLogout} syncPending={syncPending} />
           {activePage === "Suscripciones" ? (
             <SubscriptionsPage encryptionKey={encryptionKey} />
           ) : activePage === "Tickets" ? (

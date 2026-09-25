@@ -15,9 +15,18 @@ import BrandLogo from "./brand-logo";
 
 export default function SubscriptionCard({ subscription, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false);
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const renewsToday = subscription.nextCharge === today;
 
   return (
-    <Card className="gap-4 p-5 transition-shadow hover:shadow-md">
+    <Card
+      className={`gap-4 p-5 transition-shadow hover:shadow-md ${
+        renewsToday
+          ? "border-2 border-slate-600/80 ring-1 ring-slate-600/25 dark:border-slate-300/80 dark:ring-slate-300/20"
+          : ""
+      }`}
+    >
       <div className="flex items-start gap-3">
         <BrandLogo subscription={subscription} />
         <div className="min-w-0 flex-1">
@@ -62,8 +71,14 @@ export default function SubscriptionCard({ subscription, onEdit, onDelete }) {
             {cycleLabels[subscription.cycle] ?? "Mensual"}
           </p>
         </div>
-        <Badge variant="muted" className="gap-1.5 font-normal">
+        <Badge
+          variant="muted"
+          className={`gap-1.5 font-normal ${
+            renewsToday ? "border-slate-500/50 text-slate-700 dark:text-slate-200" : ""
+          }`}
+        >
           <CalendarClock className="size-3.5" />
+          {renewsToday ? "Hoy · " : ""}
           {formatDate(subscription.nextCharge)}
         </Badge>
       </div>

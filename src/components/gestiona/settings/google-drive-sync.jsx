@@ -572,15 +572,17 @@ export default function GoogleDriveSync({
 
   useEffect(() => {
     onDriveStatusChange?.({
+      clientConfigured: Boolean(clientId.trim()),
       connected,
       authorized: Boolean(token),
       profile,
-      pending,
+      pending: Boolean(clientId.trim()) && pending,
       syncing,
       online,
       lastSync,
     });
   }, [
+    clientId,
     connected,
     token,
     profile,
@@ -790,7 +792,7 @@ export default function GoogleDriveSync({
             Drive.
           </p>
         )}
-        {connected && (
+        {connected && clientId && (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <span>
               {lastSync
@@ -818,7 +820,7 @@ export default function GoogleDriveSync({
             {notice}
           </p>
         )}
-        {pending && connected && !online && (
+        {pending && connected && clientId && !online && (
           <p className="text-sm text-muted-foreground">
             Los cambios permanecen cifrados en este dispositivo y se
             sincronizarán al volver a estar online.
