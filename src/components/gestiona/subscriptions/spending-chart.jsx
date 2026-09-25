@@ -3,10 +3,20 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   ChartNoAxesCombined,
+  Trash2,
 } from "lucide-react";
 import { Button } from "../../ui/button";
 import { Card } from "../../ui/card";
-import { getEncryptedObjects } from "../libs/idb";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "../../ui/alert-dialog";
+import { deleteEncryptedObject, getEncryptedObjects } from "../libs/idb";
 
 const periods = [
   { value: 1, label: "1 mes" },
@@ -24,7 +34,7 @@ const keyOf = (date) =>
 const monthLabel = (date) =>
   new Intl.DateTimeFormat("es-ES", { month: "short" }).format(date);
 
-function Line({ points, color, fillId, dashed = false, dots = false }) {
+function Line({ points, color, fillId, dashed = false, dots = false, series, selectedPoint, onSelect }) {
   const path = points
     .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`)
     .join(" ");
@@ -47,10 +57,21 @@ function Line({ points, color, fillId, dashed = false, dots = false }) {
             key={index}
             cx={point.x}
             cy={point.y}
-            r="5"
+            r={selectedPoint?.series === series && keyOf(selectedPoint.date) === keyOf(point.date) ? "7" : "5"}
             fill="var(--card)"
             stroke={color}
-            strokeWidth="3"
+            strokeWidth={selectedPoint?.series === series && keyOf(selectedPoint.date) === keyOf(point.date) ? "4" : "3"}
+            role="button"
+            tabIndex="0"
+            aria-label={`${monthLabel(point.date)} ${series}: ${formatter.format(point.value)}. Pulsa para ver el detalle.`}
+            className="cursor-pointer outline-none focus-visible:stroke-[5]"
+            onClick={() => onSelect({ ...point, series })}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onSelect({ ...point, series });
+              }
+            }}
           >
             <title>{`${monthLabel(point.date)}: ${formatter.format(point.value)}`}</title>
           </circle>
@@ -62,6 +83,10 @@ function Line({ points, color, fillId, dashed = false, dots = false }) {
 export default function SpendingChart({ encryptionKey, refreshKey }) {
   const [period, setPeriod] = useState(6);
   const [charges, setCharges] = useState([]);
+  const [chargeToDelete, setChargeToDelete] = useState(null);
+  const [deletingCharge, setDeletingCharge] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [selectedPoint, setSelectedPoint] = useState(null);
   const now = new Date();
   const month = now.getMonth();
   const year = now.getFullYear();
@@ -117,7 +142,7 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
     const place = (items) =>
       items.map((point, index) => ({
         ...point,
-        x: 24 + index * (312 / Math.max(items.length - 1, 1)),
+        x: 64 + index * (280 / Math.max(items.length - 1, 1)),
         y: 168 - (point.value / max) * 142,
       }));
     const currentTotal = current.reduce((sum, point) => sum + point.value, 0);
@@ -125,6 +150,7 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
     return {
       current: place(current),
       previous: place(previous),
+      scaleMax: max,
       currentTotal,
       previousTotal,
       difference: currentTotal - previousTotal,
@@ -138,6 +164,22 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
     ? (chart.difference / chart.previousTotal) * 100
     : 0;
   const canCompare = chart.hasCurrent && chart.hasPrevious;
+  const removeCharge = async () => {
+    if (!chargeToDelete) return;
+    setDeletingCharge(true);
+    setDeleteError("");
+    try {
+      await deleteEncryptedObject("objetos", chargeToDelete.id, encryptionKey);
+      setCharges((items) => items.filter((item) => item.id !== chargeToDelete.id));
+      setChargeToDelete(null);
+    } catch (error) {
+      console.error("No se pudo eliminar el cobro del historial", error);
+      setDeleteError("No se pudo eliminar el registro. Inténtalo de nuevo.");
+    } finally {
+      setDeletingCharge(false);
+    }
+  };
+  const historyCharges = [...charges].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <Card className="gap-0 overflow-hidden p-5 sm:p-6">
@@ -189,7 +231,7 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
           ))}
         </div>
       </div>
-      <div className="mt-5 h-52 w-full">
+      <div className="relative mt-5 h-52 w-full">
         <svg
           viewBox="0 0 360 190"
           className="size-full overflow-visible"
@@ -206,11 +248,11 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
               />
             </linearGradient>
           </defs>
-          {[35, 80, 125, 170].map((y) => (
+          {[26, 73, 120, 168].map((y, index) => (
             <line
-              key={y}
-              x1="20"
-              x2="340"
+              key={index}
+              x1="60"
+              x2="350"
               y1={y}
               y2={y}
               stroke="currentColor"
@@ -218,22 +260,48 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
               strokeDasharray="3 5"
             />
           ))}
+          {[26, 73, 120, 168].map((y, index) => (
+            <text
+              key={y}
+              x="54"
+              y={y + 3}
+              textAnchor="end"
+              fontSize="9"
+              fill="currentColor"
+              className="text-muted-foreground"
+            >
+              {formatter.format((chart.scaleMax * (3 - index)) / 3)}
+            </text>
+          ))}
           <Line
             points={chart.previous}
             color="var(--muted-foreground)"
             fillId="previous-fill"
             dashed
+            dots
+            series="Mes anterior"
+            selectedPoint={selectedPoint}
+            onSelect={setSelectedPoint}
           />
           <Line
             points={chart.current}
             color="var(--primary)"
             fillId="spend-fill"
             dots
+            series="Período seleccionado"
+            selectedPoint={selectedPoint}
+            onSelect={setSelectedPoint}
           />
         </svg>
+        {selectedPoint && (
+          <div role="status" className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full -mt-2 rounded-lg border bg-popover px-3 py-2 text-xs shadow-lg" style={{ left: `${Math.max(15, Math.min(85, (selectedPoint.x / 360) * 100))}%`, top: `${(Math.max(30, selectedPoint.y) / 190) * 100}%` }}>
+            <p className="whitespace-nowrap text-muted-foreground">{monthLabel(selectedPoint.date)} · {selectedPoint.series}</p>
+            <p className="mt-0.5 whitespace-nowrap font-semibold text-popover-foreground">{formatter.format(selectedPoint.value)}</p>
+          </div>
+        )}
       </div>
       <div
-        className="mt-2 grid"
+        className="mt-2 grid pl-[17%] pr-[2%]"
         style={{ gridTemplateColumns: `repeat(${period}, minmax(0, 1fr))` }}
       >
         {chart.months.map((date, index) => (
@@ -265,6 +333,75 @@ export default function SpendingChart({ encryptionKey, refreshKey }) {
           incluye EUR.
         </span>
       </div>
+      <details className="mt-4 rounded-xl border bg-muted/20">
+        <summary className="cursor-pointer px-4 py-3 text-sm font-medium">
+          Historial de cobros · {historyCharges.length}
+          <span className="ml-2 font-normal text-muted-foreground">Puedes quitar registros incorrectos</span>
+        </summary>
+        {historyCharges.length ? (
+          <ul className="max-h-64 divide-y overflow-y-auto border-t">
+            {historyCharges.map((charge) => (
+              <li key={charge.id} className="flex items-center gap-3 px-4 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{charge.subscriptionName || "Suscripción eliminada"}</p>
+                  <p className="text-xs text-muted-foreground">{new Date(`${charge.date}T12:00:00`).toLocaleDateString("es-ES")}</p>
+                </div>
+                <span className="shrink-0 text-sm font-semibold tabular-nums">{new Intl.NumberFormat("es-ES", { style: "currency", currency: charge.currency || "EUR" }).format(Number(charge.amount) || 0)}</span>
+                <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground hover:text-destructive" aria-label={`Eliminar cobro de ${charge.subscriptionName || "suscripción"}`} title="Eliminar registro" onClick={() => { setDeleteError(""); setChargeToDelete(charge); }}><Trash2 className="size-4" /></Button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="border-t px-4 py-4 text-sm text-muted-foreground">Todavía no hay cobros guardados.</p>
+        )}
+      </details>
+      <AlertDialog
+        open={Boolean(chargeToDelete)}
+        onOpenChange={(open) => {
+          if (!open && !deletingCharge) setChargeToDelete(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <span className="mb-1 flex size-10 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+              <Trash2 className="size-5" />
+            </span>
+            <AlertDialogTitle>Eliminar cobro del historial</AlertDialogTitle>
+            <AlertDialogDescription>
+              Se borrará este registro y se actualizará la gráfica. La suscripción no se modificará.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {chargeToDelete && (
+            <div className="flex items-center justify-between gap-4 rounded-xl border bg-muted/30 p-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium">
+                  {chargeToDelete.subscriptionName || "Suscripción eliminada"}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {new Date(`${chargeToDelete.date}T12:00:00`).toLocaleDateString("es-ES")}
+                </p>
+              </div>
+              <span className="shrink-0 font-heading text-lg font-semibold tabular-nums">
+                {new Intl.NumberFormat("es-ES", {
+                  style: "currency",
+                  currency: chargeToDelete.currency || "EUR",
+                }).format(Number(chargeToDelete.amount) || 0)}
+              </span>
+            </div>
+          )}
+          {deleteError && <p role="alert" className="text-sm text-destructive">{deleteError}</p>}
+          <AlertDialogFooter>
+            <AlertDialogCancel asChild>
+              <Button type="button" variant="outline" disabled={deletingCharge}>
+                Cancelar
+              </Button>
+            </AlertDialogCancel>
+            <Button type="button" variant="destructive" onClick={removeCharge} disabled={deletingCharge}>
+              {deletingCharge ? "Eliminando…" : "Eliminar cobro"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }

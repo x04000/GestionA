@@ -45,6 +45,7 @@ export default function SubscriptionsPage({ encryptionKey }) {
   const [loading, setLoading] = useState(true);
   const [historyVersion, setHistoryVersion] = useState(0);
   const [paymentMethods, setPaymentMethods] = useState([]);
+  const [dialogSession, setDialogSession] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -158,10 +159,12 @@ export default function SubscriptionsPage({ encryptionKey }) {
   };
   const openCreate = () => {
     setEditing(null);
+    setDialogSession((session) => session + 1);
     setDialogOpen(true);
   };
   const openEdit = (subscription) => {
     setEditing(subscription);
+    setDialogSession((session) => session + 1);
     setDialogOpen(true);
   };
 
@@ -291,6 +294,7 @@ export default function SubscriptionsPage({ encryptionKey }) {
         </p>
       </div>
       <SubscriptionDialog
+        key={`${dialogSession}-${editing?.id ?? "new"}`}
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         onSave={save}

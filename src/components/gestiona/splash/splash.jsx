@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./splash.css";
 import { Progress } from "../../ui/progress";
-import logo from "../../../assets/midnight.png";
+import logo from "../../../assets/GestionALogo.png";
 
 const Splash = ({ setShowSplash }) => {
   const [progress, setProgress] = useState(0);

@@ -22,7 +22,7 @@ import { subscriptionCatalog } from "./catalog";
 import BrandLogo from "./brand-logo";
 
 const today = () => new Date().toISOString().slice(0, 10);
-const initialForm = {
+const createEmptyForm = () => ({
   name: "",
   price: "",
   currency: "EUR",
@@ -34,11 +34,20 @@ const initialForm = {
   category: "Otra",
   notes: "",
   icon: "custom",
-};
+});
+
+const formForSubscription = (subscription) =>
+  subscription
+    ? {
+        ...createEmptyForm(),
+        ...subscription,
+        price: String(subscription.price),
+      }
+    : createEmptyForm();
 
 function fromTemplate(template) {
   return {
-    ...initialForm,
+    ...createEmptyForm(),
     name: template.name === "Personalizada" ? "" : template.name,
     color: template.color,
     category: template.category,
@@ -54,23 +63,15 @@ export default function SubscriptionDialog({
   subscription,
   paymentMethods = [],
 }) {
-  const [step, setStep] = useState("catalog");
-  const [form, setForm] = useState(initialForm);
+  const [step, setStep] = useState(subscription ? "details" : "catalog");
+  const [form, setForm] = useState(() => formForSubscription(subscription));
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
 
   const handleOpenChange = (nextOpen) => {
     if (nextOpen) {
       setStep(subscription ? "details" : "catalog");
-      setForm(
-        subscription
-          ? {
-              ...initialForm,
-              ...subscription,
-              price: String(subscription.price),
-            }
-          : { ...initialForm },
-      );
+      setForm(formForSubscription(subscription));
       setError("");
       setQuery("");
     }

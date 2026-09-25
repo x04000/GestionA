@@ -161,6 +161,7 @@ export default function GoogleDriveSync({
   onLocalDataCleared,
   onDriveStatusChange,
   onDriveActionsChange,
+  onClientIdMissing,
   active,
 }) {
   const [gisReady, setGisReady] = useState(
@@ -377,6 +378,7 @@ export default function GoogleDriveSync({
     setError("");
     if (!clientId) {
       setError("Guarda primero el ID de cliente OAuth de Google.");
+      onClientIdMissing?.();
       return;
     }
     if (!navigator.onLine) {

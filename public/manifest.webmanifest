@@ -24,9 +24,9 @@
       "purpose": "any maskable"
     },
     {
-      "src": "/icons/app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/GestionALogo.png",
+      "sizes": "2048x2080",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

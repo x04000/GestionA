@@ -60,13 +60,13 @@ export default function SubscriptionSummary({ subscriptions }) {
     {
       label: "Previsto este mes · EUR",
       value: money(expected),
-      note: "Según las renovaciones registradas",
+      note: "Según las renovaciones registradas.",
       icon: Wallet,
     },
     {
       label: "Vencido este mes · EUR",
       value: money(overdueEstimate),
-      note: "Estimación por fecha; no confirma el pago",
+      note: "Estimación por fecha.",
       icon: CircleCheck,
     },
     {
@@ -107,7 +107,7 @@ export default function SubscriptionSummary({ subscriptions }) {
           {money(monthly)}
         </p>
         <p className="text-xs text-muted-foreground">
-          Prorratea los ciclos. Excluye otras monedas.
+          Prorratea los ciclos.
         </p>
       </Card>
     </section>

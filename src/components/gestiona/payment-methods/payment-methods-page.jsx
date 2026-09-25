@@ -50,6 +50,7 @@ const types = [
   { value: "other", label: "Otro" },
 ];
 const today = new Date();
+const axisMoney = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
 
 function PaymentMethodDialog({ open, onOpenChange, onSave, method }) {
   const blank = useMemo(
@@ -229,6 +230,7 @@ function PaymentMethodDialog({ open, onOpenChange, onSave, method }) {
 }
 
 function MethodChart({ method, tickets, subscriptions }) {
+  const [selectedBar, setSelectedBar] = useState(null);
   const months = useMemo(
     () =>
       Array.from({ length: 6 }, (_, index) => {
@@ -337,7 +339,7 @@ function MethodChart({ method, tickets, subscriptions }) {
                     fill="currentColor"
                     className="text-muted-foreground"
                   >
-                    {formatMoney((max * (3 - line)) / 3).replace(" €", "")}
+                    {`€${axisMoney.format((max * (3 - line)) / 3)}`}
                   </text>
                 </g>
               );
@@ -354,17 +356,29 @@ function MethodChart({ method, tickets, subscriptions }) {
                     width="22"
                     height={Math.max(1, h1)}
                     rx="5"
-                    fill="hsl(var(--chart-1))"
-                  />
+                    fill="var(--chart-1)"
+                    role="button"
+                    tabIndex="0"
+                    aria-label={`${month.label}: tickets registrados ${formatMoney(month.spent)}. Pulsa para ver el importe.`}
+                    className="cursor-pointer outline-none focus-visible:stroke-foreground focus-visible:stroke-2"
+                    onClick={() => setSelectedBar({ month: month.label, label: "Tickets registrados", amount: month.spent, index, kind: "spent" })}
+                    onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedBar({ month: month.label, label: "Tickets registrados", amount: month.spent, index, kind: "spent" }); } }}
+                  ><title>{`${month.label}: tickets registrados ${formatMoney(month.spent)}`}</title></rect>
                   <rect
                     x={x + 26}
                     y={baseline - h2}
                     width="22"
                     height={Math.max(1, h2)}
                     rx="5"
-                    fill="hsl(var(--chart-2))"
+                    fill="var(--chart-2)"
                     opacity=".82"
-                  />
+                    role="button"
+                    tabIndex="0"
+                    aria-label={`${month.label}: suscripciones previstas ${formatMoney(month.expected)}. Pulsa para ver el importe.`}
+                    className="cursor-pointer outline-none focus-visible:stroke-foreground focus-visible:stroke-2"
+                    onClick={() => setSelectedBar({ month: month.label, label: "Suscripciones previstas", amount: month.expected, index, kind: "expected" })}
+                    onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedBar({ month: month.label, label: "Suscripciones previstas", amount: month.expected, index, kind: "expected" }); } }}
+                  ><title>{`${month.label}: suscripciones previstas ${formatMoney(month.expected)}`}</title></rect>
                   <text
                     x={x + 24}
                     y="174"
@@ -380,13 +394,15 @@ function MethodChart({ method, tickets, subscriptions }) {
             })}
           </svg>
         </div>
+        {selectedBar && <div role="status" className="flex items-center justify-between gap-3 rounded-lg border bg-muted/30 px-3 py-2 text-sm"><span><span className="font-medium">{selectedBar.month}</span><span className="text-muted-foreground"> · {selectedBar.label}</span></span><span className="font-heading font-semibold tabular-nums">{formatMoney(selectedBar.amount)}</span></div>}
+        <p className="-mt-2 text-right text-[11px] text-muted-foreground">Toca una barra para consultar el importe.</p>
         <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-2">
-            <i className="size-2.5 rounded-sm bg-[hsl(var(--chart-1))]" />
+            <i className="size-2.5 rounded-sm bg-chart-1" />
             Tickets registrados
           </span>
           <span className="inline-flex items-center gap-2">
-            <i className="size-2.5 rounded-sm bg-[hsl(var(--chart-2))]" />
+            <i className="size-2.5 rounded-sm bg-chart-2" />
             Suscripciones previstas
           </span>
         </div>

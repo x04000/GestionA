@@ -3,6 +3,7 @@ import {
   Cloud,
   CloudOff,
   CreditCard,
+  KeyRound,
   LogOut,
   Moon,
   ReceiptText,
@@ -10,10 +11,17 @@ import {
   Settings2,
   ShieldCheck,
   Sun,
-  Wallet,
   WalletCards,
 } from "lucide-react";
 import { Button } from "../../ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../../ui/dialog";
 import {
   Sidebar,
   SidebarContent,
@@ -33,6 +41,8 @@ import {
 } from "../../ui/sidebar";
 import { TooltipProvider } from "../../ui/tooltip";
 import { useTheme } from "../../theme-provider";
+import brandBanner from "../../../assets/GestionABanner.png";
+import brandBannerLight from "../../../assets/GestionABannerLight.png";
 import SubscriptionsPage from "../subscriptions/subscriptions-page";
 import ChangePinForm from "../subscriptions/change-pin-form";
 import TicketPage from "../tickets/ticket-page";
@@ -54,17 +64,27 @@ function MobileMenuTrigger() {
       <CreditCard />
     </Button>
   ) : (
-    <SidebarTrigger className="-ml-1" />
+    <SidebarTrigger />
   );
 }
 
 function AppHeader({ onLogout, syncPending }) {
   const { theme, setTheme } = useTheme();
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur md:px-8">
+    <header className="sticky top-0 z-10 flex h-16 items-center gap-2 border-b bg-background/90 py-0 pl-3 pr-4 backdrop-blur md:pl-4 md:pr-8">
       <MobileMenuTrigger />
       <div className="hidden h-5 w-px bg-border sm:block" />
-      <h1 className="font-heading text-sm font-semibold">GestionA</h1>
+      <img
+        src={brandBanner}
+        alt="GestionA"
+        className="h-auto w-28 object-contain dark:hidden"
+      />
+      <img
+        src={brandBannerLight}
+        alt=""
+        aria-hidden="true"
+        className="hidden h-auto w-28 object-contain dark:block"
+      />
       {syncPending && (
         <span
           role="status"
@@ -114,6 +134,7 @@ export default function GestionASidebar({
   onLogout,
 }) {
   const [activePage, setActivePage] = useState("Suscripciones");
+  const [driveConfigPrompt, setDriveConfigPrompt] = useState(false);
   const [driveStatus, setDriveStatus] = useState({
     connected: false,
     authorized: false,
@@ -130,11 +151,13 @@ export default function GestionASidebar({
     <TooltipProvider>
       <SidebarProvider defaultOpen>
         <Sidebar collapsible="icon" variant="inset">
-          <SidebarHeader className="p-4">
-            <div className="flex items-center gap-3 px-1 py-2">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
-                <Wallet className="size-5" />
-              </span>
+          <SidebarHeader className="p-4 group-data-[collapsible=icon]:p-2">
+            <div className="flex items-center gap-3 px-1 py-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:px-0">
+              <img
+                src="/GestionALogo.png"
+                alt=""
+                className="size-9 shrink-0 object-contain group-data-[collapsible=icon]:size-8"
+              />
               <span className="grid leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="font-heading text-sm font-semibold">
                   GestionA
@@ -194,15 +217,15 @@ export default function GestionASidebar({
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
-          <SidebarFooter className="gap-3 p-3 group-data-[collapsible=icon]:p-1">
-            <SidebarSeparator />
-            <div className="grid min-w-0 gap-3 overflow-hidden rounded-xl border bg-gradient-to-br from-background to-muted/60 p-3 group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-1">
+          <SidebarFooter className="gap-3 p-3 group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:p-2">
+            <SidebarSeparator className="mx-auto w-3/4 group-data-[collapsible=icon]:w-8" />
+            <div className="grid min-w-0 gap-3 overflow-hidden rounded-xl border bg-gradient-to-br from-background to-muted/60 p-3 group-data-[collapsible=icon]:justify-items-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:border-transparent group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0">
               <div className="flex min-w-0 items-center gap-2.5">
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-10 shrink-0 overflow-hidden rounded-xl border bg-background p-0 shadow-sm"
+                  className="size-10 shrink-0 overflow-hidden rounded-xl border bg-background p-0 shadow-sm group-data-[collapsible=icon]:size-8"
                   aria-label={
                     driveStatus.authorized
                       ? "Sincronizar Google Drive"
@@ -336,7 +359,7 @@ export default function GestionASidebar({
             </SidebarMenu>
           </SidebarFooter>
         </Sidebar>
-        <SidebarInset className="min-h-svh bg-muted/30">
+        <SidebarInset className="min-h-svh bg-muted/30 md:peer-data-[variant=inset]:mt-0">
           <AppHeader onLogout={onLogout} syncPending={driveStatus.pending} />
           {activePage === "Suscripciones" ? (
             <SubscriptionsPage encryptionKey={encryptionKey} />
@@ -381,8 +404,30 @@ export default function GestionASidebar({
             onLocalDataCleared={onLocalDataCleared}
             onDriveStatusChange={setDriveStatus}
             onDriveActionsChange={updateDriveActions}
+            onClientIdMissing={() => setDriveConfigPrompt(true)}
             active={activePage === "Ajustes"}
           />
+          <Dialog open={driveConfigPrompt} onOpenChange={setDriveConfigPrompt}>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader>
+                <span className="mb-1 flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <KeyRound className="size-5" />
+                </span>
+                <DialogTitle>Configura Google Drive</DialogTitle>
+                <DialogDescription>
+                  Para conectar tu cuenta, primero guarda el ID de cliente OAuth de Google. Se almacena cifrado en este dispositivo.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="rounded-xl border bg-muted/30 p-3 text-sm">
+                <p className="font-medium">Ve a Ajustes → Sincronización con Google Drive</p>
+                <p className="mt-1 text-muted-foreground">Allí podrás introducir y guardar el ID antes de volver a conectar.</p>
+              </div>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setDriveConfigPrompt(false)}>Ahora no</Button>
+                <Button type="button" onClick={() => { setDriveConfigPrompt(false); setActivePage("Ajustes"); }}>Ir a ajustes</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

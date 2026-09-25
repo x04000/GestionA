@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { ArrowLeft, LifeBuoy, LockKeyhole, ShieldCheck } from "lucide-react";
-import logo from "../../assets/midnight.png";
+import logo from "../../assets/GestionALogo.png";
+import brandBanner from "../../assets/GestionABanner.png";
 import { Field } from "../ui/field";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp";
 import { Button } from "../ui/button";
@@ -133,9 +134,11 @@ const Login = ({ setAuthed, setDKey }) => {
               className="size-16 object-contain xl:size-[4.5rem]"
               alt=""
             />
-            <span className="login-brand-title font-heading text-4xl font-semibold tracking-tight xl:text-5xl">
-              GestionA
-            </span>
+            <img
+              src={brandBanner}
+              className="h-auto w-48 object-contain xl:w-56"
+              alt="GestionA"
+            />
           </div>
           <div className="max-w-sm">
             <p className="font-heading text-2xl font-medium leading-snug tracking-tight xl:text-[1.7rem]">
@@ -155,9 +158,11 @@ const Login = ({ setAuthed, setDKey }) => {
             <div className="mb-7 flex flex-col items-center text-center">
               <div className="mb-6 flex items-center gap-3 lg:hidden">
                 <img src={logo} className="size-12 object-contain" alt="" />
-                <span className="login-brand-title font-heading text-2xl font-semibold tracking-tight">
-                  GestionA
-                </span>
+                <img
+                  src={brandBanner}
+                  className="h-auto w-36 object-contain"
+                  alt="GestionA"
+                />
               </div>
               <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <LockKeyhole className="size-5" />
