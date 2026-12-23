@@ -1,0 +1,490 @@
+{
+  "common": {
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "save": "Desa",
+    "edit": "Edita",
+    "delete": "Elimina",
+    "back": "Torna",
+    "search": "Cerca",
+    "name": "Nom",
+    "concept": "Concepte",
+    "price": "Import",
+    "date": "Data",
+    "currency": "Moneda",
+    "category": "Categoria",
+    "color": "Color",
+    "total": "Total",
+    "notes": "Notes",
+    "notesOptional": "Notes (opcional)",
+    "imageOptional": "Imatge (opcional)",
+    "unassigned": "Sense assignar",
+    "working": "Un moment…",
+    "noResults": "No hi ha coincidències",
+    "noResultsHint": "Prova una altra cerca o treu els filtres.",
+    "actionError": "No s'ha pogut desar el canvi. Torna-ho a provar.",
+    "imageTooBig": "La imatge pesa més de {size} MB. Tria'n una de més petita.",
+    "imageError": "No s'ha pogut llegir la imatge. Prova'n una altra."
+  },
+  "app": {
+    "preparing": "S'està obrint GestionA",
+    "storageError": "El navegador no deixa desar dades en aquest dispositiu. Surt del mode privat o revisa els permisos del lloc i torna a carregar la pàgina.",
+    "tagline": "Subscripcions i tiquets",
+    "madeBy": "Desenvolupat per",
+    "donate": "Fes una donació a Ko-fi",
+    "lock": "Bloca"
+  },
+  "nav": {
+    "menu": "Menú",
+    "main": "Navegació principal",
+    "more": "Més",
+    "skip": "Salta al contingut",
+    "toggleMenu": "Mostra o amaga el menú",
+    "overview": "Resum",
+    "subscriptions": "Subscripcions",
+    "calendar": "Calendari",
+    "tickets": "Tiquets",
+    "methods": "Mètodes de pagament",
+    "settings": "Configuració",
+    "short": {
+      "overview": "Resum",
+      "subscriptions": "Subscrip.",
+      "calendar": "Calendari",
+      "tickets": "Tiquets"
+    }
+  },
+  "theme": {
+    "useLight": "Usa el tema clar",
+    "useDark": "Usa el tema fosc"
+  },
+  "auth": {
+    "pitch": "Sàpigues què et cobraran abans que t'ho cobrin.",
+    "privacy": "Les teves dades es xifren amb el teu PIN i es desen en aquest dispositiu. Només en surten si tu les vincules."
+  },
+  "login": {
+    "title": "Hola de nou",
+    "description": "Escriu el PIN per obrir les teves dades.",
+    "unlock": "Desbloca",
+    "unlocking": "S'està desblocant…",
+    "forgot": "He oblidat el PIN"
+  },
+  "register": {
+    "title": "Crea el teu PIN",
+    "description": "Són 6 números. Els faràs servir per obrir GestionA en aquest dispositiu.",
+    "submit": "Crea el PIN i entra",
+    "warning": "No desem el teu PIN enlloc. A Configuració pots afegir una pregunta de recuperació.",
+    "existingTitle": "Ja fas servir GestionA?",
+    "existingDescription": "Porta les dades d'un altre dispositiu i continua amb el mateix PIN.",
+    "fromDropbox": "Porta-les de Dropbox",
+    "fromDrive": "Porta-les de Google Drive"
+  },
+  "pin": {
+    "label": "PIN de 6 números",
+    "new": "PIN nou",
+    "repeat": "Repeteix el PIN",
+    "current": "PIN actual",
+    "sixDigits": "El PIN ha de tenir 6 números.",
+    "mismatch": "Els dos PIN no coincideixen.",
+    "wrong": "Aquest PIN no és correcte.",
+    "wrongCurrent": "El PIN actual no és correcte.",
+    "sameAsOld": "El PIN nou és igual que l'actual.",
+    "saveError": "No s'ha pogut desar el PIN. Torna-ho a provar.",
+    "changeTitle": "Canvia el PIN",
+    "changed": "PIN canviat."
+  },
+  "recovery": {
+    "accessTitle": "Recupera l'accés",
+    "accessDescription": "Respon la teva pregunta i tria un PIN nou.",
+    "submit": "Canvia el PIN i entra",
+    "wrongAnswer": "La resposta no és correcta.",
+    "notConfigured": "No vas configurar cap pregunta de recuperació en aquest dispositiu. Sense el PIN no es poden obrir les dades.",
+    "title": "Pregunta de recuperació",
+    "description": "Si oblides el PIN, la resposta et deixarà triar-ne un de nou. Fes servir alguna cosa que ningú més pugui endevinar.",
+    "question": "Pregunta",
+    "choose": "Tria una pregunta",
+    "customQuestion": "La teva pregunta",
+    "answer": "Resposta",
+    "incomplete": "Escriu el PIN, tria una pregunta i dona una resposta de 3 lletres com a mínim.",
+    "saved": "Pregunta de recuperació desada.",
+    "save": "Desa la pregunta",
+    "questions": {
+      "first-school": "Com es deia la teva primera escola?",
+      "first-pet": "Com es deia la teva primera mascota?",
+      "birth-city": "A quina ciutat vas néixer?",
+      "custom": "Escriure la meva pregunta"
+    }
+  },
+  "vault": {
+    "error": "No s'han pogut obrir les teves dades.",
+    "errorHint": "Torna a carregar la pàgina. Si continua igual, no esborris les dades del navegador: podries perdre-les.",
+    "loading": "S'estan obrint les teves dades…"
+  },
+  "backup": {
+    "title": "Envia a un altre dispositiu",
+    "description": "Envia una còpia xifrada per AirDrop, WhatsApp, correu o USB i obre-la a l'altre dispositiu amb el teu PIN. És una còpia puntual, no s'actualitza sola.",
+    "send": "Envia una còpia",
+    "sent": "Còpia enviada. A l'altre dispositiu, tria «Obre una còpia».",
+    "download": "Baixa una còpia",
+    "downloaded": "Còpia baixada. Només s'obre amb el teu PIN.",
+    "openCopy": "Obre una còpia",
+    "restored": "Còpia oberta.",
+    "tooBig": "El fitxer és massa gran per ser una còpia de GestionA.",
+    "needsUnlock": "Desbloca GestionA i torna-ho a provar.",
+    "unrecognized": "Aquest fitxer no és una còpia de GestionA.",
+    "wrongPin": "El PIN no obre aquesta còpia.",
+    "damaged": "La còpia està malmesa i no es pot obrir."
+  },
+  "restore": {
+    "title": "Obre les teves dades",
+    "description": "Escriu el PIN que feies servir a l'altre dispositiu.",
+    "replaceWarning": "Les dades d'aquesta còpia substituiran les que hi ha en aquest dispositiu. Escriu el PIN de la còpia per continuar.",
+    "pin": "PIN de la còpia",
+    "replace": "Substitueix les meves dades",
+    "open": "Obre les meves dades"
+  },
+  "sync": {
+    "link": "Vincula un dispositiu",
+    "syncing": "S'està sincronitzant…",
+    "tapToResume": "Reprèn la sincronització",
+    "pending": "Hi ha canvis per pujar",
+    "upToDate": "Tot al dia",
+    "paused": "En pausa fins que la reprenguis",
+    "last": "Última vegada: {when}",
+    "now": "Sincronitza ara",
+    "resume": "Reprèn",
+    "disconnect": "Desvincula",
+    "offline": "Sense connexió. Se sincronitzarà quan torni.",
+    "error": "No s'ha pogut sincronitzar. Torna-ho a provar.",
+    "otherVault": "Aquí hi ha dades d'un altre PIN o d'una altra instal·lació de GestionA."
+  },
+  "dropbox": {
+    "description": "Inicia sessió una vegada a cada dispositiu i els canvis viatgen sols. Dropbox només rep dades xifrades.",
+    "connect": "Connecta Dropbox",
+    "deleteCopy": "Esborra la còpia de Dropbox",
+    "deleteTitle": "Vols esborrar la còpia de Dropbox?",
+    "denied": "No s'ha completat l'inici de sessió de Dropbox.",
+    "expired": "La sessió de Dropbox ha caducat. Prem «Reprèn».",
+    "requestError": "Dropbox no respon. Torna-ho a provar d'aquí a una estona.",
+    "noVault": "No hi ha dades de GestionA en aquest compte de Dropbox.",
+    "firstDevice": "Dropbox ja està connectat. Crea el teu PIN i les teves dades s'hi desaran soles."
+  },
+  "drive": {
+    "description": "Inicia sessió una vegada a cada dispositiu i els canvis viatgen sols. Google només rep dades xifrades.",
+    "connect": "Connecta Google Drive",
+    "deleteCopy": "Esborra la còpia de Drive",
+    "deleteTitle": "Vols esborrar la còpia de Google Drive?",
+    "deleteDescription": "Les dades d'aquest dispositiu es queden. Els teus altres dispositius deixaran de rebre canvis.",
+    "loadError": "No s'ha pogut carregar Google. Revisa la connexió o el blocador d'anuncis.",
+    "denied": "No s'ha completat l'inici de sessió de Google.",
+    "scopeMissing": "Falta el permís de Google Drive. Torna a connectar i marca la casella.",
+    "expired": "La sessió de Google ha caducat. Prem «Reprèn».",
+    "requestError": "Google Drive no respon. Torna-ho a provar d'aquí a una estona.",
+    "noVault": "No hi ha dades de GestionA en aquest compte de Google."
+  },
+  "guide": {
+    "button": "Com es fa",
+    "title": "Connecta el teu {service}",
+    "needed": "Necessites una clau gratuïta de {service}. Es crea una sola vegada i serveix per a tots els teus dispositius.",
+    "optional": "No cal: aquest web ja té una clau i només has de prémer «Connecta». Segueix aquests passos només si prefereixes la teva.",
+    "openPage": "Obre la pàgina",
+    "copy": "Copia",
+    "copied": "Copiada",
+    "show": "Mostra",
+    "hide": "Amaga",
+    "save": "Desa i connecta",
+    "remove": "Treu la meva clau",
+    "otherDevices": "Als altres dispositius, enganxa aquesta mateixa clau. Si en crees una altra, no veuran les mateixes dades.",
+    "dropbox": {
+      "key": "App key",
+      "s1": "Entra a Dropbox amb el teu compte i comença a crear una aplicació.",
+      "s2": "Marca «Scoped access» i després «App folder». Posa-li el nom que vulguis i prem «Create app».",
+      "s3": "A la pestanya «Permissions», marca aquestes quatre caselles i prem «Submit».",
+      "s4": "A la pestanya «Settings», busca «Redirect URIs», enganxa aquesta adreça i prem «Add».",
+      "s5": "A la mateixa pestanya, copia l'«App key» i enganxa-la aquí sota. L'«App secret» no cal: no la comparteixis.",
+      "note": "GestionA només pot veure la seva pròpia carpeta de Dropbox, i el que hi desa va xifrat.",
+      "badKey": "Això no sembla una App key. Només té lletres i números, sense espais."
+    },
+    "drive": {
+      "key": "ID de client de Google",
+      "s1": "Entra a Google Cloud amb el teu compte i crea un projecte. Qualsevol nom serveix.",
+      "s2": "Amb aquest projecte seleccionat, activa l'API de Google Drive.",
+      "s3": "Omple el que demani la pantalla de consentiment, tria el públic «Extern» i afegeix el teu correu a «Usuaris de prova».",
+      "s4": "Crea un client de tipus «Aplicació web» i enganxa aquesta adreça a «Orígens autoritzats de JavaScript».",
+      "s5": "Copia l'«ID de client» que et dona Google i enganxa'l aquí sota.",
+      "note": "Si Google avisa que no ha verificat l'aplicació, és la teva: pots continuar. Si surt «origin_mismatch», revisa l'adreça del pas 4 i espera uns minuts.",
+      "badKey": "Això no sembla un ID de client. Acaba en .apps.googleusercontent.com."
+    }
+  },
+  "file": {
+    "title": "Fitxer sincronitzat",
+    "description": "Desa un fitxer xifrat en una carpeta d'iCloud, Dropbox o OneDrive. GestionA el manté al dia i el teu altre ordinador obre el mateix fitxer.",
+    "unsupported": "Aquest navegador no permet vincular fitxers. Funciona a Chrome i Edge d'ordinador.",
+    "create": "Crea un fitxer",
+    "open": "Obre'n un que ja existeix",
+    "missing": "No es troba el fitxer. Desvincula'l i torna'l a triar.",
+    "denied": "El navegador no té permís per fer servir el fitxer.",
+    "openError": "No s'ha pogut obrir el fitxer."
+  },
+  "settings": {
+    "language": "Idioma",
+    "languageError": "No s'ha pogut carregar aquest idioma. Revisa la connexió.",
+    "preferences": "Preferències",
+    "currency": "Moneda principal",
+    "currencyHelp": "Els totals, el pressupost i els gràfics fan servir aquesta moneda. Els imports en altres monedes no es converteixen.",
+    "autoLock": "Bloqueig automàtic",
+    "autoLockHelp": "Torna a demanar el PIN després d'una estona sense fer servir GestionA.",
+    "minutes": {
+      "one": "{count} minut",
+      "other": "{count} minuts"
+    },
+    "never": "Mai",
+    "about": "Quant a GestionA",
+    "aboutText": "GestionA és gratis. Si et resulta útil, pots convidar el seu autor a un cafè.",
+    "tabs": {
+      "general": "General",
+      "sync": "Vincula",
+      "security": "Seguretat"
+    }
+  },
+  "install": {
+    "title": "Instal·la com a aplicació",
+    "description": "Obre-la des de la pantalla d'inici, també sense connexió.",
+    "action": "Instal·la GestionA",
+    "done": "GestionA ja està instal·lada.",
+    "ios": "iPhone o iPad: a Safari, prem Compartir i «Afegir a la pantalla d'inici».",
+    "android": "Android o ordinador: al menú del navegador, tria «Instal·la l'aplicació»."
+  },
+  "clear": {
+    "title": "Esborra les dades d'aquest dispositiu",
+    "description": "Elimina el PIN, les subscripcions i els tiquets desats aquí. Les còpies de Drive o dels teus fitxers no es toquen.",
+    "action": "Esborra-ho tot",
+    "confirmTitle": "Vols esborrar-ho tot d'aquest dispositiu?",
+    "confirmDescription": "No es pot desfer. Si no tens cap còpia, perdràs les dades."
+  },
+  "palette": {
+    "title": "Cerca a GestionA",
+    "placeholder": "Cerca una subscripció, un tiquet o una acció",
+    "empty": "Res no coincideix amb «{query}»."
+  },
+  "reminder": {
+    "add": "Recordatori al meu calendari",
+    "addAll": "Passa-ho al meu calendari",
+    "title": "{name}: cobrament de {price}",
+    "trialTitle": "{name}: s'acaba la prova, cobrament de {price}"
+  },
+  "categories": {
+    "entertainment": "Entreteniment",
+    "music": "Música",
+    "cloud": "Núvol",
+    "games": "Videojocs",
+    "shopping": "Compres",
+    "productivity": "Productivitat",
+    "education": "Educació",
+    "social": "Xarxes socials",
+    "communication": "Comunicació",
+    "payments": "Pagaments",
+    "privacy": "Privadesa",
+    "other": "Altra"
+  },
+  "cycles": {
+    "weekly": "Setmanal",
+    "monthly": "Mensual",
+    "quarterly": "Trimestral",
+    "semiannual": "Semestral",
+    "yearly": "Anual",
+    "custom": "Personalitzat",
+    "units": {
+      "weeks": "setmanes",
+      "months": "mesos",
+      "years": "anys"
+    },
+    "every": {
+      "weeks": {
+        "one": "Cada setmana",
+        "other": "Cada {count} setmanes"
+      },
+      "months": {
+        "one": "Cada mes",
+        "other": "Cada {count} mesos"
+      },
+      "years": {
+        "one": "Cada any",
+        "other": "Cada {count} anys"
+      }
+    }
+  },
+  "subs": {
+    "add": "Afegeix una subscripció",
+    "active": {
+      "one": "{count} activa",
+      "other": "{count} actives"
+    },
+    "search": "Cerca una subscripció",
+    "anyCycle": "Qualsevol periodicitat",
+    "cycle": "Periodicitat",
+    "sort": "Ordena per",
+    "sortBy": {
+      "date": "Pròxim cobrament",
+      "price": "Més cares",
+      "name": "Nom"
+    },
+    "options": "Opcions de {name}",
+    "pause": "Posa en pausa",
+    "resume": "Reprèn",
+    "paused": "En pausa, no compta en els totals",
+    "pausedTitle": "En pausa",
+    "perYear": "{amount} l'any",
+    "renews": "Es renova {when}",
+    "trialEnds": "La prova s'acaba {when}",
+    "empty": "Encara no hi ha subscripcions",
+    "emptyHint": "Afegeix la primera i veuràs quant pagues al mes i quin dia et cobren.",
+    "editTitle": "Edita la subscripció",
+    "catalogHint": "Tria un servei o crea'n un de propi.",
+    "formHint": "Posa l'import i la data del pròxim cobrament.",
+    "searchService": "Cerca un servei",
+    "customService": "Un altre servei",
+    "backToCatalog": "Torna als serveis",
+    "repeatEvery": "Es repeteix cada",
+    "nextCharge": "Pròxim cobrament",
+    "firstCharge": "Fi de la prova i primer cobrament",
+    "trial": "Estic en període de prova",
+    "invalid": "Escriu un nom, un import més gran que zero i una data.",
+    "deleteTitle": "Vols eliminar {name}?",
+    "deleteDescription": "Deixarà d'aparèixer a les previsions. Els cobraments ja registrats es conserven."
+  },
+  "budget": {
+    "title": "Pressupost mensual",
+    "description": "Posa un límit i veuràs quant et queda cada mes.",
+    "amount": "Límit al mes ({currency})",
+    "set": "Posa un pressupost",
+    "edit": "Canvia el pressupost",
+    "remove": "Treu-lo",
+    "of": "{spent} d'un pressupost de {budget}",
+    "left": "Et queden {amount} de {budget}",
+    "over": "Et passes {amount} de {budget}"
+  },
+  "overview": {
+    "month": "Previsió: {month}",
+    "spentAndLeft": "{spent} ja cobrats i {left} per cobrar",
+    "average": "Mitjana al mes",
+    "yearly": "A l'any",
+    "excluded": {
+      "one": "{count} subscripció en una altra moneda no se suma a aquests totals en {currency}.",
+      "other": "{count} subscripcions en altres monedes no se sumen a aquests totals en {currency}."
+    },
+    "upcoming": "Pròxims 30 dies",
+    "noUpcoming": "No hi ha cobraments en els pròxims 30 dies.",
+    "openCalendar": "Mostra el calendari",
+    "categories": "Mitjana mensual per categoria",
+    "empty": "Comença per la primera subscripció"
+  },
+  "calendar": {
+    "description": "Quin dia es cobra cada subscripció.",
+    "today": "Avui",
+    "previous": "Mes anterior",
+    "next": "Mes següent",
+    "wholeMonth": "Cobraments del mes",
+    "showAll": "Mostra tot el mes",
+    "recorded": "Cobrat",
+    "expected": "Previst",
+    "empty": "Aquest mes no hi ha cobraments."
+  },
+  "chart": {
+    "title": {
+      "one": "Despesa d'aquest mes",
+      "other": "Despesa dels últims {count} mesos"
+    },
+    "period": "Període",
+    "months": {
+      "one": "{count} mes",
+      "other": "{count} mesos"
+    },
+    "current": "Aquest període",
+    "previous": "Període anterior",
+    "less": "{percent} % menys que en el període anterior",
+    "more": "{percent} % més que en el període anterior",
+    "noComparison": "Encara no hi ha cap període anterior per comparar.",
+    "add": "Afegeix un cobrament",
+    "addDescription": "Per a un pagament que no s'ha registrat sol.",
+    "link": "Subscripció",
+    "invalid": "Escriu un concepte i un import més gran que zero.",
+    "futureDate": "La data no pot ser posterior a avui.",
+    "history": "Historial de cobraments ({count})",
+    "noHistory": "Els cobraments apareixeran aquí quan arribin les seves dates.",
+    "manual": "afegit a mà",
+    "deleteOne": "Elimina el cobrament de {name}",
+    "deleteDescription": "Es traurà de l'historial el cobrament de {amount} del {date}."
+  },
+  "tickets": {
+    "add": "Afegeix un tiquet",
+    "search": "Cerca un tiquet o una botiga",
+    "anyCategory": "Totes les categories",
+    "summary": {
+      "one": "{count} tiquet, {total}",
+      "other": "{count} tiquets, {total}"
+    },
+    "empty": "Encara no hi ha tiquets",
+    "emptyHint": "Fes una foto a un tiquet i el tindràs a mà per a devolucions i garanties.",
+    "editTitle": "Edita el tiquet",
+    "formHint": "La foto es desa xifrada amb l'import i la data.",
+    "photo": "Foto del tiquet",
+    "photoHint": "Fes una foto o tria una imatge",
+    "changePhoto": "Canvia la foto",
+    "photoRequired": "Afegeix una foto del tiquet.",
+    "invalid": "Escriu un concepte i un import.",
+    "store": "Botiga",
+    "storeOptional": "Botiga (opcional)",
+    "addressOptional": "Adreça (opcional)",
+    "addLocation": "Afegeix la meva ubicació",
+    "removeLocation": "Treu la ubicació",
+    "locationError": "No s'ha pogut obtenir la teva ubicació. Revisa el permís del navegador.",
+    "map": "Mapa de la botiga",
+    "mapHelp": "Arrossega el mapa, toca un punt o fes servir les fletxes per situar la botiga.",
+    "newCategory": "Categoria nova",
+    "createCategory": "Crea la categoria",
+    "deleteTitle": "Vols eliminar el tiquet {name}?",
+    "deleteDescription": "També s'esborraran la foto i les notes.",
+    "categories": {
+      "food": "Alimentació",
+      "home": "Llar",
+      "tech": "Tecnologia",
+      "clothes": "Roba",
+      "health": "Salut",
+      "other": "Altres"
+    }
+  },
+  "methods": {
+    "one": "Mètode de pagament",
+    "description": "Assigna'ls a les subscripcions i els tiquets per veure quant passa per cadascun.",
+    "add": "Afegeix un mètode",
+    "editTitle": "Edita el mètode de pagament",
+    "empty": "Encara no hi ha mètodes de pagament",
+    "emptyHint": "Afegeix una targeta o un compte per saber què es cobra a cadascun. Mai no demanem el número complet.",
+    "formHint": "N'hi ha prou amb un nom que reconeguis.",
+    "type": "Tipus",
+    "types": {
+      "card": "Targeta",
+      "bank": "Compte bancari",
+      "wallet": "Moneder digital",
+      "cash": "Efectiu",
+      "other": "Altre"
+    },
+    "last4": "Últims 4 números",
+    "last4Invalid": "Escriu els 4 últims números o deixa el camp buit.",
+    "nameRequired": "Escriu un nom.",
+    "linked": {
+      "one": "{count} subscripció",
+      "other": "{count} subscripcions"
+    },
+    "deleteTitle": "Vols eliminar {name}?",
+    "deleteDescription": "Les subscripcions i els tiquets es conserven, però quedaran sense mètode de pagament.",
+    "ticketTotal": "Total en tiquets",
+    "monthLeft": "Per cobrar aquest mes",
+    "chartTitle": "Aquest mes i els cinc següents",
+    "chartHint": "Toca una barra per veure l'import.",
+    "series": {
+      "tickets": "Tiquets",
+      "expected": "Subscripcions"
+    }
+  }
+}

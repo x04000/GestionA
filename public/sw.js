@@ -1,9 +1,8 @@
-const CACHE_NAME = "gestiona-shell-v2";
+const CACHE_NAME = "gestiona-shell-v5";
 const CORE_FILES = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/GestionALogo.png",
   "/icons/app-icon-192.png",
   "/icons/app-icon-512.png",
   "/brands/netflix.svg",
@@ -68,6 +67,42 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data?.type !== "cache-assets") return;
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      await Promise.allSettled(
+        event.data.urls.map(async (url) => {
+          if (!(await cache.match(url))) await cache.add(url);
+        }),
+      );
+    })(),
+  );
+});
+
+// The page itself comes from the network first, so a new release shows up on
+// the next visit. Assets have a hash in their name and are safe to keep.
+async function loadPage(request, cache) {
+  try {
+    const response = await fetch(request);
+    if (response.ok) await cache.put("/index.html", response.clone());
+    return response;
+  } catch {
+    return (await cache.match("/index.html")) || Response.error();
+  }
+}
+
+async function loadAsset(request, cache) {
+  // Scripts are requested with an Origin header and were stored without it.
+  const cached = await cache.match(request, { ignoreVary: true });
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok || response.type === "opaque")
+    await cache.put(request, response.clone());
+  return response;
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -77,20 +112,12 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin && !isOsmTile) return;
 
   event.respondWith(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
-      if (cached) return cached;
-      try {
-        const response = await fetch(request);
-        if (response.ok || response.type === "opaque")
-          await cache.put(request, response.clone());
-        return response;
-      } catch (error) {
-        if (request.mode === "navigate")
-          return (await cache.match("/index.html")) || Response.error();
-        throw error;
-      }
-    })(),
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        request.mode === "navigate"
+          ? loadPage(request, cache)
+          : loadAsset(request, cache),
+      ),
   );
 });

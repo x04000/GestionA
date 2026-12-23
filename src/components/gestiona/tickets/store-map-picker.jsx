@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
+import { useI18n } from "../../../i18n/use-i18n";
 
 const ZOOM = 16;
 const TILE = 256;
@@ -24,20 +25,29 @@ function fromWorld({ x, y }) {
   };
 }
 
+const arrows = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+const KEY_STEP = 24;
+
+/** Needs a starting location; the pin always marks the centre. */
 export default function StoreMapPicker({
   location,
   onChange = () => {},
   interactive = true,
 }) {
+  const { t } = useI18n();
   const [center, setCenter] = useState(() => location);
   const [size, setSize] = useState({ width: 560, height: 220 });
   const [dragged, setDragged] = useState(false);
   const mapRef = useRef(null);
   const pointerRef = useRef(null);
-  const centerWorld = center ? toWorld(center) : null;
+  const centerWorld = toWorld(center);
 
   useEffect(() => {
-    if (!mapRef.current) return undefined;
     const observer = new ResizeObserver(([entry]) =>
       setSize({
         width: entry.contentRect.width,
@@ -49,7 +59,7 @@ export default function StoreMapPicker({
   }, []);
 
   const tiles = [];
-  if (centerWorld) {
+  {
     const firstX = Math.floor((centerWorld.x - size.width / 2) / TILE);
     const firstY = Math.floor((centerWorld.y - size.height / 2) / TILE);
     const lastX = Math.floor((centerWorld.x + size.width / 2) / TILE);
@@ -67,7 +77,6 @@ export default function StoreMapPicker({
   }
 
   const pointerDown = (event) => {
-    if (!centerWorld) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointerRef.current = {
       x: event.clientX,
@@ -93,9 +102,10 @@ export default function StoreMapPicker({
     }
   };
   const pointerUp = (event) => {
-    if (!pointerRef.current || !centerWorld) return;
+    if (!pointerRef.current) return;
     const drag = pointerRef.current;
-    if (!drag.moved) {
+    if (drag.moved) onChange(center);
+    else {
       const bounds = event.currentTarget.getBoundingClientRect();
       const picked = fromWorld({
         x: centerWorld.x + event.clientX - bounds.left - bounds.width / 2,
@@ -108,57 +118,62 @@ export default function StoreMapPicker({
     window.setTimeout(() => setDragged(false), 0);
   };
 
+  const nudge = (event) => {
+    const arrow = arrows[event.key];
+    if (!arrow) return;
+    event.preventDefault();
+    const moved = fromWorld({
+      x: centerWorld.x + arrow[0] * KEY_STEP,
+      y: centerWorld.y + arrow[1] * KEY_STEP,
+    });
+    setCenter(moved);
+    onChange(moved);
+  };
+
   return (
     <div className="overflow-hidden rounded-xl border">
-      {center ? (
-        <div
-          ref={mapRef}
-          className={`relative h-56 w-full overflow-hidden bg-muted ${interactive ? (dragged ? "cursor-grabbing" : "cursor-crosshair") : "cursor-default"}`}
-          onPointerDown={interactive ? pointerDown : undefined}
-          onPointerMove={interactive ? pointerMove : undefined}
-          onPointerUp={interactive ? pointerUp : undefined}
-          onPointerCancel={() => {
-            pointerRef.current = null;
-          }}
+      <div
+        ref={mapRef}
+        role={interactive ? "application" : "img"}
+        aria-label={t(interactive ? "tickets.mapHelp" : "tickets.map")}
+        tabIndex={interactive ? 0 : undefined}
+        className={`relative h-56 w-full overflow-hidden bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset ${interactive ? `touch-none ${dragged ? "cursor-grabbing" : "cursor-crosshair"}` : ""}`}
+        onKeyDown={interactive ? nudge : undefined}
+        onPointerDown={interactive ? pointerDown : undefined}
+        onPointerMove={interactive ? pointerMove : undefined}
+        onPointerUp={interactive ? pointerUp : undefined}
+        onPointerCancel={() => {
+          pointerRef.current = null;
+        }}
+      >
+        {tiles.map((tile) => (
+          <img
+            key={tile.key}
+            src={tile.src}
+            width={TILE}
+            height={TILE}
+            alt=""
+            draggable="false"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="pointer-events-none absolute max-w-none select-none"
+            style={{ left: tile.left, top: tile.top }}
+          />
+        ))}
+        <MapPin
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 z-10 size-9 -translate-x-1/2 -translate-y-full fill-white text-[#0f5c66]"
+        />
+      </div>
+      <div className="grid gap-1 px-3 py-2 text-xs text-muted-foreground">
+        {interactive && <p>{t("tickets.mapHelp")}</p>}
+        <a
+          className="w-fit underline underline-offset-2"
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          {tiles.map((tile) => (
-            <img
-              key={tile.key}
-              src={tile.src}
-              alt=""
-              draggable="false"
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="pointer-events-none absolute max-w-none select-none"
-              style={{
-                left: tile.left,
-                top: tile.top,
-                width: TILE,
-                height: TILE,
-              }}
-            />
-          ))}
-          <span className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-full text-primary drop-shadow">
-            <MapPin className="size-9 fill-primary/20" />
-          </span>
-          {interactive && (
-            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-md bg-background/90 px-2 py-1 text-xs shadow">
-              Arrastra el mapa y toca para fijar la tienda
-            </span>
-          )}
-        </div>
-      ) : (
-        <div className="flex h-32 items-center justify-center bg-muted/30 px-6 text-center text-sm text-muted-foreground">
-          Pulsa «Mi ubicación» para centrar el mapa. Después puedes moverlo
-          hasta la tienda.
-        </div>
-      )}
-      <div className="flex items-center justify-between gap-2 bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-        <span>© OpenStreetMap contributors</span>
-        {location && (
-          <span>
-            {location.lat.toFixed(5)}, {location.lon.toFixed(5)}
-          </span>
-        )}
+          © OpenStreetMap
+        </a>
       </div>
     </div>
   );

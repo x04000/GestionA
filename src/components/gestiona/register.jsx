@@ -1,154 +1,275 @@
-import { useState } from "react";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
-import { KeyRound, LockKeyhole, ShieldCheck } from "lucide-react";
-import logo from "../../assets/GestionALogo.png";
-import brandBanner from "../../assets/GestionABanner.png";
+import { useEffect, useRef, useState } from "react";
+import { CircleHelp, Cloud, FolderOpen } from "lucide-react";
+import { currencyForLocale, translate } from "../../i18n/core";
+import { useI18n } from "../../i18n/use-i18n";
 import { Button } from "../ui/button";
-import { Field } from "../ui/field";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp";
-import { createPinCredential } from "./libs/idb";
+import { getCloudKey, getOwnKey, setOwnKey } from "./libs/cloud-keys";
+import {
+  downloadDriveFile,
+  DRIVE_CONNECTED_KEY,
+  findDriveFile,
+  loadGoogleIdentity,
+  requestToken,
+} from "./libs/drive";
+import {
+  downloadDropboxVault,
+  finishDropboxLogin,
+  hasDropboxSession,
+  startDropboxLogin,
+} from "./libs/dropbox";
+import { readBackupFile } from "./libs/files";
+import { createPinCredential, saveEncryptedObject } from "./libs/idb";
+import { defaultPreferences, PREFERENCES_ID } from "./libs/vault-context";
+import AuthLayout from "./shared/auth-layout";
+import CloudGuide from "./shared/cloud-guide";
+import PinInput from "./shared/pin-input";
+import RestoreDialog from "./shared/restore-dialog";
 
-function PinCode({ value, onChange }) {
-  return (
-    <Field className="w-full">
-      <label className="mb-2 block text-center text-sm font-medium">
-        PIN de acceso
-      </label>
-      <InputOTP
-        autoFocus
-        maxLength={6}
-        pattern={REGEXP_ONLY_DIGITS}
-        value={value}
-        onChange={onChange}
-        containerClassName="justify-center"
-      >
-        <InputOTPGroup className="w-full justify-center gap-2">
-          {Array.from({ length: 6 }, (_, index) => (
-            <InputOTPSlot
-              className="size-11 rounded-lg border first:rounded-lg last:rounded-lg sm:size-12"
-              key={index}
-              index={index}
-            />
-          ))}
-        </InputOTPGroup>
-      </InputOTP>
-    </Field>
-  );
-}
-
-const Register = ({ onSuccess }) => {
-  const [pin, setPin] = useState("");
+function ExistingVault({ onUnlocked }) {
+  const { t } = useI18n();
+  const fileInput = useRef(null);
+  const [backup, setBackup] = useState(null);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [guide, setGuide] = useState("");
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError("");
-
-    if (pin.length !== 6 || !/^\d{6}$/.test(pin)) {
-      setError("Introduce un PIN de 6 dígitos.");
-      return;
-    }
-
+  const fetchBackup = async (load, fromDrive) => {
     setBusy(true);
+    setError("");
     try {
-      await createPinCredential(pin);
-      setSaved(true);
-      onSuccess?.();
+      setBackup({ contents: await load(), fromDrive });
     } catch (cause) {
-      console.error(cause);
-      setError("No se pudo guardar el PIN. Inténtalo de nuevo.");
+      setError(cause.message || t("common.actionError"));
     } finally {
       setBusy(false);
     }
   };
 
+  // Back from Dropbox: open the copy, or explain that there is none yet.
+  useEffect(() => {
+    let cancelled = false;
+    const resume = async () => {
+      const login = await finishDropboxLogin();
+      if (!(await hasDropboxSession())) return { error: login.error };
+      return { contents: await downloadDropboxVault() };
+    };
+    resume()
+      .catch((cause) =>
+        cause.code === "not-found"
+          ? { notice: translate("dropbox.firstDevice") }
+          : { error: cause.message },
+      )
+      .then((result) => {
+        if (cancelled) return;
+        if (result.contents)
+          setBackup({ contents: result.contents, fromDrive: false });
+        setNotice(result.notice ?? "");
+        setError(result.error ?? "");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Google opens a popup, so its script has to be ready before the click.
+  useEffect(() => {
+    if (guide === "drive") loadGoogleIdentity().catch(() => {});
+  }, [guide]);
+
+  const fromDrive = () =>
+    fetchBackup(async () => {
+      const token = await requestToken(getCloudKey("drive"));
+      const file = await findDriveFile(token);
+      if (!file) throw new Error(t("drive.noVault"));
+      return downloadDriveFile(token, file.id);
+    }, true);
+  const services = [
+    { id: "dropbox", label: "register.fromDropbox", open: startDropboxLogin },
+    { id: "drive", label: "register.fromDrive", open: fromDrive },
+  ];
+
   return (
-    <main className="relative flex min-h-svh items-center justify-center overflow-hidden bg-background px-4 py-8 sm:px-6 sm:py-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.06),transparent_58%)]"
-      />
-      <div className="relative grid w-full max-w-4xl overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xl shadow-foreground/[0.04] lg:min-h-[520px] lg:grid-cols-[1fr_1fr]">
-        <section className="relative hidden flex-col items-center justify-center gap-12 border-r border-border/70 bg-muted/30 p-10 text-center xl:gap-14 xl:p-12 lg:flex">
-          <div className="flex items-center justify-center gap-4">
-            <img
-              src={logo}
-              className="size-16 object-contain xl:size-[4.5rem]"
-              alt=""
-            />
-            <img
-              src={brandBanner}
-              className="h-auto w-48 object-contain xl:w-56"
-              alt="GestionA"
-            />
-          </div>
-          <div className="max-w-sm">
-            <p className="font-heading text-2xl font-medium leading-snug tracking-tight xl:text-[1.7rem]">
-              Tu espacio personal empieza aquí.
-            </p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Crea tu PIN para proteger tu bóveda local.
-            </p>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-500/5 px-3.5 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-            <ShieldCheck className="size-4" />
-            Tus datos cifrados con tu PIN
-          </div>
-        </section>
-
-        <section className="flex flex-col justify-center px-5 py-8 sm:px-10 lg:px-12">
-          <div className="mx-auto w-full max-w-sm">
-            <div className="mb-8 flex flex-col items-center text-center">
-              <div className="mb-6 flex items-center gap-3 lg:hidden">
-                <img src={logo} className="size-12 object-contain" alt="" />
-                <img
-                  src={brandBanner}
-                  className="h-auto w-36 object-contain"
-                  alt="GestionA"
-                />
-              </div>
-              <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <KeyRound className="size-5" />
-              </div>
-              <h1 className="font-heading text-2xl font-semibold tracking-tight">
-                Crea tu PIN
-              </h1>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Elige seis dígitos para proteger tu cuenta.
-              </p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              <PinCode value={pin} onChange={setPin} />
-              {error && (
-                <p role="alert" className="text-center text-sm text-destructive">
-                  {error}
-                </p>
-              )}
-              {saved && (
-                <p role="status" className="text-center text-sm text-emerald-600">
-                  PIN guardado correctamente.
-                </p>
-              )}
-              <Button
-                type="submit"
-                className="h-11 w-full rounded-xl"
-                disabled={busy || pin.length !== 6}
-              >
-                <LockKeyhole className="size-4" />
-                {busy ? "Creando PIN…" : "Crear PIN"}
-              </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                No compartas tu PIN: lo necesitarás para acceder a tus datos.
-              </p>
-            </form>
-          </div>
-        </section>
+    <section
+      aria-labelledby="existing-vault"
+      className="grid gap-3 border-t pt-6"
+    >
+      <div>
+        <h2 id="existing-vault" className="font-heading font-semibold">
+          {t("register.existingTitle")}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {t("register.existingDescription")}
+        </p>
       </div>
-    </main>
+      <div className="grid gap-2">
+        {services.map(({ id, label, open }) => (
+          <div key={id} className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="grow"
+              disabled={busy}
+              onPointerEnter={() => {
+                if (id === "drive") loadGoogleIdentity().catch(() => {});
+              }}
+              onClick={() => (getCloudKey(id) ? open() : setGuide(id))}
+            >
+              <Cloud aria-hidden="true" />
+              {t(label)}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="lg"
+              aria-label={`${t("guide.button")}: ${t(label)}`}
+              onClick={() => setGuide(id)}
+            >
+              <CircleHelp aria-hidden="true" />
+              {t("guide.button")}
+            </Button>
+          </div>
+        ))}
+        <Button
+          type="button"
+          variant="outline"
+          size="lg"
+          disabled={busy}
+          onClick={() => fileInput.current.click()}
+        >
+          <FolderOpen aria-hidden="true" />
+          {t("backup.openCopy")}
+        </Button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".json,.txt,application/json,text/plain"
+          aria-label={t("backup.openCopy")}
+          className="hidden"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (file) fetchBackup(() => readBackupFile(file), false);
+          }}
+        />
+      </div>
+      {notice && (
+        <p role="status" className="rounded-xl bg-muted p-3 text-sm">
+          {notice}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+      {guide && (
+        <CloudGuide
+          service={guide}
+          ownKey={getOwnKey(guide)}
+          onSave={(key) => {
+            setOwnKey(guide, key);
+            services.find((service) => service.id === guide).open();
+          }}
+          onRemove={() => setOwnKey(guide, "")}
+          onClose={() => setGuide("")}
+        />
+      )}
+      {backup && (
+        <RestoreDialog
+          backup={backup.contents}
+          replacesData={false}
+          onClose={() => setBackup(null)}
+          onRestored={(key) => {
+            if (backup.fromDrive)
+              localStorage.setItem(DRIVE_CONNECTED_KEY, "true");
+            onUnlocked(key);
+          }}
+        />
+      )}
+    </section>
   );
-};
+}
 
-export default Register;
+export default function Register({ onUnlocked }) {
+  const { t, locale } = useI18n();
+  const [pin, setPin] = useState("");
+  const [confirmPin, setConfirmPin] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const create = async (event) => {
+    event.preventDefault();
+    setError("");
+    if (pin.length !== 6) {
+      setError(t("pin.sixDigits"));
+      return;
+    }
+    if (pin !== confirmPin) {
+      setError(t("pin.mismatch"));
+      setConfirmPin("");
+      return;
+    }
+    setBusy(true);
+    try {
+      const key = await createPinCredential(pin);
+      const currency = currencyForLocale(locale);
+      if (currency !== defaultPreferences.currency)
+        await saveEncryptedObject(
+          "gestiona",
+          {
+            ...defaultPreferences,
+            id: PREFERENCES_ID,
+            recordType: "app-setting",
+            currency,
+          },
+          key,
+        );
+      onUnlocked(key);
+    } catch (cause) {
+      console.error(cause);
+      setError(t("pin.saveError"));
+      setBusy(false);
+    }
+  };
+
+  return (
+    <AuthLayout
+      title={t("register.title")}
+      description={t("register.description")}
+    >
+      <form onSubmit={create} className="grid gap-5">
+        <PinInput
+          label={t("pin.label")}
+          value={pin}
+          onChange={setPin}
+          autoFocus
+          centered
+        />
+        <PinInput
+          label={t("pin.repeat")}
+          value={confirmPin}
+          onChange={setConfirmPin}
+          centered
+        />
+        {error && (
+          <p role="alert" className="text-center text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <Button
+          type="submit"
+          size="lg"
+          disabled={busy || pin.length !== 6 || confirmPin.length !== 6}
+        >
+          {busy ? t("common.working") : t("register.submit")}
+        </Button>
+        <p className="text-center text-xs text-muted-foreground">
+          {t("register.warning")}
+        </p>
+      </form>
+      <ExistingVault onUnlocked={onUnlocked} />
+    </AuthLayout>
+  );
+}

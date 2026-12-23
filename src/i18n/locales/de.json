@@ -1,0 +1,490 @@
+{
+  "common": {
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "save": "Speichern",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "back": "Zurück",
+    "search": "Suchen",
+    "name": "Name",
+    "concept": "Bezeichnung",
+    "price": "Betrag",
+    "date": "Datum",
+    "currency": "Währung",
+    "category": "Kategorie",
+    "color": "Farbe",
+    "total": "Summe",
+    "notes": "Notizen",
+    "notesOptional": "Notizen (optional)",
+    "imageOptional": "Bild (optional)",
+    "unassigned": "Nicht zugeordnet",
+    "working": "Einen Moment…",
+    "noResults": "Keine Treffer",
+    "noResultsHint": "Versuche eine andere Suche oder entferne die Filter.",
+    "actionError": "Die Änderung konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "imageTooBig": "Das Bild ist größer als {size} MB. Wähle ein kleineres.",
+    "imageError": "Das Bild konnte nicht gelesen werden. Versuche ein anderes."
+  },
+  "app": {
+    "preparing": "GestionA wird geöffnet",
+    "storageError": "Der Browser erlaubt auf diesem Gerät kein Speichern. Verlasse den privaten Modus oder prüfe die Berechtigungen der Website und lade die Seite neu.",
+    "tagline": "Abos und Belege",
+    "madeBy": "Entwickelt von",
+    "donate": "Auf Ko-fi spenden",
+    "lock": "Sperren"
+  },
+  "nav": {
+    "menu": "Menü",
+    "main": "Hauptnavigation",
+    "more": "Mehr",
+    "skip": "Zum Inhalt springen",
+    "toggleMenu": "Menü ein- oder ausblenden",
+    "overview": "Übersicht",
+    "subscriptions": "Abos",
+    "calendar": "Kalender",
+    "tickets": "Belege",
+    "methods": "Zahlungsarten",
+    "settings": "Einstellungen",
+    "short": {
+      "overview": "Übersicht",
+      "subscriptions": "Abos",
+      "calendar": "Kalender",
+      "tickets": "Belege"
+    }
+  },
+  "theme": {
+    "useLight": "Helles Design verwenden",
+    "useDark": "Dunkles Design verwenden"
+  },
+  "auth": {
+    "pitch": "Wissen, was abgebucht wird, bevor es passiert.",
+    "privacy": "Deine Daten werden mit deiner PIN verschlüsselt und auf diesem Gerät gespeichert. Sie verlassen es nur, wenn du sie verknüpfst."
+  },
+  "login": {
+    "title": "Willkommen zurück",
+    "description": "Gib deine PIN ein, um deine Daten zu öffnen.",
+    "unlock": "Entsperren",
+    "unlocking": "Wird entsperrt…",
+    "forgot": "PIN vergessen"
+  },
+  "register": {
+    "title": "Lege deine PIN fest",
+    "description": "6 Ziffern, mit denen du GestionA auf diesem Gerät öffnest.",
+    "submit": "PIN festlegen und öffnen",
+    "warning": "Wir speichern deine PIN nirgends. In den Einstellungen kannst du eine Sicherheitsfrage hinterlegen.",
+    "existingTitle": "Nutzt du GestionA schon?",
+    "existingDescription": "Hol deine Daten von einem anderen Gerät und behalte dieselbe PIN.",
+    "fromDropbox": "Aus Dropbox holen",
+    "fromDrive": "Aus Google Drive holen"
+  },
+  "pin": {
+    "label": "6-stellige PIN",
+    "new": "Neue PIN",
+    "repeat": "PIN wiederholen",
+    "current": "Aktuelle PIN",
+    "sixDigits": "Die PIN muss 6 Ziffern haben.",
+    "mismatch": "Die beiden PINs stimmen nicht überein.",
+    "wrong": "Diese PIN ist nicht richtig.",
+    "wrongCurrent": "Die aktuelle PIN ist nicht richtig.",
+    "sameAsOld": "Die neue PIN ist dieselbe wie die aktuelle.",
+    "saveError": "Die PIN konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "changeTitle": "PIN ändern",
+    "changed": "PIN geändert."
+  },
+  "recovery": {
+    "accessTitle": "Zugang wiederherstellen",
+    "accessDescription": "Beantworte deine Frage und wähle eine neue PIN.",
+    "submit": "PIN ändern und öffnen",
+    "wrongAnswer": "Die Antwort ist nicht richtig.",
+    "notConfigured": "Auf diesem Gerät ist keine Sicherheitsfrage hinterlegt. Ohne PIN lassen sich die Daten nicht öffnen.",
+    "title": "Sicherheitsfrage",
+    "description": "Wenn du die PIN vergisst, kannst du mit der Antwort eine neue wählen. Nimm etwas, das sonst niemand erraten kann.",
+    "question": "Frage",
+    "choose": "Wähle eine Frage",
+    "customQuestion": "Deine Frage",
+    "answer": "Antwort",
+    "incomplete": "Gib deine PIN ein, wähle eine Frage und antworte mit mindestens 3 Buchstaben.",
+    "saved": "Sicherheitsfrage gespeichert.",
+    "save": "Frage speichern",
+    "questions": {
+      "first-school": "Wie hieß deine erste Schule?",
+      "first-pet": "Wie hieß dein erstes Haustier?",
+      "birth-city": "In welcher Stadt wurdest du geboren?",
+      "custom": "Eigene Frage schreiben"
+    }
+  },
+  "vault": {
+    "error": "Deine Daten konnten nicht geöffnet werden.",
+    "errorHint": "Lade die Seite neu. Hilft das nicht, lösche keine Browserdaten: Du könntest alles verlieren.",
+    "loading": "Deine Daten werden geöffnet…"
+  },
+  "backup": {
+    "title": "An ein anderes Gerät senden",
+    "description": "Schicke eine verschlüsselte Kopie per AirDrop, WhatsApp, E-Mail oder USB und öffne sie auf dem anderen Gerät mit deiner PIN. Es ist eine einmalige Kopie, die sich nicht selbst aktualisiert.",
+    "send": "Kopie senden",
+    "sent": "Kopie gesendet. Wähle auf dem anderen Gerät „Kopie öffnen“.",
+    "download": "Kopie herunterladen",
+    "downloaded": "Kopie heruntergeladen. Sie lässt sich nur mit deiner PIN öffnen.",
+    "openCopy": "Kopie öffnen",
+    "restored": "Kopie geöffnet.",
+    "tooBig": "Die Datei ist zu groß für eine GestionA-Kopie.",
+    "needsUnlock": "Entsperre GestionA und versuche es noch einmal.",
+    "unrecognized": "Diese Datei ist keine GestionA-Kopie.",
+    "wrongPin": "Diese PIN öffnet die Kopie nicht.",
+    "damaged": "Die Kopie ist beschädigt und lässt sich nicht öffnen."
+  },
+  "restore": {
+    "title": "Deine Daten öffnen",
+    "description": "Gib die PIN ein, die du auf dem anderen Gerät benutzt hast.",
+    "replaceWarning": "Die Daten dieser Kopie ersetzen die Daten auf diesem Gerät. Gib die PIN der Kopie ein, um fortzufahren.",
+    "pin": "PIN der Kopie",
+    "replace": "Meine Daten ersetzen",
+    "open": "Meine Daten öffnen"
+  },
+  "sync": {
+    "link": "Gerät verknüpfen",
+    "syncing": "Wird synchronisiert…",
+    "tapToResume": "Synchronisierung fortsetzen",
+    "pending": "Änderungen noch nicht hochgeladen",
+    "upToDate": "Alles aktuell",
+    "paused": "Pausiert, bis du sie fortsetzt",
+    "last": "Zuletzt: {when}",
+    "now": "Jetzt synchronisieren",
+    "resume": "Fortsetzen",
+    "disconnect": "Verknüpfung lösen",
+    "offline": "Keine Verbindung. Synchronisiert wird, sobald sie wieder da ist.",
+    "error": "Synchronisierung fehlgeschlagen. Versuche es noch einmal.",
+    "otherVault": "Hier liegen Daten mit einer anderen PIN oder aus einer anderen GestionA-Installation."
+  },
+  "dropbox": {
+    "description": "Melde dich auf jedem Gerät einmal an, danach wandern Änderungen von selbst. Dropbox erhält nur verschlüsselte Daten.",
+    "connect": "Dropbox verbinden",
+    "deleteCopy": "Dropbox-Kopie löschen",
+    "deleteTitle": "Kopie in Dropbox löschen?",
+    "denied": "Die Dropbox-Anmeldung wurde nicht abgeschlossen.",
+    "expired": "Die Dropbox-Sitzung ist abgelaufen. Tippe auf „Fortsetzen“.",
+    "requestError": "Dropbox antwortet nicht. Versuche es später noch einmal.",
+    "noVault": "In diesem Dropbox-Konto gibt es keine GestionA-Daten.",
+    "firstDevice": "Dropbox ist verbunden. Lege deine PIN fest, dann werden deine Daten dort automatisch gespeichert."
+  },
+  "drive": {
+    "description": "Melde dich auf jedem Gerät einmal an, danach wandern Änderungen von selbst. Google erhält nur verschlüsselte Daten.",
+    "connect": "Google Drive verbinden",
+    "deleteCopy": "Drive-Kopie löschen",
+    "deleteTitle": "Kopie in Google Drive löschen?",
+    "deleteDescription": "Die Daten auf diesem Gerät bleiben. Deine anderen Geräte erhalten keine Änderungen mehr.",
+    "loadError": "Google konnte nicht geladen werden. Prüfe die Verbindung oder den Werbeblocker.",
+    "denied": "Die Google-Anmeldung wurde nicht abgeschlossen.",
+    "scopeMissing": "Die Google-Drive-Berechtigung fehlt. Verbinde dich erneut und setze das Häkchen.",
+    "expired": "Die Google-Sitzung ist abgelaufen. Tippe auf „Fortsetzen“.",
+    "requestError": "Google Drive antwortet nicht. Versuche es später noch einmal.",
+    "noVault": "In diesem Google-Konto gibt es keine GestionA-Daten."
+  },
+  "guide": {
+    "button": "So geht's",
+    "title": "{service} verbinden",
+    "needed": "Du brauchst einen kostenlosen Schlüssel von {service}. Du erstellst ihn einmal und nutzt ihn auf allen Geräten.",
+    "optional": "Das ist nicht nötig: Diese Website hat schon einen Schlüssel, tippe einfach auf „Verbinden“. Folge den Schritten nur, wenn du lieber deinen eigenen nutzt.",
+    "openPage": "Seite öffnen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "show": "Anzeigen",
+    "hide": "Verbergen",
+    "save": "Speichern und verbinden",
+    "remove": "Meinen Schlüssel entfernen",
+    "otherDevices": "Füge auf deinen anderen Geräten denselben Schlüssel ein. Mit einem neuen sehen sie nicht dieselben Daten.",
+    "dropbox": {
+      "key": "App key",
+      "s1": "Melde dich mit deinem Konto bei Dropbox an und beginne, eine App zu erstellen.",
+      "s2": "Wähle „Scoped access“ und dann „App folder“. Gib ihr einen beliebigen Namen und klicke auf „Create app“.",
+      "s3": "Setze im Tab „Permissions“ diese vier Häkchen und klicke auf „Submit“.",
+      "s4": "Suche im Tab „Settings“ nach „Redirect URIs“, füge diese Adresse ein und klicke auf „Add“.",
+      "s5": "Kopiere im selben Tab den „App key“ und füge ihn unten ein. Das „App secret“ brauchst du nicht: Gib es nicht weiter.",
+      "note": "GestionA sieht nur den eigenen Dropbox-Ordner, und alles darin ist verschlüsselt.",
+      "badKey": "Das sieht nicht nach einem App key aus. Er besteht nur aus Buchstaben und Ziffern, ohne Leerzeichen."
+    },
+    "drive": {
+      "key": "Google-Client-ID",
+      "s1": "Melde dich mit deinem Konto bei Google Cloud an und erstelle ein Projekt. Der Name ist egal.",
+      "s2": "Aktiviere die Google Drive API, während dieses Projekt ausgewählt ist.",
+      "s3": "Fülle den Zustimmungsbildschirm aus, wähle die Zielgruppe „Extern“ und trage deine E-Mail-Adresse unter „Testnutzer“ ein.",
+      "s4": "Erstelle einen Client vom Typ „Webanwendung“ und füge diese Adresse bei „Autorisierte JavaScript-Quellen“ ein.",
+      "s5": "Kopiere die „Client-ID“ von Google und füge sie unten ein.",
+      "note": "Wenn Google warnt, dass die App nicht überprüft wurde: Es ist deine eigene, du kannst fortfahren. Bei „origin_mismatch“ prüfe die Adresse aus Schritt 4 und warte ein paar Minuten.",
+      "badKey": "Das sieht nicht nach einer Client-ID aus. Sie endet auf .apps.googleusercontent.com."
+    }
+  },
+  "file": {
+    "title": "Synchronisierte Datei",
+    "description": "Lege eine verschlüsselte Datei in einen Ordner von iCloud, Dropbox oder OneDrive. GestionA hält sie aktuell und dein anderer Computer öffnet dieselbe Datei.",
+    "unsupported": "Dieser Browser kann keine Dateien verknüpfen. Es funktioniert in Chrome und Edge am Computer.",
+    "create": "Datei anlegen",
+    "open": "Vorhandene öffnen",
+    "missing": "Die Datei wurde nicht gefunden. Löse die Verknüpfung und wähle sie neu aus.",
+    "denied": "Der Browser darf die Datei nicht verwenden.",
+    "openError": "Die Datei konnte nicht geöffnet werden."
+  },
+  "settings": {
+    "language": "Sprache",
+    "languageError": "Diese Sprache konnte nicht geladen werden. Prüfe die Verbindung.",
+    "preferences": "Vorlieben",
+    "currency": "Hauptwährung",
+    "currencyHelp": "Summen, Budget und Diagramme verwenden diese Währung. Beträge in anderen Währungen werden nicht umgerechnet.",
+    "autoLock": "Automatische Sperre",
+    "autoLockHelp": "Fragt nach einiger Zeit ohne Nutzung wieder nach der PIN.",
+    "minutes": {
+      "one": "{count} Minute",
+      "other": "{count} Minuten"
+    },
+    "never": "Nie",
+    "about": "Über GestionA",
+    "aboutText": "GestionA ist kostenlos. Wenn es dir hilft, kannst du dem Autor einen Kaffee spendieren.",
+    "tabs": {
+      "general": "Allgemein",
+      "sync": "Verknüpfen",
+      "security": "Sicherheit"
+    }
+  },
+  "install": {
+    "title": "Als App installieren",
+    "description": "Öffne sie vom Startbildschirm aus, auch ohne Verbindung.",
+    "action": "GestionA installieren",
+    "done": "GestionA ist bereits installiert.",
+    "ios": "iPhone oder iPad: Tippe in Safari auf Teilen und „Zum Home-Bildschirm“.",
+    "android": "Android oder Computer: Wähle im Browsermenü „App installieren“."
+  },
+  "clear": {
+    "title": "Daten auf diesem Gerät löschen",
+    "description": "Entfernt PIN, Abos und Belege, die hier gespeichert sind. Kopien in Drive oder in deinen Dateien bleiben unberührt.",
+    "action": "Alles löschen",
+    "confirmTitle": "Alles auf diesem Gerät löschen?",
+    "confirmDescription": "Das lässt sich nicht rückgängig machen. Ohne Kopie sind die Daten verloren."
+  },
+  "palette": {
+    "title": "GestionA durchsuchen",
+    "placeholder": "Suche ein Abo, einen Beleg oder eine Aktion",
+    "empty": "Kein Treffer für „{query}“."
+  },
+  "reminder": {
+    "add": "Erinnerung in meinem Kalender",
+    "addAll": "In meinen Kalender übernehmen",
+    "title": "{name}: Abbuchung über {price}",
+    "trialTitle": "{name}: Testphase endet, Abbuchung über {price}"
+  },
+  "categories": {
+    "entertainment": "Unterhaltung",
+    "music": "Musik",
+    "cloud": "Cloud",
+    "games": "Spiele",
+    "shopping": "Einkaufen",
+    "productivity": "Produktivität",
+    "education": "Bildung",
+    "social": "Soziale Netzwerke",
+    "communication": "Kommunikation",
+    "payments": "Zahlungen",
+    "privacy": "Datenschutz",
+    "other": "Sonstiges"
+  },
+  "cycles": {
+    "weekly": "Wöchentlich",
+    "monthly": "Monatlich",
+    "quarterly": "Vierteljährlich",
+    "semiannual": "Halbjährlich",
+    "yearly": "Jährlich",
+    "custom": "Eigener Rhythmus",
+    "units": {
+      "weeks": "Wochen",
+      "months": "Monate",
+      "years": "Jahre"
+    },
+    "every": {
+      "weeks": {
+        "one": "Jede Woche",
+        "other": "Alle {count} Wochen"
+      },
+      "months": {
+        "one": "Jeden Monat",
+        "other": "Alle {count} Monate"
+      },
+      "years": {
+        "one": "Jedes Jahr",
+        "other": "Alle {count} Jahre"
+      }
+    }
+  },
+  "subs": {
+    "add": "Abo hinzufügen",
+    "active": {
+      "one": "{count} aktiv",
+      "other": "{count} aktiv"
+    },
+    "search": "Abo suchen",
+    "anyCycle": "Jeder Rhythmus",
+    "cycle": "Rhythmus",
+    "sort": "Sortieren nach",
+    "sortBy": {
+      "date": "Nächste Abbuchung",
+      "price": "Teuerste",
+      "name": "Name"
+    },
+    "options": "Optionen für {name}",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "paused": "Pausiert, zählt nicht in den Summen",
+    "pausedTitle": "Pausiert",
+    "perYear": "{amount} im Jahr",
+    "renews": "Verlängert sich {when}",
+    "trialEnds": "Testphase endet {when}",
+    "empty": "Noch keine Abos",
+    "emptyHint": "Füge das erste hinzu und sieh, wie viel du im Monat zahlst und an welchem Tag.",
+    "editTitle": "Abo bearbeiten",
+    "catalogHint": "Wähle einen Dienst oder lege einen eigenen an.",
+    "formHint": "Gib den Betrag und das Datum der nächsten Abbuchung ein.",
+    "searchService": "Dienst suchen",
+    "customService": "Anderer Dienst",
+    "backToCatalog": "Zurück zu den Diensten",
+    "repeatEvery": "Wiederholt sich alle",
+    "nextCharge": "Nächste Abbuchung",
+    "firstCharge": "Ende der Testphase und erste Abbuchung",
+    "trial": "Ich bin in der Testphase",
+    "invalid": "Gib einen Namen, einen Betrag über null und ein Datum ein.",
+    "deleteTitle": "{name} löschen?",
+    "deleteDescription": "Es erscheint nicht mehr in deinen Prognosen. Bereits erfasste Abbuchungen bleiben erhalten."
+  },
+  "budget": {
+    "title": "Monatsbudget",
+    "description": "Setze ein Limit und sieh, wie viel jeden Monat übrig bleibt.",
+    "amount": "Limit pro Monat ({currency})",
+    "set": "Budget festlegen",
+    "edit": "Budget ändern",
+    "remove": "Entfernen",
+    "of": "{spent} von {budget} Budget",
+    "left": "{amount} von {budget} übrig",
+    "over": "{amount} über deinem Budget von {budget}"
+  },
+  "overview": {
+    "month": "Prognose für {month}",
+    "spentAndLeft": "{spent} schon abgebucht, {left} stehen noch aus",
+    "average": "Schnitt pro Monat",
+    "yearly": "Pro Jahr",
+    "excluded": {
+      "one": "{count} Abo in anderer Währung ist in diesen Summen in {currency} nicht enthalten.",
+      "other": "{count} Abos in anderen Währungen sind in diesen Summen in {currency} nicht enthalten."
+    },
+    "upcoming": "Nächste 30 Tage",
+    "noUpcoming": "Keine Abbuchungen in den nächsten 30 Tagen.",
+    "openCalendar": "Kalender ansehen",
+    "categories": "Monatsschnitt nach Kategorie",
+    "empty": "Beginne mit deinem ersten Abo"
+  },
+  "calendar": {
+    "description": "An welchem Tag jedes Abo abgebucht wird.",
+    "today": "Heute",
+    "previous": "Voriger Monat",
+    "next": "Nächster Monat",
+    "wholeMonth": "Abbuchungen im Monat",
+    "showAll": "Ganzen Monat zeigen",
+    "recorded": "Abgebucht",
+    "expected": "Erwartet",
+    "empty": "Keine Abbuchungen in diesem Monat."
+  },
+  "chart": {
+    "title": {
+      "one": "Ausgaben in diesem Monat",
+      "other": "Ausgaben der letzten {count} Monate"
+    },
+    "period": "Zeitraum",
+    "months": {
+      "one": "{count} Monat",
+      "other": "{count} Monate"
+    },
+    "current": "Dieser Zeitraum",
+    "previous": "Voriger Zeitraum",
+    "less": "{percent} % weniger als im vorigen Zeitraum",
+    "more": "{percent} % mehr als im vorigen Zeitraum",
+    "noComparison": "Es gibt noch keinen früheren Zeitraum zum Vergleich.",
+    "add": "Abbuchung hinzufügen",
+    "addDescription": "Für eine Zahlung, die nicht automatisch erfasst wurde.",
+    "link": "Abo",
+    "invalid": "Gib eine Bezeichnung und einen Betrag über null ein.",
+    "futureDate": "Das Datum darf nicht in der Zukunft liegen.",
+    "history": "Verlauf der Abbuchungen ({count})",
+    "noHistory": "Abbuchungen erscheinen hier, sobald ihr Datum erreicht ist.",
+    "manual": "von Hand hinzugefügt",
+    "deleteOne": "Abbuchung von {name} löschen",
+    "deleteDescription": "Die Abbuchung über {amount} vom {date} wird aus dem Verlauf entfernt."
+  },
+  "tickets": {
+    "add": "Beleg hinzufügen",
+    "search": "Beleg oder Geschäft suchen",
+    "anyCategory": "Alle Kategorien",
+    "summary": {
+      "one": "{count} Beleg, {total}",
+      "other": "{count} Belege, {total}"
+    },
+    "empty": "Noch keine Belege",
+    "emptyHint": "Fotografiere einen Beleg und hab ihn für Rückgabe und Garantie zur Hand.",
+    "editTitle": "Beleg bearbeiten",
+    "formHint": "Das Foto wird verschlüsselt mit Betrag und Datum gespeichert.",
+    "photo": "Foto des Belegs",
+    "photoHint": "Mach ein Foto oder wähle ein Bild",
+    "changePhoto": "Foto ändern",
+    "photoRequired": "Füge ein Foto des Belegs hinzu.",
+    "invalid": "Gib eine Bezeichnung und einen Betrag ein.",
+    "store": "Geschäft",
+    "storeOptional": "Geschäft (optional)",
+    "addressOptional": "Adresse (optional)",
+    "addLocation": "Meinen Standort hinzufügen",
+    "removeLocation": "Standort entfernen",
+    "locationError": "Dein Standort konnte nicht ermittelt werden. Prüfe die Berechtigung im Browser.",
+    "map": "Karte des Geschäfts",
+    "mapHelp": "Verschiebe die Karte, tippe auf einen Punkt oder nutze die Pfeiltasten, um das Geschäft zu setzen.",
+    "newCategory": "Neue Kategorie",
+    "createCategory": "Kategorie anlegen",
+    "deleteTitle": "Beleg {name} löschen?",
+    "deleteDescription": "Foto und Notizen werden ebenfalls gelöscht.",
+    "categories": {
+      "food": "Lebensmittel",
+      "home": "Haushalt",
+      "tech": "Technik",
+      "clothes": "Kleidung",
+      "health": "Gesundheit",
+      "other": "Sonstiges"
+    }
+  },
+  "methods": {
+    "one": "Zahlungsart",
+    "description": "Ordne sie Abos und Belegen zu und sieh, wie viel über jede läuft.",
+    "add": "Zahlungsart hinzufügen",
+    "editTitle": "Zahlungsart bearbeiten",
+    "empty": "Noch keine Zahlungsarten",
+    "emptyHint": "Füge eine Karte oder ein Konto hinzu, um zu sehen, was dort abgebucht wird. Wir fragen nie nach der vollständigen Nummer.",
+    "formHint": "Ein Name, den du wiedererkennst, genügt.",
+    "type": "Art",
+    "types": {
+      "card": "Karte",
+      "bank": "Bankkonto",
+      "wallet": "Digitale Geldbörse",
+      "cash": "Bargeld",
+      "other": "Sonstige"
+    },
+    "last4": "Letzte 4 Ziffern",
+    "last4Invalid": "Gib die letzten 4 Ziffern ein oder lass das Feld leer.",
+    "nameRequired": "Gib einen Namen ein.",
+    "linked": {
+      "one": "{count} Abo",
+      "other": "{count} Abos"
+    },
+    "deleteTitle": "{name} löschen?",
+    "deleteDescription": "Deine Abos und Belege bleiben erhalten, aber ohne Zahlungsart.",
+    "ticketTotal": "Summe der Belege",
+    "monthLeft": "Diesen Monat noch offen",
+    "chartTitle": "Dieser Monat und die nächsten fünf",
+    "chartHint": "Tippe auf einen Balken, um den Betrag zu sehen.",
+    "series": {
+      "tickets": "Belege",
+      "expected": "Abos"
+    }
+  }
+}

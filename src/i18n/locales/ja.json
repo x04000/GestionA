@@ -1,0 +1,480 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "save": "保存",
+    "edit": "編集",
+    "delete": "削除",
+    "back": "戻る",
+    "search": "検索",
+    "name": "名前",
+    "concept": "内容",
+    "price": "金額",
+    "date": "日付",
+    "currency": "通貨",
+    "category": "カテゴリ",
+    "color": "色",
+    "total": "合計",
+    "notes": "メモ",
+    "notesOptional": "メモ（任意）",
+    "imageOptional": "画像（任意）",
+    "unassigned": "未設定",
+    "working": "少々お待ちください…",
+    "noResults": "該当なし",
+    "noResultsHint": "別の言葉で検索するか、絞り込みを解除してください。",
+    "actionError": "変更を保存できませんでした。もう一度お試しください。",
+    "imageTooBig": "画像が{size} MBを超えています。小さい画像を選んでください。",
+    "imageError": "画像を読み込めませんでした。別の画像をお試しください。"
+  },
+  "app": {
+    "preparing": "GestionAを開いています",
+    "storageError": "ブラウザがこの端末への保存を許可していません。プライベートモードを終了するか、サイトの権限を確認してから再読み込みしてください。",
+    "tagline": "サブスクとレシート",
+    "madeBy": "開発:",
+    "donate": "Ko-fiで寄付する",
+    "lock": "ロック"
+  },
+  "nav": {
+    "menu": "メニュー",
+    "main": "メインナビゲーション",
+    "more": "その他",
+    "skip": "本文へ移動",
+    "toggleMenu": "メニューの表示切り替え",
+    "overview": "概要",
+    "subscriptions": "サブスク",
+    "calendar": "カレンダー",
+    "tickets": "レシート",
+    "methods": "支払い方法",
+    "settings": "設定",
+    "short": {
+      "overview": "概要",
+      "subscriptions": "サブスク",
+      "calendar": "カレンダー",
+      "tickets": "レシート"
+    }
+  },
+  "theme": {
+    "useLight": "ライトテーマにする",
+    "useDark": "ダークテーマにする"
+  },
+  "auth": {
+    "pitch": "次の請求を、引き落とし前に確認。",
+    "privacy": "データはPINで暗号化され、この端末に保存されます。連携しない限り、外部には送信されません。"
+  },
+  "login": {
+    "title": "おかえりなさい",
+    "description": "PINを入力してデータを開きます。",
+    "unlock": "ロック解除",
+    "unlocking": "解除しています…",
+    "forgot": "PINを忘れた"
+  },
+  "register": {
+    "title": "PINを作成",
+    "description": "この端末でGestionAを開くための6桁の数字です。",
+    "submit": "PINを作成して開く",
+    "warning": "PINは当方では一切保存しません。設定で復元用の質問を追加できます。",
+    "existingTitle": "すでにGestionAをお使いですか？",
+    "existingDescription": "別の端末からデータを移し、同じPINで続けられます。",
+    "fromDropbox": "Dropboxから取り込む",
+    "fromDrive": "Google Driveから取り込む"
+  },
+  "pin": {
+    "label": "6桁のPIN",
+    "new": "新しいPIN",
+    "repeat": "PINを再入力",
+    "current": "現在のPIN",
+    "sixDigits": "PINは6桁で入力してください。",
+    "mismatch": "2つのPINが一致しません。",
+    "wrong": "PINが正しくありません。",
+    "wrongCurrent": "現在のPINが正しくありません。",
+    "sameAsOld": "新しいPINが現在のPINと同じです。",
+    "saveError": "PINを保存できませんでした。もう一度お試しください。",
+    "changeTitle": "PINを変更",
+    "changed": "PINを変更しました。"
+  },
+  "recovery": {
+    "accessTitle": "アクセスを復元",
+    "accessDescription": "質問に答えて、新しいPINを決めてください。",
+    "submit": "PINを変更して開く",
+    "wrongAnswer": "答えが正しくありません。",
+    "notConfigured": "この端末には復元用の質問が設定されていません。PINがないとデータを開けません。",
+    "title": "復元用の質問",
+    "description": "PINを忘れたとき、答えを入力すると新しいPINを決められます。他の人に推測されない内容にしてください。",
+    "question": "質問",
+    "choose": "質問を選ぶ",
+    "customQuestion": "自分の質問",
+    "answer": "答え",
+    "incomplete": "PINを入力し、質問を選び、3文字以上で答えてください。",
+    "saved": "復元用の質問を保存しました。",
+    "save": "質問を保存",
+    "questions": {
+      "first-school": "最初に通った学校の名前は？",
+      "first-pet": "最初に飼ったペットの名前は？",
+      "birth-city": "生まれた市区町村は？",
+      "custom": "自分で質問を書く"
+    }
+  },
+  "vault": {
+    "error": "データを開けませんでした。",
+    "errorHint": "ページを再読み込みしてください。直らない場合も、ブラウザのデータは消さないでください。データを失うおそれがあります。",
+    "loading": "データを開いています…"
+  },
+  "backup": {
+    "title": "別の端末に送る",
+    "description": "暗号化したコピーをAirDrop、WhatsApp、メール、USBで送り、別の端末でPINを使って開きます。その時点のコピーなので、自動では更新されません。",
+    "send": "コピーを送る",
+    "sent": "送信しました。別の端末で「コピーを開く」を選んでください。",
+    "download": "コピーをダウンロード",
+    "downloaded": "ダウンロードしました。PINがないと開けません。",
+    "openCopy": "コピーを開く",
+    "restored": "コピーを開きました。",
+    "tooBig": "ファイルが大きすぎるため、GestionAのコピーではありません。",
+    "needsUnlock": "GestionAのロックを解除してから、もう一度お試しください。",
+    "unrecognized": "このファイルはGestionAのコピーではありません。",
+    "wrongPin": "このPINではコピーを開けません。",
+    "damaged": "コピーが破損しているため開けません。"
+  },
+  "restore": {
+    "title": "データを開く",
+    "description": "別の端末で使っていたPINを入力してください。",
+    "replaceWarning": "この端末のデータは、コピーの内容に置き換わります。続けるにはコピーのPINを入力してください。",
+    "pin": "コピーのPIN",
+    "replace": "データを置き換える",
+    "open": "データを開く"
+  },
+  "sync": {
+    "link": "端末を連携",
+    "syncing": "同期しています…",
+    "tapToResume": "同期を再開",
+    "pending": "未送信の変更があります",
+    "upToDate": "最新の状態です",
+    "paused": "一時停止中（再開が必要です）",
+    "last": "前回: {when}",
+    "now": "今すぐ同期",
+    "resume": "再開",
+    "disconnect": "連携を解除",
+    "offline": "オフラインです。接続が戻ると同期します。",
+    "error": "同期できませんでした。もう一度お試しください。",
+    "otherVault": "別のPIN、または別のGestionAのデータが入っています。"
+  },
+  "dropbox": {
+    "description": "各端末で一度ログインすれば、変更が自動で反映されます。Dropboxに送られるのは暗号化されたデータだけです。",
+    "connect": "Dropboxに接続",
+    "deleteCopy": "Dropboxのコピーを削除",
+    "deleteTitle": "Dropboxのコピーを削除しますか？",
+    "denied": "Dropboxのログインが完了しませんでした。",
+    "expired": "Dropboxのセッションが切れました。「再開」を押してください。",
+    "requestError": "Dropboxが応答しません。しばらくしてからお試しください。",
+    "noVault": "このDropboxアカウントにはGestionAのデータがありません。",
+    "firstDevice": "Dropboxに接続しました。PINを作成すると、データが自動で保存されます。"
+  },
+  "drive": {
+    "description": "各端末で一度ログインすれば、変更が自動で反映されます。Googleに送られるのは暗号化されたデータだけです。",
+    "connect": "Google Driveに接続",
+    "deleteCopy": "Driveのコピーを削除",
+    "deleteTitle": "Google Driveのコピーを削除しますか？",
+    "deleteDescription": "この端末のデータは残ります。他の端末には変更が届かなくなります。",
+    "loadError": "Googleを読み込めませんでした。接続や広告ブロッカーを確認してください。",
+    "denied": "Googleのログインが完了しませんでした。",
+    "scopeMissing": "Google Driveの権限がありません。もう一度接続し、チェックを入れてください。",
+    "expired": "Googleのセッションが切れました。「再開」を押してください。",
+    "requestError": "Google Driveが応答しません。しばらくしてからお試しください。",
+    "noVault": "このGoogleアカウントにはGestionAのデータがありません。"
+  },
+  "guide": {
+    "button": "設定方法",
+    "title": "{service}に接続",
+    "needed": "{service}の無料キーが必要です。一度作れば、すべての端末で使えます。",
+    "optional": "この手順は不要です。このサイトにはすでにキーがあるので、接続ボタンを押すだけで使えます。自分のキーを使いたい場合だけ進めてください。",
+    "openPage": "ページを開く",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "show": "表示",
+    "hide": "非表示",
+    "save": "保存して接続",
+    "remove": "自分のキーを削除",
+    "otherDevices": "他の端末でも同じキーを貼り付けてください。別のキーを作ると、同じデータは表示されません。",
+    "dropbox": {
+      "key": "App key",
+      "s1": "自分のアカウントでDropboxにログインし、アプリの作成を始めます。",
+      "s2": "「Scoped access」、次に「App folder」を選びます。好きな名前を付けて「Create app」を押します。",
+      "s3": "「Permissions」タブで次の4項目にチェックを入れ、「Submit」を押します。",
+      "s4": "「Settings」タブの「Redirect URIs」にこのアドレスを貼り付け、「Add」を押します。",
+      "s5": "同じタブの「App key」をコピーし、下に貼り付けます。「App secret」は不要です。他人に教えないでください。",
+      "note": "GestionAが見られるのは専用のDropboxフォルダだけで、保存する内容は暗号化されています。",
+      "badKey": "App keyではないようです。空白のない英数字だけの文字列です。"
+    },
+    "drive": {
+      "key": "GoogleクライアントID",
+      "s1": "自分のアカウントでGoogle Cloudにログインし、プロジェクトを作成します。名前は何でもかまいません。",
+      "s2": "そのプロジェクトを選んだ状態で、Google Drive APIを有効にします。",
+      "s3": "同意画面の必要事項を入力し、対象に「外部」を選び、「テストユーザー」に自分のメールアドレスを追加します。",
+      "s4": "種類が「ウェブ アプリケーション」のクライアントを作成し、「承認済みの JavaScript 生成元」にこのアドレスを貼り付けます。",
+      "s5": "Googleが発行した「クライアント ID」をコピーし、下に貼り付けます。",
+      "note": "Googleがアプリを確認していないと警告しても、自分のアプリなので続行できます。「origin_mismatch」と出たら、手順4のアドレスを確認し、数分待ってください。",
+      "badKey": "クライアントIDではないようです。末尾は .apps.googleusercontent.com です。"
+    }
+  },
+  "file": {
+    "title": "同期ファイル",
+    "description": "iCloud、Dropbox、OneDriveのフォルダに暗号化ファイルを置きます。GestionAが常に更新し、別のパソコンでも同じファイルを開けます。",
+    "unsupported": "このブラウザではファイルを連携できません。パソコンのChromeとEdgeで使えます。",
+    "create": "ファイルを作成",
+    "open": "既存のファイルを開く",
+    "missing": "ファイルが見つかりません。連携を解除して選び直してください。",
+    "denied": "ブラウザにファイルを使う権限がありません。",
+    "openError": "ファイルを開けませんでした。"
+  },
+  "settings": {
+    "language": "言語",
+    "languageError": "言語を読み込めませんでした。接続を確認してください。",
+    "preferences": "基本設定",
+    "currency": "メイン通貨",
+    "currencyHelp": "合計、予算、グラフはこの通貨で表示します。他の通貨の金額は換算しません。",
+    "autoLock": "自動ロック",
+    "autoLockHelp": "しばらく使わないと、もう一度PINを求めます。",
+    "minutes": {
+      "other": "{count}分"
+    },
+    "never": "しない",
+    "about": "GestionAについて",
+    "aboutText": "GestionAは無料です。お役に立てたら、作者にコーヒーをごちそうしてください。",
+    "tabs": {
+      "general": "一般",
+      "sync": "連携",
+      "security": "セキュリティ"
+    }
+  },
+  "install": {
+    "title": "アプリとしてインストール",
+    "description": "ホーム画面から開けます。オフラインでも使えます。",
+    "action": "GestionAをインストール",
+    "done": "GestionAはインストール済みです。",
+    "ios": "iPhoneまたはiPad: Safariで共有を押し、「ホーム画面に追加」を選びます。",
+    "android": "Androidまたはパソコン: ブラウザのメニューで「アプリをインストール」を選びます。"
+  },
+  "clear": {
+    "title": "この端末のデータを削除",
+    "description": "この端末のPIN、サブスク、レシートを削除します。Driveやファイルのコピーには影響しません。",
+    "action": "すべて削除",
+    "confirmTitle": "この端末のデータをすべて削除しますか？",
+    "confirmDescription": "元に戻せません。コピーがない場合、データは失われます。"
+  },
+  "palette": {
+    "title": "GestionA内を検索",
+    "placeholder": "サブスク、レシート、操作を検索",
+    "empty": "「{query}」に一致するものはありません。"
+  },
+  "reminder": {
+    "add": "カレンダーに通知を追加",
+    "addAll": "カレンダーに追加",
+    "title": "{name}: {price}の請求",
+    "trialTitle": "{name}: お試し終了、{price}の請求"
+  },
+  "categories": {
+    "entertainment": "エンタメ",
+    "music": "音楽",
+    "cloud": "クラウド",
+    "games": "ゲーム",
+    "shopping": "買い物",
+    "productivity": "仕事効率化",
+    "education": "教育",
+    "social": "SNS",
+    "communication": "コミュニケーション",
+    "payments": "決済",
+    "privacy": "プライバシー",
+    "other": "その他"
+  },
+  "cycles": {
+    "weekly": "毎週",
+    "monthly": "毎月",
+    "quarterly": "3か月ごと",
+    "semiannual": "6か月ごと",
+    "yearly": "毎年",
+    "custom": "カスタム",
+    "units": {
+      "weeks": "週間",
+      "months": "か月",
+      "years": "年"
+    },
+    "every": {
+      "weeks": {
+        "other": "{count}週間ごと"
+      },
+      "months": {
+        "other": "{count}か月ごと"
+      },
+      "years": {
+        "other": "{count}年ごと"
+      }
+    }
+  },
+  "subs": {
+    "add": "サブスクを追加",
+    "active": {
+      "other": "{count}件が有効"
+    },
+    "search": "サブスクを検索",
+    "anyCycle": "すべての周期",
+    "cycle": "支払い周期",
+    "sort": "並べ替え",
+    "sortBy": {
+      "date": "次の請求日",
+      "price": "金額が高い順",
+      "name": "名前"
+    },
+    "options": "{name}のオプション",
+    "pause": "一時停止",
+    "resume": "再開",
+    "paused": "一時停止中（合計に含みません）",
+    "pausedTitle": "一時停止中",
+    "perYear": "年間{amount}",
+    "renews": "更新: {when}",
+    "trialEnds": "お試し終了: {when}",
+    "empty": "サブスクはまだありません",
+    "emptyHint": "最初の1件を追加すると、毎月の支払額と請求日がわかります。",
+    "editTitle": "サブスクを編集",
+    "catalogHint": "サービスを選ぶか、自分で作成してください。",
+    "formHint": "金額と次の請求日を入力してください。",
+    "searchService": "サービスを検索",
+    "customService": "その他のサービス",
+    "backToCatalog": "サービス一覧に戻る",
+    "repeatEvery": "繰り返しの間隔",
+    "nextCharge": "次の請求日",
+    "firstCharge": "お試し終了日（初回請求日）",
+    "trial": "無料お試し中",
+    "invalid": "名前、0より大きい金額、日付を入力してください。",
+    "deleteTitle": "{name}を削除しますか？",
+    "deleteDescription": "予測に表示されなくなります。記録済みの請求は残ります。"
+  },
+  "budget": {
+    "title": "月の予算",
+    "description": "上限を決めると、毎月の残額がわかります。",
+    "amount": "月の上限（{currency}）",
+    "set": "予算を設定",
+    "edit": "予算を変更",
+    "remove": "削除",
+    "of": "予算{budget}のうち{spent}",
+    "left": "残り{amount}（予算{budget}）",
+    "over": "{amount}超過（予算{budget}）"
+  },
+  "overview": {
+    "month": "{month}の見込み",
+    "spentAndLeft": "請求済み{spent}、今後{left}",
+    "average": "月平均",
+    "yearly": "年間",
+    "excluded": {
+      "other": "他の通貨のサブスク{count}件は、この{currency}の合計に含まれていません。"
+    },
+    "upcoming": "今後30日間",
+    "noUpcoming": "今後30日間に請求はありません。",
+    "openCalendar": "カレンダーを見る",
+    "categories": "カテゴリ別の月平均",
+    "empty": "最初のサブスクを追加しましょう"
+  },
+  "calendar": {
+    "description": "各サブスクの請求日です。",
+    "today": "今日",
+    "previous": "前の月",
+    "next": "次の月",
+    "wholeMonth": "今月の請求",
+    "showAll": "月全体を表示",
+    "recorded": "請求済み",
+    "expected": "予定",
+    "empty": "この月に請求はありません。"
+  },
+  "chart": {
+    "title": {
+      "other": "過去{count}か月の支出"
+    },
+    "period": "期間",
+    "months": {
+      "other": "{count}か月"
+    },
+    "current": "今期",
+    "previous": "前期",
+    "less": "前期より{percent}%減",
+    "more": "前期より{percent}%増",
+    "noComparison": "比較できる前の期間がまだありません。",
+    "add": "請求を追加",
+    "addDescription": "自動で記録されなかった支払いを追加します。",
+    "link": "サブスク",
+    "invalid": "内容と0より大きい金額を入力してください。",
+    "futureDate": "今日より後の日付は選べません。",
+    "history": "請求履歴（{count}）",
+    "noHistory": "請求日になると、ここに表示されます。",
+    "manual": "手動で追加",
+    "deleteOne": "{name}の請求を削除",
+    "deleteDescription": "{date}の{amount}の請求を履歴から削除します。"
+  },
+  "tickets": {
+    "add": "レシートを追加",
+    "search": "レシートや店舗を検索",
+    "anyCategory": "すべてのカテゴリ",
+    "summary": {
+      "other": "{count}件、{total}"
+    },
+    "empty": "レシートはまだありません",
+    "emptyHint": "レシートを撮影しておくと、返品や保証のときにすぐ見つかります。",
+    "editTitle": "レシートを編集",
+    "formHint": "写真は金額と日付とともに暗号化して保存します。",
+    "photo": "レシートの写真",
+    "photoHint": "写真を撮るか、画像を選ぶ",
+    "changePhoto": "写真を変更",
+    "photoRequired": "レシートの写真を追加してください。",
+    "invalid": "内容と金額を入力してください。",
+    "store": "店舗",
+    "storeOptional": "店舗（任意）",
+    "addressOptional": "住所（任意）",
+    "addLocation": "現在地を追加",
+    "removeLocation": "位置情報を削除",
+    "locationError": "現在地を取得できませんでした。ブラウザの権限を確認してください。",
+    "map": "店舗の地図",
+    "mapHelp": "地図をドラッグするか、地点をタップするか、矢印キーで店舗の位置を決めてください。",
+    "newCategory": "新しいカテゴリ",
+    "createCategory": "カテゴリを作成",
+    "deleteTitle": "レシート「{name}」を削除しますか？",
+    "deleteDescription": "写真とメモも削除されます。",
+    "categories": {
+      "food": "食品",
+      "home": "住まい",
+      "tech": "家電・IT",
+      "clothes": "衣類",
+      "health": "健康",
+      "other": "その他"
+    }
+  },
+  "methods": {
+    "one": "支払い方法",
+    "description": "サブスクやレシートに設定すると、それぞれの利用額がわかります。",
+    "add": "支払い方法を追加",
+    "editTitle": "支払い方法を編集",
+    "empty": "支払い方法はまだありません",
+    "emptyHint": "カードや口座を追加すると、何がどこから引き落とされるかがわかります。番号全体を求めることはありません。",
+    "formHint": "自分でわかる名前だけで十分です。",
+    "type": "種類",
+    "types": {
+      "card": "カード",
+      "bank": "銀行口座",
+      "wallet": "電子ウォレット",
+      "cash": "現金",
+      "other": "その他"
+    },
+    "last4": "下4桁",
+    "last4Invalid": "下4桁を入力するか、空欄にしてください。",
+    "nameRequired": "名前を入力してください。",
+    "linked": {
+      "other": "サブスク{count}件"
+    },
+    "deleteTitle": "{name}を削除しますか？",
+    "deleteDescription": "サブスクとレシートは残りますが、支払い方法は未設定になります。",
+    "ticketTotal": "レシートの合計",
+    "monthLeft": "今月の残りの請求",
+    "chartTitle": "今月と今後5か月",
+    "chartHint": "棒をタップすると金額が表示されます。",
+    "series": {
+      "tickets": "レシート",
+      "expected": "サブスク"
+    }
+  }
+}

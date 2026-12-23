@@ -1,0 +1,490 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "search": "Search",
+    "name": "Name",
+    "concept": "Description",
+    "price": "Amount",
+    "date": "Date",
+    "currency": "Currency",
+    "category": "Category",
+    "color": "Colour",
+    "total": "Total",
+    "notes": "Notes",
+    "notesOptional": "Notes (optional)",
+    "imageOptional": "Image (optional)",
+    "unassigned": "Not assigned",
+    "working": "One moment…",
+    "noResults": "No matches",
+    "noResultsHint": "Try another search or clear the filters.",
+    "actionError": "The change could not be saved. Try again.",
+    "imageTooBig": "The image is larger than {size} MB. Choose a smaller one.",
+    "imageError": "The image could not be read. Try another one."
+  },
+  "app": {
+    "preparing": "Opening GestionA",
+    "storageError": "Your browser is blocking storage on this device. Leave private mode or check the site permissions, then reload the page.",
+    "tagline": "Subscriptions and receipts",
+    "madeBy": "Developed by",
+    "donate": "Donate on Ko-fi",
+    "lock": "Lock"
+  },
+  "nav": {
+    "menu": "Menu",
+    "main": "Main navigation",
+    "more": "More",
+    "skip": "Skip to content",
+    "toggleMenu": "Show or hide the menu",
+    "overview": "Overview",
+    "subscriptions": "Subscriptions",
+    "calendar": "Calendar",
+    "tickets": "Receipts",
+    "methods": "Payment methods",
+    "settings": "Settings",
+    "short": {
+      "overview": "Overview",
+      "subscriptions": "Subs",
+      "calendar": "Calendar",
+      "tickets": "Receipts"
+    }
+  },
+  "theme": {
+    "useLight": "Use light theme",
+    "useDark": "Use dark theme"
+  },
+  "auth": {
+    "pitch": "Know what you will be charged before it happens.",
+    "privacy": "Your data is encrypted with your PIN and stored on this device. It only leaves if you link it."
+  },
+  "login": {
+    "title": "Welcome back",
+    "description": "Enter your PIN to open your data.",
+    "unlock": "Unlock",
+    "unlocking": "Unlocking…",
+    "forgot": "I forgot my PIN"
+  },
+  "register": {
+    "title": "Create your PIN",
+    "description": "Six digits you will use to open GestionA on this device.",
+    "submit": "Create PIN and enter",
+    "warning": "We do not store your PIN anywhere. You can add a recovery question in Settings.",
+    "existingTitle": "Already using GestionA?",
+    "existingDescription": "Bring your data from another device and keep the same PIN.",
+    "fromDropbox": "Bring from Dropbox",
+    "fromDrive": "Bring from Google Drive"
+  },
+  "pin": {
+    "label": "6-digit PIN",
+    "new": "New PIN",
+    "repeat": "Repeat the PIN",
+    "current": "Current PIN",
+    "sixDigits": "The PIN must have 6 digits.",
+    "mismatch": "The two PINs do not match.",
+    "wrong": "That PIN is not correct.",
+    "wrongCurrent": "The current PIN is not correct.",
+    "sameAsOld": "The new PIN is the same as the current one.",
+    "saveError": "The PIN could not be saved. Try again.",
+    "changeTitle": "Change PIN",
+    "changed": "PIN changed."
+  },
+  "recovery": {
+    "accessTitle": "Recover access",
+    "accessDescription": "Answer your question and choose a new PIN.",
+    "submit": "Change PIN and enter",
+    "wrongAnswer": "That answer is not correct.",
+    "notConfigured": "You did not set a recovery question on this device. The data cannot be opened without the PIN.",
+    "title": "Recovery question",
+    "description": "If you forget your PIN, the answer lets you choose a new one. Use something nobody else could guess.",
+    "question": "Question",
+    "choose": "Choose a question",
+    "customQuestion": "Your question",
+    "answer": "Answer",
+    "incomplete": "Enter your PIN, choose a question and give an answer of at least 3 letters.",
+    "saved": "Recovery question saved.",
+    "save": "Save question",
+    "questions": {
+      "first-school": "What was the name of your first school?",
+      "first-pet": "What was the name of your first pet?",
+      "birth-city": "What city were you born in?",
+      "custom": "Write my own question"
+    }
+  },
+  "vault": {
+    "error": "Your data could not be opened.",
+    "errorHint": "Reload the page. If that does not help, do not clear your browser data: you could lose it.",
+    "loading": "Opening your data…"
+  },
+  "backup": {
+    "title": "Send to another device",
+    "description": "Send an encrypted copy by AirDrop, WhatsApp, email or USB and open it on the other device with your PIN. It is a one-off copy and does not update itself.",
+    "send": "Send copy",
+    "sent": "Copy sent. On the other device, choose “Open a copy”.",
+    "download": "Download copy",
+    "downloaded": "Copy downloaded. It only opens with your PIN.",
+    "openCopy": "Open a copy",
+    "restored": "Copy opened.",
+    "tooBig": "The file is too large to be a GestionA copy.",
+    "needsUnlock": "Unlock GestionA and try again.",
+    "unrecognized": "This file is not a GestionA copy.",
+    "wrongPin": "That PIN does not open this copy.",
+    "damaged": "The copy is damaged and cannot be opened."
+  },
+  "restore": {
+    "title": "Open your data",
+    "description": "Enter the PIN you used on the other device.",
+    "replaceWarning": "The data in this copy will replace what is on this device. Enter the PIN of the copy to continue.",
+    "pin": "PIN of the copy",
+    "replace": "Replace my data",
+    "open": "Open my data"
+  },
+  "sync": {
+    "link": "Link a device",
+    "syncing": "Syncing…",
+    "tapToResume": "Resume syncing",
+    "pending": "Changes waiting to upload",
+    "upToDate": "Up to date",
+    "paused": "Paused until you resume it",
+    "last": "Last time: {when}",
+    "now": "Sync now",
+    "resume": "Resume",
+    "disconnect": "Unlink",
+    "offline": "No connection. It will sync when you are back online.",
+    "error": "Could not sync. Try again.",
+    "otherVault": "This holds data from another PIN or another GestionA install."
+  },
+  "dropbox": {
+    "description": "Sign in once on each device and changes travel on their own. Dropbox only receives encrypted data.",
+    "connect": "Connect Dropbox",
+    "deleteCopy": "Delete the Dropbox copy",
+    "deleteTitle": "Delete the Dropbox copy?",
+    "denied": "The Dropbox sign-in was not completed.",
+    "expired": "The Dropbox session has expired. Press “Resume”.",
+    "requestError": "Dropbox is not responding. Try again in a while.",
+    "noVault": "There is no GestionA data in this Dropbox account.",
+    "firstDevice": "Dropbox is connected. Create your PIN and your data will be saved there on its own."
+  },
+  "drive": {
+    "description": "Sign in once on each device and changes travel on their own. Google only receives encrypted data.",
+    "connect": "Connect Google Drive",
+    "deleteCopy": "Delete the Drive copy",
+    "deleteTitle": "Delete the Google Drive copy?",
+    "deleteDescription": "The data on this device stays. Your other devices will stop receiving changes.",
+    "loadError": "Google could not be loaded. Check your connection or ad blocker.",
+    "denied": "The Google sign-in was not completed.",
+    "scopeMissing": "The Google Drive permission is missing. Connect again and tick the box.",
+    "expired": "The Google session has expired. Press “Resume”.",
+    "requestError": "Google Drive is not responding. Try again in a while.",
+    "noVault": "There is no GestionA data in this Google account."
+  },
+  "guide": {
+    "button": "How to do it",
+    "title": "Connect your {service}",
+    "needed": "You need a free {service} key. You create it once and it works for all your devices.",
+    "optional": "You don't need this: the site already has a key, so just press “Connect”. Follow these steps only if you prefer your own.",
+    "openPage": "Open the page",
+    "copy": "Copy",
+    "copied": "Copied",
+    "show": "Show",
+    "hide": "Hide",
+    "save": "Save and connect",
+    "remove": "Remove my key",
+    "otherDevices": "On your other devices, paste this same key. If you create another one, they won't see the same data.",
+    "dropbox": {
+      "key": "App key",
+      "s1": "Sign in to Dropbox with your account and start creating an app.",
+      "s2": "Choose “Scoped access” and then “App folder”. Give it any name and press “Create app”.",
+      "s3": "In the “Permissions” tab, tick these four boxes and press “Submit”.",
+      "s4": "In the “Settings” tab, find “Redirect URIs”, paste this address and press “Add”.",
+      "s5": "In that same tab, copy the “App key” and paste it below. You don't need the “App secret”: don't share it.",
+      "note": "GestionA can only see its own Dropbox folder, and what it stores there is encrypted.",
+      "badKey": "That doesn't look like an App key. It only has letters and numbers, with no spaces."
+    },
+    "drive": {
+      "key": "Google client ID",
+      "s1": "Sign in to Google Cloud with your account and create a project. Any name will do.",
+      "s2": "With that project selected, enable the Google Drive API.",
+      "s3": "Fill in what the consent screen asks for, choose the “External” audience and add your email under “Test users”.",
+      "s4": "Create a client of type “Web application” and paste this address into “Authorized JavaScript origins”.",
+      "s5": "Copy the “Client ID” Google gives you and paste it below.",
+      "note": "If Google warns that it hasn't verified the app, it is your own: you can continue. If you see “origin_mismatch”, check the address in step 4 and wait a few minutes.",
+      "badKey": "That doesn't look like a client ID. It ends in .apps.googleusercontent.com."
+    }
+  },
+  "file": {
+    "title": "Synced file",
+    "description": "Keep an encrypted file in an iCloud, Dropbox or OneDrive folder. GestionA keeps it current and your other computer opens the same file.",
+    "unsupported": "This browser cannot link files. It works in Chrome and Edge on a computer.",
+    "create": "Create file",
+    "open": "Open an existing one",
+    "missing": "The file cannot be found. Unlink it and choose it again.",
+    "denied": "The browser has no permission to use the file.",
+    "openError": "The file could not be opened."
+  },
+  "settings": {
+    "language": "Language",
+    "languageError": "That language could not be loaded. Check your connection.",
+    "preferences": "Preferences",
+    "currency": "Main currency",
+    "currencyHelp": "Totals, budget and charts use this currency. Amounts in other currencies are not converted.",
+    "autoLock": "Automatic lock",
+    "autoLockHelp": "Asks for the PIN again after a while without using GestionA.",
+    "minutes": {
+      "one": "{count} minute",
+      "other": "{count} minutes"
+    },
+    "never": "Never",
+    "about": "About GestionA",
+    "aboutText": "GestionA is free. If you find it useful, you can buy its author a coffee.",
+    "tabs": {
+      "general": "General",
+      "sync": "Link",
+      "security": "Security"
+    }
+  },
+  "install": {
+    "title": "Install as an app",
+    "description": "Open it from your home screen, even offline.",
+    "action": "Install GestionA",
+    "done": "GestionA is already installed.",
+    "ios": "iPhone or iPad: in Safari, tap Share and “Add to Home Screen”.",
+    "android": "Android or computer: in the browser menu, choose “Install app”."
+  },
+  "clear": {
+    "title": "Delete the data on this device",
+    "description": "Removes the PIN, subscriptions and receipts stored here. Copies in Drive or in your files are not touched.",
+    "action": "Delete everything",
+    "confirmTitle": "Delete everything on this device?",
+    "confirmDescription": "This cannot be undone. Without a copy, you will lose the data."
+  },
+  "palette": {
+    "title": "Search GestionA",
+    "placeholder": "Search for a subscription, a receipt or an action",
+    "empty": "Nothing matches “{query}”."
+  },
+  "reminder": {
+    "add": "Reminder in my calendar",
+    "addAll": "Add to my calendar",
+    "title": "{name}: {price} charge",
+    "trialTitle": "{name}: trial ends, {price} charge"
+  },
+  "categories": {
+    "entertainment": "Entertainment",
+    "music": "Music",
+    "cloud": "Cloud",
+    "games": "Games",
+    "shopping": "Shopping",
+    "productivity": "Productivity",
+    "education": "Education",
+    "social": "Social media",
+    "communication": "Communication",
+    "payments": "Payments",
+    "privacy": "Privacy",
+    "other": "Other"
+  },
+  "cycles": {
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "quarterly": "Quarterly",
+    "semiannual": "Every six months",
+    "yearly": "Yearly",
+    "custom": "Custom",
+    "units": {
+      "weeks": "weeks",
+      "months": "months",
+      "years": "years"
+    },
+    "every": {
+      "weeks": {
+        "one": "Every week",
+        "other": "Every {count} weeks"
+      },
+      "months": {
+        "one": "Every month",
+        "other": "Every {count} months"
+      },
+      "years": {
+        "one": "Every year",
+        "other": "Every {count} years"
+      }
+    }
+  },
+  "subs": {
+    "add": "Add subscription",
+    "active": {
+      "one": "{count} active",
+      "other": "{count} active"
+    },
+    "search": "Search subscriptions",
+    "anyCycle": "Any billing cycle",
+    "cycle": "Billing cycle",
+    "sort": "Sort by",
+    "sortBy": {
+      "date": "Next charge",
+      "price": "Most expensive",
+      "name": "Name"
+    },
+    "options": "Options for {name}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "paused": "Paused, not counted in totals",
+    "pausedTitle": "Paused",
+    "perYear": "{amount} a year",
+    "renews": "Renews {when}",
+    "trialEnds": "Trial ends {when}",
+    "empty": "No subscriptions yet",
+    "emptyHint": "Add the first one to see what you pay each month and on which day.",
+    "editTitle": "Edit subscription",
+    "catalogHint": "Choose a service or create your own.",
+    "formHint": "Enter the amount and the date of the next charge.",
+    "searchService": "Search services",
+    "customService": "Another service",
+    "backToCatalog": "Back to services",
+    "repeatEvery": "Repeats every",
+    "nextCharge": "Next charge",
+    "firstCharge": "Trial end and first charge",
+    "trial": "I am on a free trial",
+    "invalid": "Enter a name, an amount above zero and a date.",
+    "deleteTitle": "Delete {name}?",
+    "deleteDescription": "It will disappear from your forecasts. Charges already recorded are kept."
+  },
+  "budget": {
+    "title": "Monthly budget",
+    "description": "Set a limit and see how much is left each month.",
+    "amount": "Limit per month ({currency})",
+    "set": "Set a budget",
+    "edit": "Change budget",
+    "remove": "Remove",
+    "of": "{spent} of a {budget} budget",
+    "left": "{amount} left of {budget}",
+    "over": "{amount} over your {budget} budget"
+  },
+  "overview": {
+    "month": "Forecast for {month}",
+    "spentAndLeft": "{spent} already charged, {left} still to come",
+    "average": "Monthly average",
+    "yearly": "Per year",
+    "excluded": {
+      "one": "{count} subscription in another currency is not included in these {currency} totals.",
+      "other": "{count} subscriptions in other currencies are not included in these {currency} totals."
+    },
+    "upcoming": "Next 30 days",
+    "noUpcoming": "No charges in the next 30 days.",
+    "openCalendar": "See the calendar",
+    "categories": "Monthly average by category",
+    "empty": "Start with your first subscription"
+  },
+  "calendar": {
+    "description": "The day each subscription is charged.",
+    "today": "Today",
+    "previous": "Previous month",
+    "next": "Next month",
+    "wholeMonth": "Charges this month",
+    "showAll": "Show the whole month",
+    "recorded": "Charged",
+    "expected": "Expected",
+    "empty": "No charges this month."
+  },
+  "chart": {
+    "title": {
+      "one": "Spending this month",
+      "other": "Spending over the last {count} months"
+    },
+    "period": "Period",
+    "months": {
+      "one": "{count} month",
+      "other": "{count} months"
+    },
+    "current": "This period",
+    "previous": "Previous period",
+    "less": "{percent}% less than the previous period",
+    "more": "{percent}% more than the previous period",
+    "noComparison": "There is no earlier period to compare with yet.",
+    "add": "Add charge",
+    "addDescription": "For a payment that was not recorded automatically.",
+    "link": "Subscription",
+    "invalid": "Enter a description and an amount above zero.",
+    "futureDate": "The date cannot be later than today.",
+    "history": "Charge history ({count})",
+    "noHistory": "Charges will appear here as their dates arrive.",
+    "manual": "added by hand",
+    "deleteOne": "Delete the {name} charge",
+    "deleteDescription": "The {amount} charge from {date} will be removed from the history."
+  },
+  "tickets": {
+    "add": "Add receipt",
+    "search": "Search receipts or shops",
+    "anyCategory": "All categories",
+    "summary": {
+      "one": "{count} receipt, {total}",
+      "other": "{count} receipts, {total}"
+    },
+    "empty": "No receipts yet",
+    "emptyHint": "Photograph a receipt and keep it at hand for returns and warranties.",
+    "editTitle": "Edit receipt",
+    "formHint": "The photo is stored encrypted with the amount and the date.",
+    "photo": "Receipt photo",
+    "photoHint": "Take a photo or choose an image",
+    "changePhoto": "Change photo",
+    "photoRequired": "Add a photo of the receipt.",
+    "invalid": "Enter a description and an amount.",
+    "store": "Shop",
+    "storeOptional": "Shop (optional)",
+    "addressOptional": "Address (optional)",
+    "addLocation": "Add my location",
+    "removeLocation": "Remove location",
+    "locationError": "Your location could not be found. Check the browser permission.",
+    "map": "Map of the shop",
+    "mapHelp": "Drag the map, tap a point or use the arrow keys to place the shop.",
+    "newCategory": "New category",
+    "createCategory": "Create category",
+    "deleteTitle": "Delete the receipt {name}?",
+    "deleteDescription": "The photo and notes will be deleted too.",
+    "categories": {
+      "food": "Food",
+      "home": "Home",
+      "tech": "Technology",
+      "clothes": "Clothes",
+      "health": "Health",
+      "other": "Other"
+    }
+  },
+  "methods": {
+    "one": "Payment method",
+    "description": "Assign them to subscriptions and receipts to see how much goes through each one.",
+    "add": "Add method",
+    "editTitle": "Edit payment method",
+    "empty": "No payment methods yet",
+    "emptyHint": "Add a card or account to know what is charged to each. We never ask for the full number.",
+    "formHint": "A name you recognise is enough.",
+    "type": "Type",
+    "types": {
+      "card": "Card",
+      "bank": "Bank account",
+      "wallet": "Digital wallet",
+      "cash": "Cash",
+      "other": "Other"
+    },
+    "last4": "Last 4 digits",
+    "last4Invalid": "Enter the last 4 digits or leave the field empty.",
+    "nameRequired": "Enter a name.",
+    "linked": {
+      "one": "{count} subscription",
+      "other": "{count} subscriptions"
+    },
+    "deleteTitle": "Delete {name}?",
+    "deleteDescription": "Your subscriptions and receipts are kept, but without a payment method.",
+    "ticketTotal": "Total in receipts",
+    "monthLeft": "Still to be charged this month",
+    "chartTitle": "This month and the next five",
+    "chartHint": "Tap a bar to see the amount.",
+    "series": {
+      "tickets": "Receipts",
+      "expected": "Subscriptions"
+    }
+  }
+}

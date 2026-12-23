@@ -1,56 +1,30 @@
 import { useEffect, useState } from "react";
+import logo from "../../../assets/brand-logo.webp";
+import { BrandBanner } from "../shared/auth-layout";
 import "./splash.css";
-import { Progress } from "../../ui/progress";
-import logo from "../../../assets/GestionALogo.png";
 
-const Splash = ({ setShowSplash }) => {
-  const [progress, setProgress] = useState(0);
-  const [isClosing, setIsClosing] = useState(false);
+export default function Splash({ onDone }) {
+  const [closing, setClosing] = useState(false);
 
   useEffect(() => {
-    const duration = 600;
-    const start = performance.now();
-
-    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-
-    const updateProgress = (now) => {
-      const elapsed = now - start;
-      const t = Math.min(elapsed / duration, 1);
-      const eased = easeOutCubic(t);
-      const nextProgress = eased * 100;
-
-      setProgress(nextProgress);
-
-      if (t < 1) {
-        requestAnimationFrame(updateProgress);
-      } else {
-        setIsClosing(true);
-        setTimeout(() => {
-          setShowSplash(false);
-        }, 400);
-      }
+    const close = window.setTimeout(() => setClosing(true), 350);
+    const done = window.setTimeout(onDone, 600);
+    return () => {
+      window.clearTimeout(close);
+      window.clearTimeout(done);
     };
-
-    const frameId = requestAnimationFrame(updateProgress);
-
-    return () => cancelAnimationFrame(frameId);
-  }, [setShowSplash]);
+  }, [onDone]);
 
   return (
-    <div className={`center splashRoot ${isClosing ? "closing" : ""}`}>
-      <div className="brand">
-        <img src={logo} className="splashLogo" />
-
-        <div className="gradientflow-demo">
-          <span className="gradientflow-text">GestionA</span>
-        </div>
-      </div>
-
-      <br />
-
-      <Progress value={progress} className="w-[60%]" />
+    <div className={`splash ${closing ? "closing" : ""}`}>
+      <img
+        src={logo}
+        width="256"
+        height="260"
+        alt=""
+        className="size-14 object-contain brand-mark"
+      />
+      <BrandBanner className="w-48" />
     </div>
   );
-};
-
-export default Splash;
+}

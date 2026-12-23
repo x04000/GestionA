@@ -1,23 +1,24 @@
 import { Moon, Sun } from "lucide-react";
+import { useI18n } from "../../i18n/use-i18n";
 import { useTheme } from "../theme-provider";
 import { Button } from "../ui/button";
 
-const DarkModeButton = () => {
+export default function DarkModeButton({ variant = "outline" }) {
   const { theme, setTheme } = useTheme();
-  const ToogleDarkMode = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
+  const { t } = useI18n();
+  const dark = theme === "dark";
+  const label = t(dark ? "theme.useLight" : "theme.useDark");
 
   return (
     <Button
-      variant="outline"
+      type="button"
+      variant={variant}
       size="icon"
-      className="DarkModeButton"
-      onClick={ToogleDarkMode}
+      aria-label={label}
+      title={label}
+      onClick={() => setTheme(dark ? "light" : "dark")}
     >
-      {theme === "dark" ? <Moon /> : <Sun />}
+      {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </Button>
   );
-};
-
-export default DarkModeButton;
+}

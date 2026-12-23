@@ -1,0 +1,480 @@
+{
+  "common": {
+    "cancel": "取消",
+    "close": "关闭",
+    "save": "保存",
+    "edit": "编辑",
+    "delete": "删除",
+    "back": "返回",
+    "search": "搜索",
+    "name": "名称",
+    "concept": "说明",
+    "price": "金额",
+    "date": "日期",
+    "currency": "货币",
+    "category": "类别",
+    "color": "颜色",
+    "total": "合计",
+    "notes": "备注",
+    "notesOptional": "备注（可选）",
+    "imageOptional": "图片（可选）",
+    "unassigned": "未指定",
+    "working": "请稍候…",
+    "noResults": "没有匹配项",
+    "noResultsHint": "换个关键词或清除筛选条件。",
+    "actionError": "无法保存更改，请重试。",
+    "imageTooBig": "图片超过 {size} MB，请选择更小的图片。",
+    "imageError": "无法读取图片，请换一张。"
+  },
+  "app": {
+    "preparing": "正在打开 GestionA",
+    "storageError": "浏览器不允许在此设备上保存数据。请退出无痕模式或检查网站权限，然后重新加载页面。",
+    "tagline": "订阅与小票",
+    "madeBy": "开发者：",
+    "donate": "在 Ko-fi 上捐助",
+    "lock": "锁定"
+  },
+  "nav": {
+    "menu": "菜单",
+    "main": "主导航",
+    "more": "更多",
+    "skip": "跳到正文",
+    "toggleMenu": "显示或隐藏菜单",
+    "overview": "概览",
+    "subscriptions": "订阅",
+    "calendar": "日历",
+    "tickets": "小票",
+    "methods": "支付方式",
+    "settings": "设置",
+    "short": {
+      "overview": "概览",
+      "subscriptions": "订阅",
+      "calendar": "日历",
+      "tickets": "小票"
+    }
+  },
+  "theme": {
+    "useLight": "使用浅色主题",
+    "useDark": "使用深色主题"
+  },
+  "auth": {
+    "pitch": "扣款之前，先知道要扣多少。",
+    "privacy": "你的数据用 PIN 加密并保存在此设备上。只有你主动关联时才会离开这里。"
+  },
+  "login": {
+    "title": "欢迎回来",
+    "description": "输入 PIN 以打开你的数据。",
+    "unlock": "解锁",
+    "unlocking": "正在解锁…",
+    "forgot": "忘记了 PIN"
+  },
+  "register": {
+    "title": "创建你的 PIN",
+    "description": "6 位数字，用于在此设备上打开 GestionA。",
+    "submit": "创建 PIN 并进入",
+    "warning": "我们不会保存你的 PIN。你可以在设置中添加找回问题。",
+    "existingTitle": "已经在用 GestionA？",
+    "existingDescription": "从其他设备导入数据，继续使用同一个 PIN。",
+    "fromDropbox": "从 Dropbox 导入",
+    "fromDrive": "从 Google Drive 导入"
+  },
+  "pin": {
+    "label": "6 位 PIN",
+    "new": "新 PIN",
+    "repeat": "再次输入 PIN",
+    "current": "当前 PIN",
+    "sixDigits": "PIN 必须是 6 位数字。",
+    "mismatch": "两次输入的 PIN 不一致。",
+    "wrong": "PIN 不正确。",
+    "wrongCurrent": "当前 PIN 不正确。",
+    "sameAsOld": "新 PIN 与当前 PIN 相同。",
+    "saveError": "无法保存 PIN，请重试。",
+    "changeTitle": "更改 PIN",
+    "changed": "PIN 已更改。"
+  },
+  "recovery": {
+    "accessTitle": "恢复访问",
+    "accessDescription": "回答你的问题并设置新的 PIN。",
+    "submit": "更改 PIN 并进入",
+    "wrongAnswer": "答案不正确。",
+    "notConfigured": "此设备上没有设置找回问题。没有 PIN 就无法打开数据。",
+    "title": "找回问题",
+    "description": "如果忘记 PIN，回答问题即可设置新的 PIN。请选择别人猜不到的内容。",
+    "question": "问题",
+    "choose": "选择一个问题",
+    "customQuestion": "你的问题",
+    "answer": "答案",
+    "incomplete": "请输入 PIN，选择问题，并填写至少 3 个字符的答案。",
+    "saved": "找回问题已保存。",
+    "save": "保存问题",
+    "questions": {
+      "first-school": "你的第一所学校叫什么？",
+      "first-pet": "你的第一只宠物叫什么？",
+      "birth-city": "你出生在哪个城市？",
+      "custom": "自己写一个问题"
+    }
+  },
+  "vault": {
+    "error": "无法打开你的数据。",
+    "errorHint": "请重新加载页面。如果仍然不行，不要清除浏览器数据，否则可能丢失。",
+    "loading": "正在打开你的数据…"
+  },
+  "backup": {
+    "title": "发送到其他设备",
+    "description": "通过 AirDrop、WhatsApp、邮件或 U 盘发送加密副本，在另一台设备上用你的 PIN 打开。这是一次性副本，不会自动更新。",
+    "send": "发送副本",
+    "sent": "副本已发送。在另一台设备上选择“打开副本”。",
+    "download": "下载副本",
+    "downloaded": "副本已下载，只能用你的 PIN 打开。",
+    "openCopy": "打开副本",
+    "restored": "副本已打开。",
+    "tooBig": "文件太大，不可能是 GestionA 副本。",
+    "needsUnlock": "请先解锁 GestionA 再试。",
+    "unrecognized": "此文件不是 GestionA 副本。",
+    "wrongPin": "此 PIN 无法打开该副本。",
+    "damaged": "副本已损坏，无法打开。"
+  },
+  "restore": {
+    "title": "打开你的数据",
+    "description": "输入你在另一台设备上使用的 PIN。",
+    "replaceWarning": "此副本的数据将替换本设备上的数据。输入副本的 PIN 以继续。",
+    "pin": "副本的 PIN",
+    "replace": "替换我的数据",
+    "open": "打开我的数据"
+  },
+  "sync": {
+    "link": "关联设备",
+    "syncing": "正在同步…",
+    "tapToResume": "恢复同步",
+    "pending": "有更改尚未上传",
+    "upToDate": "已是最新",
+    "paused": "已暂停，等待你恢复",
+    "last": "上次：{when}",
+    "now": "立即同步",
+    "resume": "恢复",
+    "disconnect": "取消关联",
+    "offline": "没有网络。恢复连接后会同步。",
+    "error": "无法同步，请重试。",
+    "otherVault": "这里的数据来自另一个 PIN 或另一个 GestionA。"
+  },
+  "dropbox": {
+    "description": "每台设备登录一次，更改就会自动同步。Dropbox 只会收到加密数据。",
+    "connect": "连接 Dropbox",
+    "deleteCopy": "删除 Dropbox 副本",
+    "deleteTitle": "删除 Dropbox 中的副本？",
+    "denied": "Dropbox 登录未完成。",
+    "expired": "Dropbox 会话已过期，请按“恢复”。",
+    "requestError": "Dropbox 没有响应，请稍后再试。",
+    "noVault": "此 Dropbox 帐号中没有 GestionA 数据。",
+    "firstDevice": "Dropbox 已连接。创建 PIN 后，数据会自动保存到那里。"
+  },
+  "drive": {
+    "description": "每台设备登录一次，更改就会自动同步。Google 只会收到加密数据。",
+    "connect": "连接 Google Drive",
+    "deleteCopy": "删除 Drive 副本",
+    "deleteTitle": "删除 Google Drive 中的副本？",
+    "deleteDescription": "此设备上的数据会保留。你的其他设备将不再收到更改。",
+    "loadError": "无法加载 Google。请检查网络或广告拦截器。",
+    "denied": "Google 登录未完成。",
+    "scopeMissing": "缺少 Google Drive 权限。请重新连接并勾选复选框。",
+    "expired": "Google 会话已过期，请按“恢复”。",
+    "requestError": "Google Drive 没有响应，请稍后再试。",
+    "noVault": "此 Google 帐号中没有 GestionA 数据。"
+  },
+  "guide": {
+    "button": "如何设置",
+    "title": "连接你的 {service}",
+    "needed": "你需要一个免费的 {service} 密钥。只需创建一次，所有设备都能用。",
+    "optional": "无需操作：此网站已有密钥，直接按“连接”即可。只有想用自己的密钥时才需要按以下步骤操作。",
+    "openPage": "打开页面",
+    "copy": "复制",
+    "copied": "已复制",
+    "show": "显示",
+    "hide": "隐藏",
+    "save": "保存并连接",
+    "remove": "移除我的密钥",
+    "otherDevices": "在其他设备上粘贴同一个密钥。如果另建一个，就看不到相同的数据。",
+    "dropbox": {
+      "key": "App key",
+      "s1": "用你的帐号登录 Dropbox，开始创建应用。",
+      "s2": "选择“Scoped access”，再选择“App folder”。随意取名，然后按“Create app”。",
+      "s3": "在“Permissions”标签页中勾选这四项，然后按“Submit”。",
+      "s4": "在“Settings”标签页中找到“Redirect URIs”，粘贴此地址，然后按“Add”。",
+      "s5": "在同一标签页中复制“App key”，粘贴到下方。不需要“App secret”，请勿分享。",
+      "note": "GestionA 只能看到自己的 Dropbox 文件夹，存放在那里的内容都已加密。",
+      "badKey": "这不像是 App key。它只包含字母和数字，没有空格。"
+    },
+    "drive": {
+      "key": "Google 客户端 ID",
+      "s1": "用你的帐号登录 Google Cloud 并创建项目，名称随意。",
+      "s2": "选中该项目后，启用 Google Drive API。",
+      "s3": "填写同意屏幕要求的信息，受众选择“外部”，并在“测试用户”中添加你的邮箱。",
+      "s4": "创建类型为“Web 应用”的客户端，并将此地址粘贴到“已获授权的 JavaScript 来源”。",
+      "s5": "复制 Google 提供的“客户端 ID”，粘贴到下方。",
+      "note": "如果 Google 提示应用未经验证，那是你自己的应用，可以继续。如果出现“origin_mismatch”，请检查第 4 步的地址并等待几分钟。",
+      "badKey": "这不像是客户端 ID。它以 .apps.googleusercontent.com 结尾。"
+    }
+  },
+  "file": {
+    "title": "同步文件",
+    "description": "在 iCloud、Dropbox 或 OneDrive 文件夹中保存一个加密文件。GestionA 会保持更新，你的另一台电脑打开同一个文件即可。",
+    "unsupported": "此浏览器无法关联文件。请使用电脑版 Chrome 或 Edge。",
+    "create": "创建文件",
+    "open": "打开已有文件",
+    "missing": "找不到文件。请取消关联后重新选择。",
+    "denied": "浏览器没有使用该文件的权限。",
+    "openError": "无法打开文件。"
+  },
+  "settings": {
+    "language": "语言",
+    "languageError": "无法加载该语言，请检查网络。",
+    "preferences": "偏好设置",
+    "currency": "主要货币",
+    "currencyHelp": "合计、预算和图表使用此货币。其他货币的金额不会换算。",
+    "autoLock": "自动锁定",
+    "autoLockHelp": "一段时间不使用 GestionA 后会再次要求输入 PIN。",
+    "minutes": {
+      "other": "{count} 分钟"
+    },
+    "never": "从不",
+    "about": "关于 GestionA",
+    "aboutText": "GestionA 是免费的。如果对你有用，可以请作者喝杯咖啡。",
+    "tabs": {
+      "general": "常规",
+      "sync": "关联",
+      "security": "安全"
+    }
+  },
+  "install": {
+    "title": "安装为应用",
+    "description": "从主屏幕打开，离线也能用。",
+    "action": "安装 GestionA",
+    "done": "GestionA 已安装。",
+    "ios": "iPhone 或 iPad：在 Safari 中点按共享，然后选择“添加到主屏幕”。",
+    "android": "Android 或电脑：在浏览器菜单中选择“安装应用”。"
+  },
+  "clear": {
+    "title": "删除此设备上的数据",
+    "description": "删除保存在这里的 PIN、订阅和小票。Drive 或文件中的副本不受影响。",
+    "action": "全部删除",
+    "confirmTitle": "删除此设备上的所有内容？",
+    "confirmDescription": "此操作无法撤销。如果没有副本，数据将会丢失。"
+  },
+  "palette": {
+    "title": "在 GestionA 中搜索",
+    "placeholder": "搜索订阅、小票或操作",
+    "empty": "没有与“{query}”匹配的内容。"
+  },
+  "reminder": {
+    "add": "在我的日历中提醒",
+    "addAll": "添加到我的日历",
+    "title": "{name}：扣款 {price}",
+    "trialTitle": "{name}：试用结束，扣款 {price}"
+  },
+  "categories": {
+    "entertainment": "娱乐",
+    "music": "音乐",
+    "cloud": "云服务",
+    "games": "游戏",
+    "shopping": "购物",
+    "productivity": "效率",
+    "education": "教育",
+    "social": "社交媒体",
+    "communication": "通讯",
+    "payments": "支付",
+    "privacy": "隐私",
+    "other": "其他"
+  },
+  "cycles": {
+    "weekly": "每周",
+    "monthly": "每月",
+    "quarterly": "每季度",
+    "semiannual": "每半年",
+    "yearly": "每年",
+    "custom": "自定义",
+    "units": {
+      "weeks": "周",
+      "months": "个月",
+      "years": "年"
+    },
+    "every": {
+      "weeks": {
+        "other": "每 {count} 周"
+      },
+      "months": {
+        "other": "每 {count} 个月"
+      },
+      "years": {
+        "other": "每 {count} 年"
+      }
+    }
+  },
+  "subs": {
+    "add": "添加订阅",
+    "active": {
+      "other": "{count} 个有效"
+    },
+    "search": "搜索订阅",
+    "anyCycle": "所有周期",
+    "cycle": "付款周期",
+    "sort": "排序方式",
+    "sortBy": {
+      "date": "下次扣款",
+      "price": "价格最高",
+      "name": "名称"
+    },
+    "options": "{name} 的选项",
+    "pause": "暂停",
+    "resume": "恢复",
+    "paused": "已暂停，不计入合计",
+    "pausedTitle": "已暂停",
+    "perYear": "每年 {amount}",
+    "renews": "续订：{when}",
+    "trialEnds": "试用结束：{when}",
+    "empty": "还没有订阅",
+    "emptyHint": "添加第一个订阅，就能看到每月花费和扣款日期。",
+    "editTitle": "编辑订阅",
+    "catalogHint": "选择一项服务或自行创建。",
+    "formHint": "填写金额和下次扣款日期。",
+    "searchService": "搜索服务",
+    "customService": "其他服务",
+    "backToCatalog": "返回服务列表",
+    "repeatEvery": "重复间隔",
+    "nextCharge": "下次扣款",
+    "firstCharge": "试用结束及首次扣款",
+    "trial": "我正在试用期",
+    "invalid": "请填写名称、大于零的金额和日期。",
+    "deleteTitle": "删除 {name}？",
+    "deleteDescription": "它将不再出现在预测中。已记录的扣款会保留。"
+  },
+  "budget": {
+    "title": "每月预算",
+    "description": "设定上限，查看每月还剩多少。",
+    "amount": "每月上限（{currency}）",
+    "set": "设置预算",
+    "edit": "更改预算",
+    "remove": "移除",
+    "of": "预算 {budget} 中的 {spent}",
+    "left": "还剩 {amount}，预算 {budget}",
+    "over": "超出 {amount}，预算 {budget}"
+  },
+  "overview": {
+    "month": "{month}预测",
+    "spentAndLeft": "已扣款 {spent}，待扣款 {left}",
+    "average": "月均",
+    "yearly": "每年",
+    "excluded": {
+      "other": "{count} 个其他货币的订阅未计入这些 {currency} 合计。"
+    },
+    "upcoming": "未来 30 天",
+    "noUpcoming": "未来 30 天没有扣款。",
+    "openCalendar": "查看日历",
+    "categories": "各类别月均",
+    "empty": "从第一个订阅开始"
+  },
+  "calendar": {
+    "description": "每个订阅的扣款日期。",
+    "today": "今天",
+    "previous": "上个月",
+    "next": "下个月",
+    "wholeMonth": "本月扣款",
+    "showAll": "显示整月",
+    "recorded": "已扣款",
+    "expected": "预计",
+    "empty": "这个月没有扣款。"
+  },
+  "chart": {
+    "title": {
+      "other": "最近 {count} 个月的支出"
+    },
+    "period": "时间段",
+    "months": {
+      "other": "{count} 个月"
+    },
+    "current": "本期",
+    "previous": "上期",
+    "less": "比上期少 {percent}%",
+    "more": "比上期多 {percent}%",
+    "noComparison": "还没有可以比较的上一期。",
+    "add": "添加扣款",
+    "addDescription": "用于未自动记录的付款。",
+    "link": "订阅",
+    "invalid": "请填写说明和大于零的金额。",
+    "futureDate": "日期不能晚于今天。",
+    "history": "扣款记录（{count}）",
+    "noHistory": "到扣款日期后，记录会显示在这里。",
+    "manual": "手动添加",
+    "deleteOne": "删除 {name} 的扣款",
+    "deleteDescription": "将从记录中移除 {date} 的 {amount} 扣款。"
+  },
+  "tickets": {
+    "add": "添加小票",
+    "search": "搜索小票或商店",
+    "anyCategory": "所有类别",
+    "summary": {
+      "other": "{count} 张小票，{total}"
+    },
+    "empty": "还没有小票",
+    "emptyHint": "拍下小票，退货和保修时随时可用。",
+    "editTitle": "编辑小票",
+    "formHint": "照片会与金额和日期一起加密保存。",
+    "photo": "小票照片",
+    "photoHint": "拍照或选择图片",
+    "changePhoto": "更换照片",
+    "photoRequired": "请添加小票照片。",
+    "invalid": "请填写说明和金额。",
+    "store": "商店",
+    "storeOptional": "商店（可选）",
+    "addressOptional": "地址（可选）",
+    "addLocation": "添加我的位置",
+    "removeLocation": "移除位置",
+    "locationError": "无法获取你的位置，请检查浏览器权限。",
+    "map": "商店地图",
+    "mapHelp": "拖动地图、点按某处或使用方向键来标记商店。",
+    "newCategory": "新类别",
+    "createCategory": "创建类别",
+    "deleteTitle": "删除小票 {name}？",
+    "deleteDescription": "照片和备注也会一并删除。",
+    "categories": {
+      "food": "食品",
+      "home": "家居",
+      "tech": "数码",
+      "clothes": "服装",
+      "health": "健康",
+      "other": "其他"
+    }
+  },
+  "methods": {
+    "one": "支付方式",
+    "description": "将其指定给订阅和小票，查看每种方式的花费。",
+    "add": "添加支付方式",
+    "editTitle": "编辑支付方式",
+    "empty": "还没有支付方式",
+    "emptyHint": "添加银行卡或账户，了解各自的扣款。我们绝不会要求完整卡号。",
+    "formHint": "填写一个你认得出的名称即可。",
+    "type": "类型",
+    "types": {
+      "card": "银行卡",
+      "bank": "银行账户",
+      "wallet": "电子钱包",
+      "cash": "现金",
+      "other": "其他"
+    },
+    "last4": "后 4 位",
+    "last4Invalid": "请填写后 4 位数字或留空。",
+    "nameRequired": "请填写名称。",
+    "linked": {
+      "other": "{count} 个订阅"
+    },
+    "deleteTitle": "删除 {name}？",
+    "deleteDescription": "订阅和小票会保留，但不再指定支付方式。",
+    "ticketTotal": "小票合计",
+    "monthLeft": "本月待扣款",
+    "chartTitle": "本月及之后五个月",
+    "chartHint": "点按柱形查看金额。",
+    "series": {
+      "tickets": "小票",
+      "expected": "订阅"
+    }
+  }
+}

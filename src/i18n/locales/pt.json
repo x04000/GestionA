@@ -1,0 +1,490 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "back": "Voltar",
+    "search": "Procurar",
+    "name": "Nome",
+    "concept": "Descrição",
+    "price": "Valor",
+    "date": "Data",
+    "currency": "Moeda",
+    "category": "Categoria",
+    "color": "Cor",
+    "total": "Total",
+    "notes": "Notas",
+    "notesOptional": "Notas (opcional)",
+    "imageOptional": "Imagem (opcional)",
+    "unassigned": "Não atribuído",
+    "working": "Um momento…",
+    "noResults": "Sem resultados",
+    "noResultsHint": "Tente outra pesquisa ou retire os filtros.",
+    "actionError": "Não foi possível guardar a alteração. Tente novamente.",
+    "imageTooBig": "A imagem tem mais de {size} MB. Escolha uma mais pequena.",
+    "imageError": "Não foi possível ler a imagem. Tente outra."
+  },
+  "app": {
+    "preparing": "A abrir o GestionA",
+    "storageError": "O navegador não permite guardar dados neste dispositivo. Saia do modo privado ou reveja as permissões do site e recarregue a página.",
+    "tagline": "Subscrições e talões",
+    "madeBy": "Desenvolvido por",
+    "donate": "Doar no Ko-fi",
+    "lock": "Bloquear"
+  },
+  "nav": {
+    "menu": "Menu",
+    "main": "Navegação principal",
+    "more": "Mais",
+    "skip": "Saltar para o conteúdo",
+    "toggleMenu": "Mostrar ou ocultar o menu",
+    "overview": "Resumo",
+    "subscriptions": "Subscrições",
+    "calendar": "Calendário",
+    "tickets": "Talões",
+    "methods": "Métodos de pagamento",
+    "settings": "Definições",
+    "short": {
+      "overview": "Resumo",
+      "subscriptions": "Subscr.",
+      "calendar": "Calendário",
+      "tickets": "Talões"
+    }
+  },
+  "theme": {
+    "useLight": "Usar tema claro",
+    "useDark": "Usar tema escuro"
+  },
+  "auth": {
+    "pitch": "Saiba o que lhe vão cobrar antes de acontecer.",
+    "privacy": "Os seus dados são cifrados com o seu PIN e guardados neste dispositivo. Só saem daqui se os associar."
+  },
+  "login": {
+    "title": "Olá de novo",
+    "description": "Introduza o PIN para abrir os seus dados.",
+    "unlock": "Desbloquear",
+    "unlocking": "A desbloquear…",
+    "forgot": "Esqueci-me do PIN"
+  },
+  "register": {
+    "title": "Crie o seu PIN",
+    "description": "São 6 números para abrir o GestionA neste dispositivo.",
+    "submit": "Criar PIN e entrar",
+    "warning": "Não guardamos o seu PIN em lado nenhum. Nas Definições pode adicionar uma pergunta de recuperação.",
+    "existingTitle": "Já usa o GestionA?",
+    "existingDescription": "Traga os dados de outro dispositivo e continue com o mesmo PIN.",
+    "fromDropbox": "Trazer do Dropbox",
+    "fromDrive": "Trazer do Google Drive"
+  },
+  "pin": {
+    "label": "PIN de 6 números",
+    "new": "PIN novo",
+    "repeat": "Repita o PIN",
+    "current": "PIN atual",
+    "sixDigits": "O PIN tem de ter 6 números.",
+    "mismatch": "Os dois PIN não coincidem.",
+    "wrong": "Esse PIN não está correto.",
+    "wrongCurrent": "O PIN atual não está correto.",
+    "sameAsOld": "O PIN novo é igual ao atual.",
+    "saveError": "Não foi possível guardar o PIN. Tente novamente.",
+    "changeTitle": "Alterar o PIN",
+    "changed": "PIN alterado."
+  },
+  "recovery": {
+    "accessTitle": "Recuperar o acesso",
+    "accessDescription": "Responda à sua pergunta e escolha um PIN novo.",
+    "submit": "Alterar o PIN e entrar",
+    "wrongAnswer": "A resposta não está correta.",
+    "notConfigured": "Não definiu uma pergunta de recuperação neste dispositivo. Sem o PIN não é possível abrir os dados.",
+    "title": "Pergunta de recuperação",
+    "description": "Se se esquecer do PIN, a resposta permite escolher um novo. Use algo que mais ninguém consiga adivinhar.",
+    "question": "Pergunta",
+    "choose": "Escolha uma pergunta",
+    "customQuestion": "A sua pergunta",
+    "answer": "Resposta",
+    "incomplete": "Introduza o PIN, escolha uma pergunta e dê uma resposta com pelo menos 3 letras.",
+    "saved": "Pergunta de recuperação guardada.",
+    "save": "Guardar pergunta",
+    "questions": {
+      "first-school": "Como se chamava a sua primeira escola?",
+      "first-pet": "Como se chamava o seu primeiro animal?",
+      "birth-city": "Em que cidade nasceu?",
+      "custom": "Escrever a minha pergunta"
+    }
+  },
+  "vault": {
+    "error": "Não foi possível abrir os seus dados.",
+    "errorHint": "Recarregue a página. Se continuar igual, não apague os dados do navegador: pode perdê-los.",
+    "loading": "A abrir os seus dados…"
+  },
+  "backup": {
+    "title": "Enviar para outro dispositivo",
+    "description": "Envie uma cópia cifrada por AirDrop, WhatsApp, e-mail ou USB e abra-a no outro dispositivo com o seu PIN. É uma cópia pontual, não se atualiza sozinha.",
+    "send": "Enviar cópia",
+    "sent": "Cópia enviada. No outro dispositivo, escolha «Abrir uma cópia».",
+    "download": "Transferir cópia",
+    "downloaded": "Cópia transferida. Só abre com o seu PIN.",
+    "openCopy": "Abrir uma cópia",
+    "restored": "Cópia aberta.",
+    "tooBig": "O ficheiro é demasiado grande para ser uma cópia do GestionA.",
+    "needsUnlock": "Desbloqueie o GestionA e tente novamente.",
+    "unrecognized": "Este ficheiro não é uma cópia do GestionA.",
+    "wrongPin": "O PIN não abre esta cópia.",
+    "damaged": "A cópia está danificada e não pode ser aberta."
+  },
+  "restore": {
+    "title": "Abrir os seus dados",
+    "description": "Introduza o PIN que usava no outro dispositivo.",
+    "replaceWarning": "Os dados desta cópia vão substituir os deste dispositivo. Introduza o PIN da cópia para continuar.",
+    "pin": "PIN da cópia",
+    "replace": "Substituir os meus dados",
+    "open": "Abrir os meus dados"
+  },
+  "sync": {
+    "link": "Associar dispositivo",
+    "syncing": "A sincronizar…",
+    "tapToResume": "Retomar sincronização",
+    "pending": "Há alterações por enviar",
+    "upToDate": "Tudo em dia",
+    "paused": "Em pausa até a retomar",
+    "last": "Última vez: {when}",
+    "now": "Sincronizar agora",
+    "resume": "Retomar",
+    "disconnect": "Desassociar",
+    "offline": "Sem ligação. Será sincronizado quando voltar.",
+    "error": "Não foi possível sincronizar. Tente novamente.",
+    "otherVault": "Aqui há dados de outro PIN ou de outra instalação do GestionA."
+  },
+  "dropbox": {
+    "description": "Inicie sessão uma vez em cada dispositivo e as alterações seguem sozinhas. O Dropbox só recebe dados cifrados.",
+    "connect": "Ligar o Dropbox",
+    "deleteCopy": "Apagar a cópia do Dropbox",
+    "deleteTitle": "Apagar a cópia do Dropbox?",
+    "denied": "O início de sessão do Dropbox não foi concluído.",
+    "expired": "A sessão do Dropbox expirou. Prima «Retomar».",
+    "requestError": "O Dropbox não responde. Tente daqui a pouco.",
+    "noVault": "Não há dados do GestionA nesta conta Dropbox.",
+    "firstDevice": "O Dropbox já está ligado. Crie o seu PIN e os seus dados serão guardados lá automaticamente."
+  },
+  "drive": {
+    "description": "Inicie sessão uma vez em cada dispositivo e as alterações seguem sozinhas. A Google só recebe dados cifrados.",
+    "connect": "Ligar o Google Drive",
+    "deleteCopy": "Apagar a cópia do Drive",
+    "deleteTitle": "Apagar a cópia do Google Drive?",
+    "deleteDescription": "Os dados deste dispositivo ficam. Os seus outros dispositivos deixarão de receber alterações.",
+    "loadError": "Não foi possível carregar a Google. Verifique a ligação ou o bloqueador de anúncios.",
+    "denied": "O início de sessão da Google não foi concluído.",
+    "scopeMissing": "Falta a permissão do Google Drive. Ligue novamente e assinale a caixa.",
+    "expired": "A sessão da Google expirou. Prima «Retomar».",
+    "requestError": "O Google Drive não responde. Tente daqui a pouco.",
+    "noVault": "Não há dados do GestionA nesta conta Google."
+  },
+  "guide": {
+    "button": "Como se faz",
+    "title": "Ligar o seu {service}",
+    "needed": "Precisa de uma chave gratuita do {service}. Cria-se uma só vez e serve para todos os seus dispositivos.",
+    "optional": "Não é preciso: este site já tem uma chave e basta premir «Ligar». Siga estes passos só se preferir usar a sua.",
+    "openPage": "Abrir a página",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "save": "Guardar e ligar",
+    "remove": "Retirar a minha chave",
+    "otherDevices": "Nos seus outros dispositivos, cole esta mesma chave. Se criar outra, não verão os mesmos dados.",
+    "dropbox": {
+      "key": "App key",
+      "s1": "Entre no Dropbox com a sua conta e comece a criar uma aplicação.",
+      "s2": "Marque «Scoped access» e depois «App folder». Dê-lhe o nome que quiser e prima «Create app».",
+      "s3": "No separador «Permissions», marque estas quatro caixas e prima «Submit».",
+      "s4": "No separador «Settings», procure «Redirect URIs», cole este endereço e prima «Add».",
+      "s5": "No mesmo separador, copie a «App key» e cole-a aqui em baixo. A «App secret» não é precisa: não a partilhe.",
+      "note": "O GestionA só vê a sua própria pasta do Dropbox, e o que lá guarda está cifrado.",
+      "badKey": "Isso não parece uma App key. Tem só letras e números, sem espaços."
+    },
+    "drive": {
+      "key": "ID de cliente Google",
+      "s1": "Entre no Google Cloud com a sua conta e crie um projeto. Qualquer nome serve.",
+      "s2": "Com esse projeto selecionado, ative a API do Google Drive.",
+      "s3": "Preencha o que o ecrã de consentimento pedir, escolha o público «Externo» e adicione o seu email em «Utilizadores de teste».",
+      "s4": "Crie um cliente do tipo «Aplicação Web» e cole este endereço em «Origens JavaScript autorizadas».",
+      "s5": "Copie o «ID de cliente» que a Google lhe dá e cole-o aqui em baixo.",
+      "note": "Se a Google avisar que não validou a aplicação, é a sua: pode continuar. Se aparecer «origin_mismatch», reveja o endereço do passo 4 e espere uns minutos.",
+      "badKey": "Isso não parece um ID de cliente. Termina em .apps.googleusercontent.com."
+    }
+  },
+  "file": {
+    "title": "Ficheiro sincronizado",
+    "description": "Guarde um ficheiro cifrado numa pasta do iCloud, Dropbox ou OneDrive. O GestionA mantém-no atualizado e o seu outro computador abre o mesmo ficheiro.",
+    "unsupported": "Este navegador não permite associar ficheiros. Funciona no Chrome e no Edge de computador.",
+    "create": "Criar ficheiro",
+    "open": "Abrir um existente",
+    "missing": "O ficheiro não foi encontrado. Desassocie-o e escolha-o de novo.",
+    "denied": "O navegador não tem permissão para usar o ficheiro.",
+    "openError": "Não foi possível abrir o ficheiro."
+  },
+  "settings": {
+    "language": "Idioma",
+    "languageError": "Não foi possível carregar esse idioma. Verifique a ligação.",
+    "preferences": "Preferências",
+    "currency": "Moeda principal",
+    "currencyHelp": "Os totais, o orçamento e os gráficos usam esta moeda. Os valores noutras moedas não são convertidos.",
+    "autoLock": "Bloqueio automático",
+    "autoLockHelp": "Volta a pedir o PIN depois de algum tempo sem usar o GestionA.",
+    "minutes": {
+      "one": "{count} minuto",
+      "other": "{count} minutos"
+    },
+    "never": "Nunca",
+    "about": "Acerca do GestionA",
+    "aboutText": "O GestionA é gratuito. Se lhe for útil, pode oferecer um café ao autor.",
+    "tabs": {
+      "general": "Geral",
+      "sync": "Associar",
+      "security": "Segurança"
+    }
+  },
+  "install": {
+    "title": "Instalar como aplicação",
+    "description": "Abra-a a partir do ecrã principal, mesmo sem ligação.",
+    "action": "Instalar o GestionA",
+    "done": "O GestionA já está instalado.",
+    "ios": "iPhone ou iPad: no Safari, toque em Partilhar e «Adicionar ao ecrã principal».",
+    "android": "Android ou computador: no menu do navegador, escolha «Instalar aplicação»."
+  },
+  "clear": {
+    "title": "Apagar os dados deste dispositivo",
+    "description": "Elimina o PIN, as subscrições e os talões guardados aqui. As cópias no Drive ou nos seus ficheiros não são alteradas.",
+    "action": "Apagar tudo",
+    "confirmTitle": "Apagar tudo deste dispositivo?",
+    "confirmDescription": "Não é possível anular. Sem uma cópia, perderá os dados."
+  },
+  "palette": {
+    "title": "Procurar no GestionA",
+    "placeholder": "Procure uma subscrição, um talão ou uma ação",
+    "empty": "Nada corresponde a «{query}»."
+  },
+  "reminder": {
+    "add": "Lembrete no meu calendário",
+    "addAll": "Passar para o meu calendário",
+    "title": "{name}: cobrança de {price}",
+    "trialTitle": "{name}: fim do período experimental, cobrança de {price}"
+  },
+  "categories": {
+    "entertainment": "Entretenimento",
+    "music": "Música",
+    "cloud": "Nuvem",
+    "games": "Videojogos",
+    "shopping": "Compras",
+    "productivity": "Produtividade",
+    "education": "Educação",
+    "social": "Redes sociais",
+    "communication": "Comunicação",
+    "payments": "Pagamentos",
+    "privacy": "Privacidade",
+    "other": "Outra"
+  },
+  "cycles": {
+    "weekly": "Semanal",
+    "monthly": "Mensal",
+    "quarterly": "Trimestral",
+    "semiannual": "Semestral",
+    "yearly": "Anual",
+    "custom": "Personalizado",
+    "units": {
+      "weeks": "semanas",
+      "months": "meses",
+      "years": "anos"
+    },
+    "every": {
+      "weeks": {
+        "one": "Todas as semanas",
+        "other": "A cada {count} semanas"
+      },
+      "months": {
+        "one": "Todos os meses",
+        "other": "A cada {count} meses"
+      },
+      "years": {
+        "one": "Todos os anos",
+        "other": "A cada {count} anos"
+      }
+    }
+  },
+  "subs": {
+    "add": "Adicionar subscrição",
+    "active": {
+      "one": "{count} ativa",
+      "other": "{count} ativas"
+    },
+    "search": "Procurar subscrição",
+    "anyCycle": "Qualquer periodicidade",
+    "cycle": "Periodicidade",
+    "sort": "Ordenar por",
+    "sortBy": {
+      "date": "Próxima cobrança",
+      "price": "Mais caras",
+      "name": "Nome"
+    },
+    "options": "Opções de {name}",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "paused": "Em pausa, não conta nos totais",
+    "pausedTitle": "Em pausa",
+    "perYear": "{amount} por ano",
+    "renews": "Renova-se {when}",
+    "trialEnds": "O período experimental termina {when}",
+    "empty": "Ainda não há subscrições",
+    "emptyHint": "Adicione a primeira e verá quanto paga por mês e em que dia lhe cobram.",
+    "editTitle": "Editar subscrição",
+    "catalogHint": "Escolha um serviço ou crie o seu.",
+    "formHint": "Indique o valor e a data da próxima cobrança.",
+    "searchService": "Procurar serviço",
+    "customService": "Outro serviço",
+    "backToCatalog": "Voltar aos serviços",
+    "repeatEvery": "Repete-se a cada",
+    "nextCharge": "Próxima cobrança",
+    "firstCharge": "Fim do período experimental e primeira cobrança",
+    "trial": "Estou em período experimental",
+    "invalid": "Indique um nome, um valor superior a zero e uma data.",
+    "deleteTitle": "Eliminar {name}?",
+    "deleteDescription": "Deixará de aparecer nas previsões. As cobranças já registadas são mantidas."
+  },
+  "budget": {
+    "title": "Orçamento mensal",
+    "description": "Defina um limite e veja quanto sobra em cada mês.",
+    "amount": "Limite por mês ({currency})",
+    "set": "Definir orçamento",
+    "edit": "Alterar orçamento",
+    "remove": "Retirar",
+    "of": "{spent} de um orçamento de {budget}",
+    "left": "Restam {amount} de {budget}",
+    "over": "{amount} acima do orçamento de {budget}"
+  },
+  "overview": {
+    "month": "Previsão de {month}",
+    "spentAndLeft": "{spent} já cobrados e {left} por cobrar",
+    "average": "Média por mês",
+    "yearly": "Por ano",
+    "excluded": {
+      "one": "{count} subscrição noutra moeda não é somada a estes totais em {currency}.",
+      "other": "{count} subscrições noutras moedas não são somadas a estes totais em {currency}."
+    },
+    "upcoming": "Próximos 30 dias",
+    "noUpcoming": "Não há cobranças nos próximos 30 dias.",
+    "openCalendar": "Ver o calendário",
+    "categories": "Média mensal por categoria",
+    "empty": "Comece pela sua primeira subscrição"
+  },
+  "calendar": {
+    "description": "Em que dia é cobrada cada subscrição.",
+    "today": "Hoje",
+    "previous": "Mês anterior",
+    "next": "Mês seguinte",
+    "wholeMonth": "Cobranças do mês",
+    "showAll": "Ver o mês inteiro",
+    "recorded": "Cobrado",
+    "expected": "Previsto",
+    "empty": "Não há cobranças neste mês."
+  },
+  "chart": {
+    "title": {
+      "one": "Despesa deste mês",
+      "other": "Despesa dos últimos {count} meses"
+    },
+    "period": "Período",
+    "months": {
+      "one": "{count} mês",
+      "other": "{count} meses"
+    },
+    "current": "Este período",
+    "previous": "Período anterior",
+    "less": "{percent}% menos do que no período anterior",
+    "more": "{percent}% mais do que no período anterior",
+    "noComparison": "Ainda não há um período anterior para comparar.",
+    "add": "Adicionar cobrança",
+    "addDescription": "Para um pagamento que não ficou registado automaticamente.",
+    "link": "Subscrição",
+    "invalid": "Indique uma descrição e um valor superior a zero.",
+    "futureDate": "A data não pode ser posterior a hoje.",
+    "history": "Histórico de cobranças ({count})",
+    "noHistory": "As cobranças aparecerão aqui à medida que as datas chegarem.",
+    "manual": "adicionada à mão",
+    "deleteOne": "Eliminar a cobrança de {name}",
+    "deleteDescription": "A cobrança de {amount} de {date} será retirada do histórico."
+  },
+  "tickets": {
+    "add": "Adicionar talão",
+    "search": "Procurar talão ou loja",
+    "anyCategory": "Todas as categorias",
+    "summary": {
+      "one": "{count} talão, {total}",
+      "other": "{count} talões, {total}"
+    },
+    "empty": "Ainda não há talões",
+    "emptyHint": "Fotografe um talão e tenha-o à mão para devoluções e garantias.",
+    "editTitle": "Editar talão",
+    "formHint": "A fotografia é guardada cifrada com o valor e a data.",
+    "photo": "Fotografia do talão",
+    "photoHint": "Tire uma fotografia ou escolha uma imagem",
+    "changePhoto": "Mudar a fotografia",
+    "photoRequired": "Adicione uma fotografia do talão.",
+    "invalid": "Indique uma descrição e um valor.",
+    "store": "Loja",
+    "storeOptional": "Loja (opcional)",
+    "addressOptional": "Morada (opcional)",
+    "addLocation": "Adicionar a minha localização",
+    "removeLocation": "Retirar localização",
+    "locationError": "Não foi possível obter a sua localização. Reveja a permissão do navegador.",
+    "map": "Mapa da loja",
+    "mapHelp": "Arraste o mapa, toque num ponto ou use as setas para situar a loja.",
+    "newCategory": "Nova categoria",
+    "createCategory": "Criar categoria",
+    "deleteTitle": "Eliminar o talão {name}?",
+    "deleteDescription": "A fotografia e as notas também serão apagadas.",
+    "categories": {
+      "food": "Alimentação",
+      "home": "Casa",
+      "tech": "Tecnologia",
+      "clothes": "Roupa",
+      "health": "Saúde",
+      "other": "Outros"
+    }
+  },
+  "methods": {
+    "one": "Método de pagamento",
+    "description": "Atribua-os às subscrições e aos talões para ver quanto passa por cada um.",
+    "add": "Adicionar método",
+    "editTitle": "Editar método de pagamento",
+    "empty": "Ainda não há métodos de pagamento",
+    "emptyHint": "Adicione um cartão ou uma conta para saber o que é cobrado em cada um. Nunca pedimos o número completo.",
+    "formHint": "Basta um nome que reconheça.",
+    "type": "Tipo",
+    "types": {
+      "card": "Cartão",
+      "bank": "Conta bancária",
+      "wallet": "Carteira digital",
+      "cash": "Dinheiro",
+      "other": "Outro"
+    },
+    "last4": "Últimos 4 números",
+    "last4Invalid": "Indique os últimos 4 números ou deixe o campo vazio.",
+    "nameRequired": "Indique um nome.",
+    "linked": {
+      "one": "{count} subscrição",
+      "other": "{count} subscrições"
+    },
+    "deleteTitle": "Eliminar {name}?",
+    "deleteDescription": "As subscrições e os talões são mantidos, mas ficam sem método de pagamento.",
+    "ticketTotal": "Total em talões",
+    "monthLeft": "Por cobrar este mês",
+    "chartTitle": "Este mês e os cinco seguintes",
+    "chartHint": "Toque numa barra para ver o valor.",
+    "series": {
+      "tickets": "Talões",
+      "expected": "Subscrições"
+    }
+  }
+}

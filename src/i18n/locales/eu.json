@@ -1,0 +1,490 @@
+{
+  "common": {
+    "cancel": "Utzi",
+    "close": "Itxi",
+    "save": "Gorde",
+    "edit": "Editatu",
+    "delete": "Ezabatu",
+    "back": "Itzuli",
+    "search": "Bilatu",
+    "name": "Izena",
+    "concept": "Kontzeptua",
+    "price": "Zenbatekoa",
+    "date": "Data",
+    "currency": "Moneta",
+    "category": "Kategoria",
+    "color": "Kolorea",
+    "total": "Guztira",
+    "notes": "Oharrak",
+    "notesOptional": "Oharrak (aukerakoa)",
+    "imageOptional": "Irudia (aukerakoa)",
+    "unassigned": "Esleitu gabe",
+    "working": "Une bat…",
+    "noResults": "Ez dago emaitzarik",
+    "noResultsHint": "Saiatu beste bilaketa batekin edo kendu iragazkiak.",
+    "actionError": "Ezin izan da aldaketa gorde. Saiatu berriro.",
+    "imageTooBig": "Irudiak {size} MB baino gehiago ditu. Aukeratu txikiago bat.",
+    "imageError": "Ezin izan da irudia irakurri. Saiatu beste batekin."
+  },
+  "app": {
+    "preparing": "GestionA irekitzen",
+    "storageError": "Nabigatzaileak ez du uzten gailu honetan daturik gordetzen. Irten modu pribatutik edo begiratu gunearen baimenak, eta kargatu berriro orria.",
+    "tagline": "Harpidetzak eta tiketak",
+    "madeBy": "Garatzailea:",
+    "donate": "Egin dohaintza Ko-fi-n",
+    "lock": "Blokeatu"
+  },
+  "nav": {
+    "menu": "Menua",
+    "main": "Nabigazio nagusia",
+    "more": "Gehiago",
+    "skip": "Joan edukira",
+    "toggleMenu": "Erakutsi edo ezkutatu menua",
+    "overview": "Laburpena",
+    "subscriptions": "Harpidetzak",
+    "calendar": "Egutegia",
+    "tickets": "Tiketak",
+    "methods": "Ordainbideak",
+    "settings": "Ezarpenak",
+    "short": {
+      "overview": "Laburpena",
+      "subscriptions": "Harpid.",
+      "calendar": "Egutegia",
+      "tickets": "Tiketak"
+    }
+  },
+  "theme": {
+    "useLight": "Erabili gai argia",
+    "useDark": "Erabili gai iluna"
+  },
+  "auth": {
+    "pitch": "Jakin zer kobratuko dizuten, kobratu aurretik.",
+    "privacy": "Zure datuak zure PINarekin zifratzen dira eta gailu honetan gordetzen dira. Zuk lotzen badituzu bakarrik ateratzen dira hemendik."
+  },
+  "login": {
+    "title": "Kaixo berriro",
+    "description": "Idatzi zure PINa datuak irekitzeko.",
+    "unlock": "Desblokeatu",
+    "unlocking": "Desblokeatzen…",
+    "forgot": "PINa ahaztu dut"
+  },
+  "register": {
+    "title": "Sortu zure PINa",
+    "description": "6 zenbaki dira. Gailu honetan GestionA irekitzeko erabiliko dituzu.",
+    "submit": "Sortu PINa eta sartu",
+    "warning": "Ez dugu zure PINa inon gordetzen. Ezarpenetan berreskuratze-galdera bat gehi dezakezu.",
+    "existingTitle": "Dagoeneko GestionA erabiltzen duzu?",
+    "existingDescription": "Ekarri datuak beste gailu batetik eta jarraitu PIN berarekin.",
+    "fromDropbox": "Ekarri Dropboxetik",
+    "fromDrive": "Ekarri Google Drivetik"
+  },
+  "pin": {
+    "label": "6 zenbakiko PINa",
+    "new": "PIN berria",
+    "repeat": "Errepikatu PINa",
+    "current": "Oraingo PINa",
+    "sixDigits": "PINak 6 zenbaki izan behar ditu.",
+    "mismatch": "Bi PINak ez datoz bat.",
+    "wrong": "PIN hori ez da zuzena.",
+    "wrongCurrent": "Oraingo PINa ez da zuzena.",
+    "sameAsOld": "PIN berria oraingoaren berdina da.",
+    "saveError": "Ezin izan da PINa gorde. Saiatu berriro.",
+    "changeTitle": "Aldatu PINa",
+    "changed": "PINa aldatu da."
+  },
+  "recovery": {
+    "accessTitle": "Berreskuratu sarbidea",
+    "accessDescription": "Erantzun zure galderari eta aukeratu PIN berri bat.",
+    "submit": "Aldatu PINa eta sartu",
+    "wrongAnswer": "Erantzuna ez da zuzena.",
+    "notConfigured": "Ez zenuen berreskuratze-galderarik ezarri gailu honetan. PINik gabe ezin dira datuak ireki.",
+    "title": "Berreskuratze-galdera",
+    "description": "PINa ahazten baduzu, erantzunarekin berri bat aukeratu ahal izango duzu. Erabili beste inork asmatu ezin duen zerbait.",
+    "question": "Galdera",
+    "choose": "Aukeratu galdera bat",
+    "customQuestion": "Zure galdera",
+    "answer": "Erantzuna",
+    "incomplete": "Idatzi PINa, aukeratu galdera bat eta eman gutxienez 3 letrako erantzuna.",
+    "saved": "Berreskuratze-galdera gorde da.",
+    "save": "Gorde galdera",
+    "questions": {
+      "first-school": "Nola zuen izena zure lehen ikastetxeak?",
+      "first-pet": "Nola zuen izena zure lehen maskotak?",
+      "birth-city": "Zein hiritan jaio zinen?",
+      "custom": "Nire galdera idatzi"
+    }
+  },
+  "vault": {
+    "error": "Ezin izan dira zure datuak ireki.",
+    "errorHint": "Kargatu berriro orria. Berdin jarraitzen badu, ez ezabatu nabigatzailearen datuak: gal ditzakezu.",
+    "loading": "Zure datuak irekitzen…"
+  },
+  "backup": {
+    "title": "Bidali beste gailu batera",
+    "description": "Bidali kopia zifratu bat AirDrop, WhatsApp, posta edo USB bidez eta ireki beste gailuan zure PINarekin. Une bateko kopia da, ez da bere kabuz eguneratzen.",
+    "send": "Bidali kopia",
+    "sent": "Kopia bidali da. Beste gailuan, aukeratu «Ireki kopia bat».",
+    "download": "Deskargatu kopia",
+    "downloaded": "Kopia deskargatu da. Zure PINarekin bakarrik irekitzen da.",
+    "openCopy": "Ireki kopia bat",
+    "restored": "Kopia ireki da.",
+    "tooBig": "Fitxategia handiegia da GestionAren kopia bat izateko.",
+    "needsUnlock": "Desblokeatu GestionA eta saiatu berriro.",
+    "unrecognized": "Fitxategi hau ez da GestionAren kopia bat.",
+    "wrongPin": "PINak ez du kopia hau irekitzen.",
+    "damaged": "Kopia hondatuta dago eta ezin da ireki."
+  },
+  "restore": {
+    "title": "Ireki zure datuak",
+    "description": "Idatzi beste gailuan erabiltzen zenuen PINa.",
+    "replaceWarning": "Kopia honetako datuek gailu honetakoak ordezkatuko dituzte. Idatzi kopiaren PINa jarraitzeko.",
+    "pin": "Kopiaren PINa",
+    "replace": "Ordezkatu nire datuak",
+    "open": "Ireki nire datuak"
+  },
+  "sync": {
+    "link": "Lotu gailu bat",
+    "syncing": "Sinkronizatzen…",
+    "tapToResume": "Berrekin sinkronizazioari",
+    "pending": "Igo gabeko aldaketak daude",
+    "upToDate": "Dena egunean",
+    "paused": "Etenda, berrekin arte",
+    "last": "Azken aldia: {when}",
+    "now": "Sinkronizatu orain",
+    "resume": "Berrekin",
+    "disconnect": "Kendu lotura",
+    "offline": "Konexiorik gabe. Itzultzean sinkronizatuko da.",
+    "error": "Ezin izan da sinkronizatu. Saiatu berriro.",
+    "otherVault": "Hemen beste PIN bateko edo beste GestionA instalazio bateko datuak daude."
+  },
+  "dropbox": {
+    "description": "Hasi saioa behin gailu bakoitzean eta aldaketak bere kabuz iritsiko dira. Dropboxek datu zifratuak bakarrik jasotzen ditu.",
+    "connect": "Konektatu Dropbox",
+    "deleteCopy": "Ezabatu Dropboxeko kopia",
+    "deleteTitle": "Dropboxeko kopia ezabatu?",
+    "denied": "Dropboxeko saio-hasiera ez da osatu.",
+    "expired": "Dropboxeko saioa iraungi da. Sakatu «Berrekin».",
+    "requestError": "Dropboxek ez du erantzuten. Saiatu geroxeago.",
+    "noVault": "Dropboxeko kontu honetan ez dago GestionAren daturik.",
+    "firstDevice": "Dropbox konektatuta dago. Sortu zure PINa eta zure datuak bertan gordeko dira automatikoki."
+  },
+  "drive": {
+    "description": "Hasi saioa behin gailu bakoitzean eta aldaketak bere kabuz iritsiko dira. Googlek datu zifratuak bakarrik jasotzen ditu.",
+    "connect": "Konektatu Google Drive",
+    "deleteCopy": "Ezabatu Driveko kopia",
+    "deleteTitle": "Google Driveko kopia ezabatu?",
+    "deleteDescription": "Gailu honetako datuak geratzen dira. Zure beste gailuek ez dute aldaketarik jasoko.",
+    "loadError": "Ezin izan da Google kargatu. Begiratu konexioa edo iragarki-blokeatzailea.",
+    "denied": "Googleko saio-hasiera ez da osatu.",
+    "scopeMissing": "Google Driveren baimena falta da. Konektatu berriro eta markatu laukia.",
+    "expired": "Googleko saioa iraungi da. Sakatu «Berrekin».",
+    "requestError": "Google Drivek ez du erantzuten. Saiatu geroxeago.",
+    "noVault": "Googleko kontu honetan ez dago GestionAren daturik."
+  },
+  "guide": {
+    "button": "Nola egin",
+    "title": "Konektatu zure {service}",
+    "needed": "{service} zerbitzuko doako gako bat behar duzu. Behin bakarrik sortzen da eta zure gailu guztietarako balio du.",
+    "optional": "Ez da beharrezkoa: webgune honek badu gako bat, eta nahikoa da «Konektatu» sakatzea. Jarraitu urrats hauek zurea nahiago baduzu bakarrik.",
+    "openPage": "Ireki orria",
+    "copy": "Kopiatu",
+    "copied": "Kopiatuta",
+    "show": "Erakutsi",
+    "hide": "Ezkutatu",
+    "save": "Gorde eta konektatu",
+    "remove": "Kendu nire gakoa",
+    "otherDevices": "Beste gailuetan, itsatsi gako hau bera. Beste bat sortzen baduzu, ez dituzte datu berak ikusiko.",
+    "dropbox": {
+      "key": "App key",
+      "s1": "Sartu Dropboxen zure kontuarekin eta hasi aplikazio bat sortzen.",
+      "s2": "Aukeratu «Scoped access» eta gero «App folder». Jarri nahi duzun izena eta sakatu «Create app».",
+      "s3": "«Permissions» fitxan, markatu lau lauki hauek eta sakatu «Submit».",
+      "s4": "«Settings» fitxan, bilatu «Redirect URIs», itsatsi helbide hau eta sakatu «Add».",
+      "s5": "Fitxa horretan bertan, kopiatu «App key» eta itsatsi hemen behean. «App secret» ez da behar: ez partekatu.",
+      "note": "GestionAk Dropboxeko bere karpeta baino ezin du ikusi, eta han gordetzen duena zifratuta dago.",
+      "badKey": "Horrek ez dirudi App key bat. Letrak eta zenbakiak baino ez ditu, tarterik gabe."
+    },
+    "drive": {
+      "key": "Googleko bezero IDa",
+      "s1": "Sartu Google Cloud-en zure kontuarekin eta sortu proiektu bat. Edozein izenek balio du.",
+      "s2": "Proiektu hori hautatuta, aktibatu Google Drive APIa.",
+      "s3": "Bete baimen-pantailak eskatzen duena, aukeratu «External» publikoa eta gehitu zure helbide elektronikoa «Test users» atalean.",
+      "s4": "Sortu «Web application» motako bezero bat eta itsatsi helbide hau «Authorized JavaScript origins» atalean.",
+      "s5": "Kopiatu Googlek ematen dizun «Client ID» eta itsatsi hemen behean.",
+      "note": "Googlek aplikazioa egiaztatu ez duela esaten badu, zurea da: jarrai dezakezu. «origin_mismatch» agertzen bada, berrikusi 4. urratseko helbidea eta itxaron minutu batzuk.",
+      "badKey": "Horrek ez dirudi bezero ID bat. .apps.googleusercontent.com amaiera du."
+    }
+  },
+  "file": {
+    "title": "Fitxategi sinkronizatua",
+    "description": "Gorde fitxategi zifratu bat iCloud, Dropbox edo OneDriveko karpeta batean. GestionAk egunean mantentzen du eta zure beste ordenagailuak fitxategi bera irekitzen du.",
+    "unsupported": "Nabigatzaile honek ez du fitxategiak lotzen uzten. Ordenagailuko Chrome eta Edge nabigatzaileetan dabil.",
+    "create": "Sortu fitxategia",
+    "open": "Ireki lehendik dagoen bat",
+    "missing": "Ez da fitxategia aurkitzen. Kendu lotura eta aukeratu berriro.",
+    "denied": "Nabigatzaileak ez du fitxategia erabiltzeko baimenik.",
+    "openError": "Ezin izan da fitxategia ireki."
+  },
+  "settings": {
+    "language": "Hizkuntza",
+    "languageError": "Ezin izan da hizkuntza hori kargatu. Begiratu konexioa.",
+    "preferences": "Hobespenak",
+    "currency": "Moneta nagusia",
+    "currencyHelp": "Guztizkoek, aurrekontuak eta grafikoek moneta hau erabiltzen dute. Beste monetetako zenbatekoak ez dira bihurtzen.",
+    "autoLock": "Blokeo automatikoa",
+    "autoLockHelp": "PINa berriro eskatzen du GestionA denbora batez erabili gabe egon ondoren.",
+    "minutes": {
+      "one": "Minutu {count}",
+      "other": "{count} minutu"
+    },
+    "never": "Inoiz ez",
+    "about": "GestionAri buruz",
+    "aboutText": "GestionA doakoa da. Erabilgarria bazaizu, egileari kafe bat ordain diezaiokezu.",
+    "tabs": {
+      "general": "Orokorra",
+      "sync": "Lotu",
+      "security": "Segurtasuna"
+    }
+  },
+  "install": {
+    "title": "Instalatu aplikazio gisa",
+    "description": "Ireki hasierako pantailatik, baita konexiorik gabe ere.",
+    "action": "Instalatu GestionA",
+    "done": "GestionA instalatuta dago.",
+    "ios": "iPhone edo iPad: Safarin, sakatu Partekatu eta «Gehitu hasierako pantailan».",
+    "android": "Android edo ordenagailua: nabigatzailearen menuan, aukeratu «Instalatu aplikazioa»."
+  },
+  "clear": {
+    "title": "Ezabatu gailu honetako datuak",
+    "description": "Hemen gordetako PINa, harpidetzak eta tiketak ezabatzen ditu. Driveko edo zure fitxategietako kopiak ez dira ukitzen.",
+    "action": "Ezabatu dena",
+    "confirmTitle": "Gailu honetako guztia ezabatu?",
+    "confirmDescription": "Ezin da desegin. Kopiarik ez baduzu, datuak galduko dituzu."
+  },
+  "palette": {
+    "title": "Bilatu GestionAn",
+    "placeholder": "Bilatu harpidetza, tiket edo ekintza bat",
+    "empty": "Ezer ez dator bat «{query}» bilaketarekin."
+  },
+  "reminder": {
+    "add": "Abisua nire egutegian",
+    "addAll": "Pasatu nire egutegira",
+    "title": "{name}: {price} kobratuko dira",
+    "trialTitle": "{name}: proba amaitzen da, {price} kobratuko dira"
+  },
+  "categories": {
+    "entertainment": "Entretenimendua",
+    "music": "Musika",
+    "cloud": "Hodeia",
+    "games": "Bideojokoak",
+    "shopping": "Erosketak",
+    "productivity": "Produktibitatea",
+    "education": "Hezkuntza",
+    "social": "Sare sozialak",
+    "communication": "Komunikazioa",
+    "payments": "Ordainketak",
+    "privacy": "Pribatutasuna",
+    "other": "Bestelakoa"
+  },
+  "cycles": {
+    "weekly": "Astero",
+    "monthly": "Hilero",
+    "quarterly": "Hiru hilean behin",
+    "semiannual": "Sei hilean behin",
+    "yearly": "Urtero",
+    "custom": "Pertsonalizatua",
+    "units": {
+      "weeks": "aste",
+      "months": "hilabete",
+      "years": "urte"
+    },
+    "every": {
+      "weeks": {
+        "one": "Astero",
+        "other": "{count} astean behin"
+      },
+      "months": {
+        "one": "Hilero",
+        "other": "{count} hilean behin"
+      },
+      "years": {
+        "one": "Urtero",
+        "other": "{count} urtean behin"
+      }
+    }
+  },
+  "subs": {
+    "add": "Gehitu harpidetza",
+    "active": {
+      "one": "{count} aktibo",
+      "other": "{count} aktibo"
+    },
+    "search": "Bilatu harpidetza",
+    "anyCycle": "Edozein maiztasun",
+    "cycle": "Maiztasuna",
+    "sort": "Ordenatu honen arabera",
+    "sortBy": {
+      "date": "Hurrengo kobrantza",
+      "price": "Garestienak",
+      "name": "Izena"
+    },
+    "options": "{name}: aukerak",
+    "pause": "Pausatu",
+    "resume": "Berrekin",
+    "paused": "Pausatuta, ez da guztizkoetan sartzen",
+    "pausedTitle": "Pausatuta",
+    "perYear": "{amount} urtean",
+    "renews": "Berritzea: {when}",
+    "trialEnds": "Probaren amaiera: {when}",
+    "empty": "Oraindik ez dago harpidetzarik",
+    "emptyHint": "Gehitu lehenengoa eta ikusiko duzu hilean zenbat ordaintzen duzun eta zein egunetan kobratzen dizuten.",
+    "editTitle": "Editatu harpidetza",
+    "catalogHint": "Aukeratu zerbitzu bat edo sortu zeurea.",
+    "formHint": "Jarri zenbatekoa eta hurrengo kobrantzaren data.",
+    "searchService": "Bilatu zerbitzua",
+    "customService": "Beste zerbitzu bat",
+    "backToCatalog": "Itzuli zerbitzuetara",
+    "repeatEvery": "Errepikapena",
+    "nextCharge": "Hurrengo kobrantza",
+    "firstCharge": "Probaren amaiera eta lehen kobrantza",
+    "trial": "Probaldian nago",
+    "invalid": "Idatzi izen bat, zero baino zenbateko handiagoa eta data bat.",
+    "deleteTitle": "{name} ezabatu?",
+    "deleteDescription": "Ez da gehiago zure aurreikuspenetan agertuko. Erregistratutako kobrantzak gordetzen dira."
+  },
+  "budget": {
+    "title": "Hileko aurrekontua",
+    "description": "Jarri muga bat eta ikusi hilero zenbat geratzen zaizun.",
+    "amount": "Hileko muga ({currency})",
+    "set": "Jarri aurrekontua",
+    "edit": "Aldatu aurrekontua",
+    "remove": "Kendu",
+    "of": "{spent}, {budget}-(e)ko aurrekontutik",
+    "left": "Geratzen dena: {amount} / {budget}",
+    "over": "Gainditutakoa: {amount} / {budget}"
+  },
+  "overview": {
+    "month": "Aurreikuspena: {month}",
+    "spentAndLeft": "Kobratuta: {spent}. Kobratzeko: {left}",
+    "average": "Hileko batezbestekoa",
+    "yearly": "Urtean",
+    "excluded": {
+      "one": "Beste moneta bateko harpidetza {count} ez da {currency} guztizkoetan sartzen.",
+      "other": "Beste moneta batzuetako {count} harpidetza ez dira {currency} guztizkoetan sartzen."
+    },
+    "upcoming": "Hurrengo 30 egunak",
+    "noUpcoming": "Ez dago kobrantzarik hurrengo 30 egunetan.",
+    "openCalendar": "Ikusi egutegia",
+    "categories": "Hileko batezbestekoa kategoriaka",
+    "empty": "Hasi zure lehen harpidetzarekin"
+  },
+  "calendar": {
+    "description": "Harpidetza bakoitza zein egunetan kobratzen den.",
+    "today": "Gaur",
+    "previous": "Aurreko hilabetea",
+    "next": "Hurrengo hilabetea",
+    "wholeMonth": "Hileko kobrantzak",
+    "showAll": "Ikusi hilabete osoa",
+    "recorded": "Kobratuta",
+    "expected": "Aurreikusita",
+    "empty": "Hilabete honetan ez dago kobrantzarik."
+  },
+  "chart": {
+    "title": {
+      "one": "Hilabete honetako gastua",
+      "other": "Azken {count} hilabeteetako gastua"
+    },
+    "period": "Aldia",
+    "months": {
+      "one": "Hilabete {count}",
+      "other": "{count} hilabete"
+    },
+    "current": "Aldi hau",
+    "previous": "Aurreko aldia",
+    "less": "Aurreko aldian baino % {percent} gutxiago",
+    "more": "Aurreko aldian baino % {percent} gehiago",
+    "noComparison": "Oraindik ez dago konparatzeko aurreko aldirik.",
+    "add": "Gehitu kobrantza",
+    "addDescription": "Bere kabuz erregistratu ez den ordainketa baterako.",
+    "link": "Harpidetza",
+    "invalid": "Idatzi kontzeptu bat eta zero baino zenbateko handiagoa.",
+    "futureDate": "Data ezin da gaur baino geroagokoa izan.",
+    "history": "Kobrantzen historia ({count})",
+    "noHistory": "Kobrantzak hemen agertuko dira haien datak iritsi ahala.",
+    "manual": "eskuz gehitua",
+    "deleteOne": "Ezabatu kobrantza: {name}",
+    "deleteDescription": "Kobrantza hau historiatik kenduko da: {amount}, {date}."
+  },
+  "tickets": {
+    "add": "Gehitu tiketa",
+    "search": "Bilatu tiketa edo denda",
+    "anyCategory": "Kategoria guztiak",
+    "summary": {
+      "one": "Tiket {count}, {total}",
+      "other": "{count} tiket, {total}"
+    },
+    "empty": "Oraindik ez dago tiketik",
+    "emptyHint": "Egin argazki bat tiket bati eta eskura izango duzu itzulketa eta bermeetarako.",
+    "editTitle": "Editatu tiketa",
+    "formHint": "Argazkia zifratuta gordetzen da, zenbatekoarekin eta datarekin.",
+    "photo": "Tiketaren argazkia",
+    "photoHint": "Egin argazki bat edo aukeratu irudi bat",
+    "changePhoto": "Aldatu argazkia",
+    "photoRequired": "Gehitu tiketaren argazki bat.",
+    "invalid": "Idatzi kontzeptu bat eta zenbateko bat.",
+    "store": "Denda",
+    "storeOptional": "Denda (aukerakoa)",
+    "addressOptional": "Helbidea (aukerakoa)",
+    "addLocation": "Gehitu nire kokapena",
+    "removeLocation": "Kendu kokapena",
+    "locationError": "Ezin izan da zure kokapena lortu. Begiratu nabigatzailearen baimena.",
+    "map": "Dendaren mapa",
+    "mapHelp": "Arrastatu mapa, ukitu puntu bat edo erabili geziak denda kokatzeko.",
+    "newCategory": "Kategoria berria",
+    "createCategory": "Sortu kategoria",
+    "deleteTitle": "{name} tiketa ezabatu?",
+    "deleteDescription": "Argazkia eta oharrak ere ezabatuko dira.",
+    "categories": {
+      "food": "Elikagaiak",
+      "home": "Etxea",
+      "tech": "Teknologia",
+      "clothes": "Arropa",
+      "health": "Osasuna",
+      "other": "Bestelakoak"
+    }
+  },
+  "methods": {
+    "one": "Ordainbidea",
+    "description": "Esleitu harpidetzei eta tiketei, bakoitzetik zenbat pasatzen den ikusteko.",
+    "add": "Gehitu ordainbidea",
+    "editTitle": "Editatu ordainbidea",
+    "empty": "Oraindik ez dago ordainbiderik",
+    "emptyHint": "Gehitu txartel edo kontu bat, bakoitzean zer kobratzen den jakiteko. Ez dugu inoiz zenbaki osoa eskatzen.",
+    "formHint": "Ezagutuko duzun izen bat nahikoa da.",
+    "type": "Mota",
+    "types": {
+      "card": "Txartela",
+      "bank": "Banku-kontua",
+      "wallet": "Zorro digitala",
+      "cash": "Eskudirua",
+      "other": "Bestelakoa"
+    },
+    "last4": "Azken 4 zenbakiak",
+    "last4Invalid": "Idatzi azken 4 zenbakiak edo utzi eremua hutsik.",
+    "nameRequired": "Idatzi izen bat.",
+    "linked": {
+      "one": "Harpidetza {count}",
+      "other": "{count} harpidetza"
+    },
+    "deleteTitle": "{name} ezabatu?",
+    "deleteDescription": "Harpidetzak eta tiketak gordetzen dira, baina ordainbiderik gabe geratuko dira.",
+    "ticketTotal": "Tiketak guztira",
+    "monthLeft": "Hilabete honetan kobratzeko",
+    "chartTitle": "Hilabete hau eta hurrengo bostak",
+    "chartHint": "Ukitu barra bat zenbatekoa ikusteko.",
+    "series": {
+      "tickets": "Tiketak",
+      "expected": "Harpidetzak"
+    }
+  }
+}

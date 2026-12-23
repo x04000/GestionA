@@ -1,0 +1,490 @@
+{
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "back": "Retour",
+    "search": "Rechercher",
+    "name": "Nom",
+    "concept": "Libellé",
+    "price": "Montant",
+    "date": "Date",
+    "currency": "Devise",
+    "category": "Catégorie",
+    "color": "Couleur",
+    "total": "Total",
+    "notes": "Notes",
+    "notesOptional": "Notes (facultatif)",
+    "imageOptional": "Image (facultatif)",
+    "unassigned": "Non attribué",
+    "working": "Un instant…",
+    "noResults": "Aucun résultat",
+    "noResultsHint": "Essayez une autre recherche ou retirez les filtres.",
+    "actionError": "La modification n'a pas pu être enregistrée. Réessayez.",
+    "imageTooBig": "L'image dépasse {size} Mo. Choisissez-en une plus petite.",
+    "imageError": "L'image n'a pas pu être lue. Essayez-en une autre."
+  },
+  "app": {
+    "preparing": "Ouverture de GestionA",
+    "storageError": "Le navigateur empêche l'enregistrement de données sur cet appareil. Quittez la navigation privée ou vérifiez les autorisations du site, puis rechargez la page.",
+    "tagline": "Abonnements et tickets",
+    "madeBy": "Développé par",
+    "donate": "Faire un don sur Ko-fi",
+    "lock": "Verrouiller"
+  },
+  "nav": {
+    "menu": "Menu",
+    "main": "Navigation principale",
+    "more": "Plus",
+    "skip": "Aller au contenu",
+    "toggleMenu": "Afficher ou masquer le menu",
+    "overview": "Résumé",
+    "subscriptions": "Abonnements",
+    "calendar": "Calendrier",
+    "tickets": "Tickets",
+    "methods": "Moyens de paiement",
+    "settings": "Réglages",
+    "short": {
+      "overview": "Résumé",
+      "subscriptions": "Abonn.",
+      "calendar": "Calendrier",
+      "tickets": "Tickets"
+    }
+  },
+  "theme": {
+    "useLight": "Utiliser le thème clair",
+    "useDark": "Utiliser le thème sombre"
+  },
+  "auth": {
+    "pitch": "Sachez ce qui sera prélevé avant que cela n'arrive.",
+    "privacy": "Vos données sont chiffrées avec votre PIN et conservées sur cet appareil. Elles n'en sortent que si vous les liez."
+  },
+  "login": {
+    "title": "Bon retour",
+    "description": "Saisissez votre PIN pour ouvrir vos données.",
+    "unlock": "Déverrouiller",
+    "unlocking": "Déverrouillage…",
+    "forgot": "J'ai oublié mon PIN"
+  },
+  "register": {
+    "title": "Créez votre PIN",
+    "description": "6 chiffres qui serviront à ouvrir GestionA sur cet appareil.",
+    "submit": "Créer le PIN et entrer",
+    "warning": "Nous ne conservons votre PIN nulle part. Vous pouvez ajouter une question de récupération dans les réglages.",
+    "existingTitle": "Vous utilisez déjà GestionA ?",
+    "existingDescription": "Récupérez vos données depuis un autre appareil et gardez le même PIN.",
+    "fromDropbox": "Récupérer depuis Dropbox",
+    "fromDrive": "Récupérer depuis Google Drive"
+  },
+  "pin": {
+    "label": "PIN à 6 chiffres",
+    "new": "Nouveau PIN",
+    "repeat": "Répétez le PIN",
+    "current": "PIN actuel",
+    "sixDigits": "Le PIN doit comporter 6 chiffres.",
+    "mismatch": "Les deux PIN ne correspondent pas.",
+    "wrong": "Ce PIN n'est pas correct.",
+    "wrongCurrent": "Le PIN actuel n'est pas correct.",
+    "sameAsOld": "Le nouveau PIN est identique à l'actuel.",
+    "saveError": "Le PIN n'a pas pu être enregistré. Réessayez.",
+    "changeTitle": "Changer le PIN",
+    "changed": "PIN modifié."
+  },
+  "recovery": {
+    "accessTitle": "Récupérer l'accès",
+    "accessDescription": "Répondez à votre question et choisissez un nouveau PIN.",
+    "submit": "Changer le PIN et entrer",
+    "wrongAnswer": "La réponse n'est pas correcte.",
+    "notConfigured": "Aucune question de récupération n'a été définie sur cet appareil. Sans le PIN, les données ne peuvent pas être ouvertes.",
+    "title": "Question de récupération",
+    "description": "Si vous oubliez votre PIN, la réponse vous permettra d'en choisir un nouveau. Prenez quelque chose que personne d'autre ne peut deviner.",
+    "question": "Question",
+    "choose": "Choisissez une question",
+    "customQuestion": "Votre question",
+    "answer": "Réponse",
+    "incomplete": "Saisissez votre PIN, choisissez une question et donnez une réponse d'au moins 3 lettres.",
+    "saved": "Question de récupération enregistrée.",
+    "save": "Enregistrer la question",
+    "questions": {
+      "first-school": "Comment s'appelait votre première école ?",
+      "first-pet": "Comment s'appelait votre premier animal ?",
+      "birth-city": "Dans quelle ville êtes-vous né(e) ?",
+      "custom": "Écrire ma propre question"
+    }
+  },
+  "vault": {
+    "error": "Vos données n'ont pas pu être ouvertes.",
+    "errorHint": "Rechargez la page. Si rien ne change, n'effacez pas les données du navigateur : vous pourriez les perdre.",
+    "loading": "Ouverture de vos données…"
+  },
+  "backup": {
+    "title": "Envoyer vers un autre appareil",
+    "description": "Envoyez une copie chiffrée par AirDrop, WhatsApp, e-mail ou USB et ouvrez-la sur l'autre appareil avec votre PIN. C'est une copie ponctuelle, elle ne se met pas à jour toute seule.",
+    "send": "Envoyer une copie",
+    "sent": "Copie envoyée. Sur l'autre appareil, choisissez « Ouvrir une copie ».",
+    "download": "Télécharger une copie",
+    "downloaded": "Copie téléchargée. Elle ne s'ouvre qu'avec votre PIN.",
+    "openCopy": "Ouvrir une copie",
+    "restored": "Copie ouverte.",
+    "tooBig": "Le fichier est trop volumineux pour être une copie de GestionA.",
+    "needsUnlock": "Déverrouillez GestionA et réessayez.",
+    "unrecognized": "Ce fichier n'est pas une copie de GestionA.",
+    "wrongPin": "Ce PIN n'ouvre pas cette copie.",
+    "damaged": "La copie est endommagée et ne peut pas être ouverte."
+  },
+  "restore": {
+    "title": "Ouvrir vos données",
+    "description": "Saisissez le PIN que vous utilisiez sur l'autre appareil.",
+    "replaceWarning": "Les données de cette copie remplaceront celles de cet appareil. Saisissez le PIN de la copie pour continuer.",
+    "pin": "PIN de la copie",
+    "replace": "Remplacer mes données",
+    "open": "Ouvrir mes données"
+  },
+  "sync": {
+    "link": "Lier un appareil",
+    "syncing": "Synchronisation…",
+    "tapToResume": "Reprendre la synchronisation",
+    "pending": "Des modifications restent à envoyer",
+    "upToDate": "Tout est à jour",
+    "paused": "En pause jusqu'à la reprise",
+    "last": "Dernière fois : {when}",
+    "now": "Synchroniser",
+    "resume": "Reprendre",
+    "disconnect": "Dissocier",
+    "offline": "Hors connexion. La synchronisation reprendra au retour du réseau.",
+    "error": "La synchronisation a échoué. Réessayez.",
+    "otherVault": "Il y a ici des données d'un autre PIN ou d'une autre installation de GestionA."
+  },
+  "dropbox": {
+    "description": "Connectez-vous une fois sur chaque appareil et les modifications suivent toutes seules. Dropbox ne reçoit que des données chiffrées.",
+    "connect": "Connecter Dropbox",
+    "deleteCopy": "Supprimer la copie Dropbox",
+    "deleteTitle": "Supprimer la copie de Dropbox ?",
+    "denied": "La connexion à Dropbox n'a pas abouti.",
+    "expired": "La session Dropbox a expiré. Appuyez sur « Reprendre ».",
+    "requestError": "Dropbox ne répond pas. Réessayez dans un moment.",
+    "noVault": "Il n'y a pas de données GestionA dans ce compte Dropbox.",
+    "firstDevice": "Dropbox est connecté. Créez votre code PIN et vos données y seront enregistrées automatiquement."
+  },
+  "drive": {
+    "description": "Connectez-vous une fois sur chaque appareil et les modifications suivent toutes seules. Google ne reçoit que des données chiffrées.",
+    "connect": "Connecter Google Drive",
+    "deleteCopy": "Supprimer la copie Drive",
+    "deleteTitle": "Supprimer la copie de Google Drive ?",
+    "deleteDescription": "Les données de cet appareil restent. Vos autres appareils ne recevront plus les modifications.",
+    "loadError": "Google n'a pas pu être chargé. Vérifiez la connexion ou le bloqueur de publicité.",
+    "denied": "La connexion à Google n'a pas abouti.",
+    "scopeMissing": "L'autorisation Google Drive manque. Reconnectez-vous et cochez la case.",
+    "expired": "La session Google a expiré. Appuyez sur « Reprendre ».",
+    "requestError": "Google Drive ne répond pas. Réessayez dans un moment.",
+    "noVault": "Il n'y a pas de données GestionA dans ce compte Google."
+  },
+  "guide": {
+    "button": "Comment faire",
+    "title": "Connecter votre {service}",
+    "needed": "Il vous faut une clé {service} gratuite. Elle se crée une seule fois et sert pour tous vos appareils.",
+    "optional": "Ce n'est pas nécessaire : ce site a déjà une clé, il suffit d'appuyer sur « Connecter ». Suivez ces étapes seulement si vous préférez la vôtre.",
+    "openPage": "Ouvrir la page",
+    "copy": "Copier",
+    "copied": "Copiée",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "save": "Enregistrer et connecter",
+    "remove": "Retirer ma clé",
+    "otherDevices": "Sur vos autres appareils, collez cette même clé. Si vous en créez une autre, ils ne verront pas les mêmes données.",
+    "dropbox": {
+      "key": "App key",
+      "s1": "Connectez-vous à Dropbox avec votre compte et commencez à créer une application.",
+      "s2": "Choisissez « Scoped access », puis « App folder ». Donnez-lui le nom de votre choix et appuyez sur « Create app ».",
+      "s3": "Dans l'onglet « Permissions », cochez ces quatre cases et appuyez sur « Submit ».",
+      "s4": "Dans l'onglet « Settings », cherchez « Redirect URIs », collez cette adresse et appuyez sur « Add ».",
+      "s5": "Dans ce même onglet, copiez l'« App key » et collez-la ci-dessous. L'« App secret » est inutile : ne la partagez pas.",
+      "note": "GestionA ne voit que son propre dossier Dropbox, et ce qu'elle y enregistre est chiffré.",
+      "badKey": "Cela ne ressemble pas à une App key. Elle ne contient que des lettres et des chiffres, sans espaces."
+    },
+    "drive": {
+      "key": "ID client Google",
+      "s1": "Connectez-vous à Google Cloud avec votre compte et créez un projet. N'importe quel nom convient.",
+      "s2": "Avec ce projet sélectionné, activez l'API Google Drive.",
+      "s3": "Remplissez ce que demande l'écran de consentement, choisissez l'audience « Externe » et ajoutez votre adresse e-mail dans « Utilisateurs tests ».",
+      "s4": "Créez un client de type « Application Web » et collez cette adresse dans « Origines JavaScript autorisées ».",
+      "s5": "Copiez l'« ID client » fourni par Google et collez-le ci-dessous.",
+      "note": "Si Google signale que l'application n'est pas validée, c'est la vôtre : vous pouvez continuer. Si « origin_mismatch » s'affiche, vérifiez l'adresse de l'étape 4 et attendez quelques minutes.",
+      "badKey": "Cela ne ressemble pas à un ID client. Il se termine par .apps.googleusercontent.com."
+    }
+  },
+  "file": {
+    "title": "Fichier synchronisé",
+    "description": "Gardez un fichier chiffré dans un dossier iCloud, Dropbox ou OneDrive. GestionA le tient à jour et votre autre ordinateur ouvre le même fichier.",
+    "unsupported": "Ce navigateur ne permet pas de lier des fichiers. Cela fonctionne avec Chrome et Edge sur ordinateur.",
+    "create": "Créer un fichier",
+    "open": "Ouvrir un fichier existant",
+    "missing": "Le fichier est introuvable. Dissociez-le et choisissez-le à nouveau.",
+    "denied": "Le navigateur n'est pas autorisé à utiliser le fichier.",
+    "openError": "Le fichier n'a pas pu être ouvert."
+  },
+  "settings": {
+    "language": "Langue",
+    "languageError": "Cette langue n'a pas pu être chargée. Vérifiez la connexion.",
+    "preferences": "Préférences",
+    "currency": "Devise principale",
+    "currencyHelp": "Les totaux, le budget et les graphiques utilisent cette devise. Les montants dans d'autres devises ne sont pas convertis.",
+    "autoLock": "Verrouillage automatique",
+    "autoLockHelp": "Redemande le PIN après un moment sans utiliser GestionA.",
+    "minutes": {
+      "one": "{count} minute",
+      "other": "{count} minutes"
+    },
+    "never": "Jamais",
+    "about": "À propos de GestionA",
+    "aboutText": "GestionA est gratuit. Si l'application vous est utile, vous pouvez offrir un café à son auteur.",
+    "tabs": {
+      "general": "Général",
+      "sync": "Lier",
+      "security": "Sécurité"
+    }
+  },
+  "install": {
+    "title": "Installer comme application",
+    "description": "Ouvrez-la depuis l'écran d'accueil, même hors connexion.",
+    "action": "Installer GestionA",
+    "done": "GestionA est déjà installée.",
+    "ios": "iPhone ou iPad : dans Safari, touchez Partager puis « Sur l'écran d'accueil ».",
+    "android": "Android ou ordinateur : dans le menu du navigateur, choisissez « Installer l'application »."
+  },
+  "clear": {
+    "title": "Effacer les données de cet appareil",
+    "description": "Supprime le PIN, les abonnements et les tickets conservés ici. Les copies dans Drive ou dans vos fichiers ne sont pas touchées.",
+    "action": "Tout effacer",
+    "confirmTitle": "Tout effacer sur cet appareil ?",
+    "confirmDescription": "Cette action est irréversible. Sans copie, vous perdrez les données."
+  },
+  "palette": {
+    "title": "Rechercher dans GestionA",
+    "placeholder": "Recherchez un abonnement, un ticket ou une action",
+    "empty": "Rien ne correspond à « {query} »."
+  },
+  "reminder": {
+    "add": "Rappel dans mon calendrier",
+    "addAll": "Ajouter à mon calendrier",
+    "title": "{name} : prélèvement de {price}",
+    "trialTitle": "{name} : fin de l'essai, prélèvement de {price}"
+  },
+  "categories": {
+    "entertainment": "Divertissement",
+    "music": "Musique",
+    "cloud": "Cloud",
+    "games": "Jeux vidéo",
+    "shopping": "Achats",
+    "productivity": "Productivité",
+    "education": "Éducation",
+    "social": "Réseaux sociaux",
+    "communication": "Communication",
+    "payments": "Paiements",
+    "privacy": "Confidentialité",
+    "other": "Autre"
+  },
+  "cycles": {
+    "weekly": "Hebdomadaire",
+    "monthly": "Mensuel",
+    "quarterly": "Trimestriel",
+    "semiannual": "Semestriel",
+    "yearly": "Annuel",
+    "custom": "Personnalisé",
+    "units": {
+      "weeks": "semaines",
+      "months": "mois",
+      "years": "ans"
+    },
+    "every": {
+      "weeks": {
+        "one": "Chaque semaine",
+        "other": "Toutes les {count} semaines"
+      },
+      "months": {
+        "one": "Chaque mois",
+        "other": "Tous les {count} mois"
+      },
+      "years": {
+        "one": "Chaque année",
+        "other": "Tous les {count} ans"
+      }
+    }
+  },
+  "subs": {
+    "add": "Ajouter un abonnement",
+    "active": {
+      "one": "{count} actif",
+      "other": "{count} actifs"
+    },
+    "search": "Rechercher un abonnement",
+    "anyCycle": "Toutes les périodicités",
+    "cycle": "Périodicité",
+    "sort": "Trier par",
+    "sortBy": {
+      "date": "Prochain prélèvement",
+      "price": "Les plus chers",
+      "name": "Nom"
+    },
+    "options": "Options de {name}",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "paused": "En pause, non compté dans les totaux",
+    "pausedTitle": "En pause",
+    "perYear": "{amount} par an",
+    "renews": "Renouvellement {when}",
+    "trialEnds": "Fin de l'essai {when}",
+    "empty": "Aucun abonnement pour l'instant",
+    "emptyHint": "Ajoutez le premier pour voir combien vous payez par mois et quel jour.",
+    "editTitle": "Modifier l'abonnement",
+    "catalogHint": "Choisissez un service ou créez le vôtre.",
+    "formHint": "Indiquez le montant et la date du prochain prélèvement.",
+    "searchService": "Rechercher un service",
+    "customService": "Autre service",
+    "backToCatalog": "Retour aux services",
+    "repeatEvery": "Se répète tous les",
+    "nextCharge": "Prochain prélèvement",
+    "firstCharge": "Fin de l'essai et premier prélèvement",
+    "trial": "Je suis en période d'essai",
+    "invalid": "Indiquez un nom, un montant supérieur à zéro et une date.",
+    "deleteTitle": "Supprimer {name} ?",
+    "deleteDescription": "Il n'apparaîtra plus dans vos prévisions. Les prélèvements déjà enregistrés sont conservés."
+  },
+  "budget": {
+    "title": "Budget mensuel",
+    "description": "Fixez un plafond et voyez ce qu'il reste chaque mois.",
+    "amount": "Plafond par mois ({currency})",
+    "set": "Fixer un budget",
+    "edit": "Modifier le budget",
+    "remove": "Retirer",
+    "of": "{spent} sur un budget de {budget}",
+    "left": "Il reste {amount} sur {budget}",
+    "over": "{amount} de plus que votre budget de {budget}"
+  },
+  "overview": {
+    "month": "Prévision : {month}",
+    "spentAndLeft": "{spent} déjà prélevés, {left} à venir",
+    "average": "Moyenne par mois",
+    "yearly": "Par an",
+    "excluded": {
+      "one": "{count} abonnement dans une autre devise n'est pas compté dans ces totaux en {currency}.",
+      "other": "{count} abonnements dans d'autres devises ne sont pas comptés dans ces totaux en {currency}."
+    },
+    "upcoming": "30 prochains jours",
+    "noUpcoming": "Aucun prélèvement dans les 30 prochains jours.",
+    "openCalendar": "Voir le calendrier",
+    "categories": "Moyenne mensuelle par catégorie",
+    "empty": "Commencez par votre premier abonnement"
+  },
+  "calendar": {
+    "description": "Le jour de prélèvement de chaque abonnement.",
+    "today": "Aujourd'hui",
+    "previous": "Mois précédent",
+    "next": "Mois suivant",
+    "wholeMonth": "Prélèvements du mois",
+    "showAll": "Voir tout le mois",
+    "recorded": "Prélevé",
+    "expected": "Prévu",
+    "empty": "Aucun prélèvement ce mois-ci."
+  },
+  "chart": {
+    "title": {
+      "one": "Dépenses de ce mois",
+      "other": "Dépenses des {count} derniers mois"
+    },
+    "period": "Période",
+    "months": {
+      "one": "{count} mois",
+      "other": "{count} mois"
+    },
+    "current": "Cette période",
+    "previous": "Période précédente",
+    "less": "{percent} % de moins que la période précédente",
+    "more": "{percent} % de plus que la période précédente",
+    "noComparison": "Pas encore de période précédente à comparer.",
+    "add": "Ajouter un prélèvement",
+    "addDescription": "Pour un paiement qui n'a pas été enregistré automatiquement.",
+    "link": "Abonnement",
+    "invalid": "Indiquez un libellé et un montant supérieur à zéro.",
+    "futureDate": "La date ne peut pas être postérieure à aujourd'hui.",
+    "history": "Historique des prélèvements ({count})",
+    "noHistory": "Les prélèvements apparaîtront ici à leur date.",
+    "manual": "ajouté à la main",
+    "deleteOne": "Supprimer le prélèvement {name}",
+    "deleteDescription": "Le prélèvement de {amount} du {date} sera retiré de l'historique."
+  },
+  "tickets": {
+    "add": "Ajouter un ticket",
+    "search": "Rechercher un ticket ou un magasin",
+    "anyCategory": "Toutes les catégories",
+    "summary": {
+      "one": "{count} ticket, {total}",
+      "other": "{count} tickets, {total}"
+    },
+    "empty": "Aucun ticket pour l'instant",
+    "emptyHint": "Prenez un ticket en photo et gardez-le sous la main pour les retours et garanties.",
+    "editTitle": "Modifier le ticket",
+    "formHint": "La photo est conservée chiffrée avec le montant et la date.",
+    "photo": "Photo du ticket",
+    "photoHint": "Prenez une photo ou choisissez une image",
+    "changePhoto": "Changer la photo",
+    "photoRequired": "Ajoutez une photo du ticket.",
+    "invalid": "Indiquez un libellé et un montant.",
+    "store": "Magasin",
+    "storeOptional": "Magasin (facultatif)",
+    "addressOptional": "Adresse (facultatif)",
+    "addLocation": "Ajouter ma position",
+    "removeLocation": "Retirer la position",
+    "locationError": "Votre position n'a pas pu être obtenue. Vérifiez l'autorisation du navigateur.",
+    "map": "Carte du magasin",
+    "mapHelp": "Faites glisser la carte, touchez un point ou utilisez les flèches pour placer le magasin.",
+    "newCategory": "Nouvelle catégorie",
+    "createCategory": "Créer la catégorie",
+    "deleteTitle": "Supprimer le ticket {name} ?",
+    "deleteDescription": "La photo et les notes seront aussi supprimées.",
+    "categories": {
+      "food": "Alimentation",
+      "home": "Maison",
+      "tech": "Technologie",
+      "clothes": "Vêtements",
+      "health": "Santé",
+      "other": "Autres"
+    }
+  },
+  "methods": {
+    "one": "Moyen de paiement",
+    "description": "Attribuez-les à vos abonnements et tickets pour voir combien passe par chacun.",
+    "add": "Ajouter un moyen",
+    "editTitle": "Modifier le moyen de paiement",
+    "empty": "Aucun moyen de paiement pour l'instant",
+    "emptyHint": "Ajoutez une carte ou un compte pour savoir ce qui y est prélevé. Nous ne demandons jamais le numéro complet.",
+    "formHint": "Un nom que vous reconnaissez suffit.",
+    "type": "Type",
+    "types": {
+      "card": "Carte",
+      "bank": "Compte bancaire",
+      "wallet": "Portefeuille numérique",
+      "cash": "Espèces",
+      "other": "Autre"
+    },
+    "last4": "4 derniers chiffres",
+    "last4Invalid": "Indiquez les 4 derniers chiffres ou laissez le champ vide.",
+    "nameRequired": "Indiquez un nom.",
+    "linked": {
+      "one": "{count} abonnement",
+      "other": "{count} abonnements"
+    },
+    "deleteTitle": "Supprimer {name} ?",
+    "deleteDescription": "Vos abonnements et tickets sont conservés, mais sans moyen de paiement.",
+    "ticketTotal": "Total des tickets",
+    "monthLeft": "Encore à prélever ce mois-ci",
+    "chartTitle": "Ce mois et les cinq suivants",
+    "chartHint": "Touchez une barre pour voir le montant.",
+    "series": {
+      "tickets": "Tickets",
+      "expected": "Abonnements"
+    }
+  }
+}

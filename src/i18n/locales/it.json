@@ -1,0 +1,490 @@
+{
+  "common": {
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "save": "Salva",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "back": "Indietro",
+    "search": "Cerca",
+    "name": "Nome",
+    "concept": "Descrizione",
+    "price": "Importo",
+    "date": "Data",
+    "currency": "Valuta",
+    "category": "Categoria",
+    "color": "Colore",
+    "total": "Totale",
+    "notes": "Note",
+    "notesOptional": "Note (facoltativo)",
+    "imageOptional": "Immagine (facoltativo)",
+    "unassigned": "Non assegnato",
+    "working": "Un momento…",
+    "noResults": "Nessun risultato",
+    "noResultsHint": "Prova un'altra ricerca o togli i filtri.",
+    "actionError": "Non è stato possibile salvare la modifica. Riprova.",
+    "imageTooBig": "L'immagine supera i {size} MB. Scegline una più piccola.",
+    "imageError": "Non è stato possibile leggere l'immagine. Provane un'altra."
+  },
+  "app": {
+    "preparing": "Apertura di GestionA",
+    "storageError": "Il browser non permette di salvare dati su questo dispositivo. Esci dalla navigazione privata o controlla i permessi del sito e ricarica la pagina.",
+    "tagline": "Abbonamenti e scontrini",
+    "madeBy": "Sviluppato da",
+    "donate": "Dona su Ko-fi",
+    "lock": "Blocca"
+  },
+  "nav": {
+    "menu": "Menu",
+    "main": "Navigazione principale",
+    "more": "Altro",
+    "skip": "Vai al contenuto",
+    "toggleMenu": "Mostra o nascondi il menu",
+    "overview": "Riepilogo",
+    "subscriptions": "Abbonamenti",
+    "calendar": "Calendario",
+    "tickets": "Scontrini",
+    "methods": "Metodi di pagamento",
+    "settings": "Impostazioni",
+    "short": {
+      "overview": "Riepilogo",
+      "subscriptions": "Abbon.",
+      "calendar": "Calendario",
+      "tickets": "Scontrini"
+    }
+  },
+  "theme": {
+    "useLight": "Usa il tema chiaro",
+    "useDark": "Usa il tema scuro"
+  },
+  "auth": {
+    "pitch": "Sai cosa ti addebiteranno prima che succeda.",
+    "privacy": "I tuoi dati sono cifrati con il tuo PIN e salvati su questo dispositivo. Escono da qui solo se li colleghi."
+  },
+  "login": {
+    "title": "Ciao di nuovo",
+    "description": "Inserisci il PIN per aprire i tuoi dati.",
+    "unlock": "Sblocca",
+    "unlocking": "Sblocco in corso…",
+    "forgot": "Ho dimenticato il PIN"
+  },
+  "register": {
+    "title": "Crea il tuo PIN",
+    "description": "Sono 6 numeri. Ti serviranno per aprire GestionA su questo dispositivo.",
+    "submit": "Crea il PIN ed entra",
+    "warning": "Non salviamo il tuo PIN da nessuna parte. Nelle Impostazioni puoi aggiungere una domanda di recupero.",
+    "existingTitle": "Usi già GestionA?",
+    "existingDescription": "Porta qui i dati di un altro dispositivo e continua con lo stesso PIN.",
+    "fromDropbox": "Prendi da Dropbox",
+    "fromDrive": "Prendi da Google Drive"
+  },
+  "pin": {
+    "label": "PIN di 6 numeri",
+    "new": "Nuovo PIN",
+    "repeat": "Ripeti il PIN",
+    "current": "PIN attuale",
+    "sixDigits": "Il PIN deve avere 6 numeri.",
+    "mismatch": "I due PIN non coincidono.",
+    "wrong": "Questo PIN non è corretto.",
+    "wrongCurrent": "Il PIN attuale non è corretto.",
+    "sameAsOld": "Il nuovo PIN è uguale a quello attuale.",
+    "saveError": "Non è stato possibile salvare il PIN. Riprova.",
+    "changeTitle": "Cambia il PIN",
+    "changed": "PIN cambiato."
+  },
+  "recovery": {
+    "accessTitle": "Recupera l'accesso",
+    "accessDescription": "Rispondi alla tua domanda e scegli un nuovo PIN.",
+    "submit": "Cambia il PIN ed entra",
+    "wrongAnswer": "La risposta non è corretta.",
+    "notConfigured": "Non hai impostato una domanda di recupero su questo dispositivo. Senza il PIN non si possono aprire i dati.",
+    "title": "Domanda di recupero",
+    "description": "Se dimentichi il PIN, la risposta ti permette di sceglierne uno nuovo. Usa qualcosa che nessun altro possa indovinare.",
+    "question": "Domanda",
+    "choose": "Scegli una domanda",
+    "customQuestion": "La tua domanda",
+    "answer": "Risposta",
+    "incomplete": "Inserisci il PIN, scegli una domanda e dai una risposta di almeno 3 lettere.",
+    "saved": "Domanda di recupero salvata.",
+    "save": "Salva la domanda",
+    "questions": {
+      "first-school": "Come si chiamava la tua prima scuola?",
+      "first-pet": "Come si chiamava il tuo primo animale?",
+      "birth-city": "In quale città sei nato/a?",
+      "custom": "Scrivere una mia domanda"
+    }
+  },
+  "vault": {
+    "error": "Non è stato possibile aprire i tuoi dati.",
+    "errorHint": "Ricarica la pagina. Se non cambia nulla, non cancellare i dati del browser: potresti perderli.",
+    "loading": "Apertura dei tuoi dati…"
+  },
+  "backup": {
+    "title": "Invia a un altro dispositivo",
+    "description": "Manda una copia cifrata con AirDrop, WhatsApp, e-mail o USB e aprila sull'altro dispositivo con il tuo PIN. È una copia singola, non si aggiorna da sola.",
+    "send": "Invia una copia",
+    "sent": "Copia inviata. Sull'altro dispositivo scegli «Apri una copia».",
+    "download": "Scarica una copia",
+    "downloaded": "Copia scaricata. Si apre solo con il tuo PIN.",
+    "openCopy": "Apri una copia",
+    "restored": "Copia aperta.",
+    "tooBig": "Il file è troppo grande per essere una copia di GestionA.",
+    "needsUnlock": "Sblocca GestionA e riprova.",
+    "unrecognized": "Questo file non è una copia di GestionA.",
+    "wrongPin": "Il PIN non apre questa copia.",
+    "damaged": "La copia è danneggiata e non si può aprire."
+  },
+  "restore": {
+    "title": "Apri i tuoi dati",
+    "description": "Inserisci il PIN che usavi sull'altro dispositivo.",
+    "replaceWarning": "I dati di questa copia sostituiranno quelli di questo dispositivo. Inserisci il PIN della copia per continuare.",
+    "pin": "PIN della copia",
+    "replace": "Sostituisci i miei dati",
+    "open": "Apri i miei dati"
+  },
+  "sync": {
+    "link": "Collega un dispositivo",
+    "syncing": "Sincronizzazione…",
+    "tapToResume": "Riprendi la sincronizzazione",
+    "pending": "Ci sono modifiche da caricare",
+    "upToDate": "Tutto aggiornato",
+    "paused": "In pausa finché non la riprendi",
+    "last": "Ultima volta: {when}",
+    "now": "Sincronizza ora",
+    "resume": "Riprendi",
+    "disconnect": "Scollega",
+    "offline": "Nessuna connessione. Si sincronizzerà quando torna.",
+    "error": "Non è stato possibile sincronizzare. Riprova.",
+    "otherVault": "Qui ci sono dati di un altro PIN o di un'altra installazione di GestionA."
+  },
+  "dropbox": {
+    "description": "Accedi una volta su ogni dispositivo e le modifiche viaggiano da sole. Dropbox riceve solo dati cifrati.",
+    "connect": "Collega Dropbox",
+    "deleteCopy": "Elimina la copia di Dropbox",
+    "deleteTitle": "Eliminare la copia di Dropbox?",
+    "denied": "L'accesso a Dropbox non è stato completato.",
+    "expired": "La sessione di Dropbox è scaduta. Premi «Riprendi».",
+    "requestError": "Dropbox non risponde. Riprova tra un po'.",
+    "noVault": "Non ci sono dati di GestionA in questo account Dropbox.",
+    "firstDevice": "Dropbox è collegato. Crea il tuo PIN e i tuoi dati verranno salvati lì in automatico."
+  },
+  "drive": {
+    "description": "Accedi una volta su ogni dispositivo e le modifiche viaggiano da sole. Google riceve solo dati cifrati.",
+    "connect": "Collega Google Drive",
+    "deleteCopy": "Elimina la copia di Drive",
+    "deleteTitle": "Eliminare la copia di Google Drive?",
+    "deleteDescription": "I dati di questo dispositivo restano. Gli altri tuoi dispositivi non riceveranno più le modifiche.",
+    "loadError": "Non è stato possibile caricare Google. Controlla la connessione o il blocco degli annunci.",
+    "denied": "L'accesso a Google non è stato completato.",
+    "scopeMissing": "Manca il permesso di Google Drive. Collegati di nuovo e spunta la casella.",
+    "expired": "La sessione di Google è scaduta. Premi «Riprendi».",
+    "requestError": "Google Drive non risponde. Riprova tra un po'.",
+    "noVault": "Non ci sono dati di GestionA in questo account Google."
+  },
+  "guide": {
+    "button": "Come si fa",
+    "title": "Collega il tuo {service}",
+    "needed": "Ti serve una chiave gratuita di {service}. Si crea una volta sola e vale per tutti i tuoi dispositivi.",
+    "optional": "Non serve: questo sito ha già una chiave e basta premere «Collega». Segui questi passaggi solo se preferisci usare la tua.",
+    "openPage": "Apri la pagina",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "show": "Mostra",
+    "hide": "Nascondi",
+    "save": "Salva e collega",
+    "remove": "Togli la mia chiave",
+    "otherDevices": "Sugli altri dispositivi incolla questa stessa chiave. Se ne crei un'altra, non vedranno gli stessi dati.",
+    "dropbox": {
+      "key": "App key",
+      "s1": "Accedi a Dropbox con il tuo account e inizia a creare un'app.",
+      "s2": "Scegli «Scoped access» e poi «App folder». Dalle il nome che vuoi e premi «Create app».",
+      "s3": "Nella scheda «Permissions», spunta queste quattro caselle e premi «Submit».",
+      "s4": "Nella scheda «Settings», cerca «Redirect URIs», incolla questo indirizzo e premi «Add».",
+      "s5": "Nella stessa scheda, copia la «App key» e incollala qui sotto. La «App secret» non serve: non condividerla.",
+      "note": "GestionA vede solo la propria cartella di Dropbox, e ciò che vi salva è cifrato.",
+      "badKey": "Non sembra una App key. Contiene solo lettere e numeri, senza spazi."
+    },
+    "drive": {
+      "key": "ID client Google",
+      "s1": "Accedi a Google Cloud con il tuo account e crea un progetto. Va bene qualsiasi nome.",
+      "s2": "Con quel progetto selezionato, attiva l'API di Google Drive.",
+      "s3": "Compila ciò che chiede la schermata di consenso, scegli il pubblico «Esterno» e aggiungi la tua email in «Utenti di test».",
+      "s4": "Crea un client di tipo «Applicazione web» e incolla questo indirizzo in «Origini JavaScript autorizzate».",
+      "s5": "Copia l'«ID client» che ti dà Google e incollalo qui sotto.",
+      "note": "Se Google avvisa che l'app non è verificata, è la tua: puoi continuare. Se compare «origin_mismatch», controlla l'indirizzo del passaggio 4 e aspetta qualche minuto.",
+      "badKey": "Non sembra un ID client. Finisce con .apps.googleusercontent.com."
+    }
+  },
+  "file": {
+    "title": "File sincronizzato",
+    "description": "Tieni un file cifrato in una cartella di iCloud, Dropbox o OneDrive. GestionA lo aggiorna e l'altro computer apre lo stesso file.",
+    "unsupported": "Questo browser non permette di collegare file. Funziona con Chrome ed Edge su computer.",
+    "create": "Crea un file",
+    "open": "Aprine uno esistente",
+    "missing": "Il file non si trova. Scollegalo e sceglilo di nuovo.",
+    "denied": "Il browser non ha il permesso di usare il file.",
+    "openError": "Non è stato possibile aprire il file."
+  },
+  "settings": {
+    "language": "Lingua",
+    "languageError": "Non è stato possibile caricare questa lingua. Controlla la connessione.",
+    "preferences": "Preferenze",
+    "currency": "Valuta principale",
+    "currencyHelp": "Totali, budget e grafici usano questa valuta. Gli importi in altre valute non vengono convertiti.",
+    "autoLock": "Blocco automatico",
+    "autoLockHelp": "Chiede di nuovo il PIN dopo un po' che non usi GestionA.",
+    "minutes": {
+      "one": "{count} minuto",
+      "other": "{count} minuti"
+    },
+    "never": "Mai",
+    "about": "Informazioni su GestionA",
+    "aboutText": "GestionA è gratis. Se ti è utile, puoi offrire un caffè al suo autore.",
+    "tabs": {
+      "general": "Generale",
+      "sync": "Collega",
+      "security": "Sicurezza"
+    }
+  },
+  "install": {
+    "title": "Installa come app",
+    "description": "Aprila dalla schermata Home, anche senza connessione.",
+    "action": "Installa GestionA",
+    "done": "GestionA è già installata.",
+    "ios": "iPhone o iPad: in Safari tocca Condividi e «Aggiungi alla schermata Home».",
+    "android": "Android o computer: nel menu del browser scegli «Installa app»."
+  },
+  "clear": {
+    "title": "Elimina i dati di questo dispositivo",
+    "description": "Cancella il PIN, gli abbonamenti e gli scontrini salvati qui. Le copie su Drive o nei tuoi file non vengono toccate.",
+    "action": "Elimina tutto",
+    "confirmTitle": "Eliminare tutto da questo dispositivo?",
+    "confirmDescription": "Non si può annullare. Senza una copia perderai i dati."
+  },
+  "palette": {
+    "title": "Cerca in GestionA",
+    "placeholder": "Cerca un abbonamento, uno scontrino o un'azione",
+    "empty": "Nessun risultato per «{query}»."
+  },
+  "reminder": {
+    "add": "Promemoria nel mio calendario",
+    "addAll": "Porta nel mio calendario",
+    "title": "{name}: addebito di {price}",
+    "trialTitle": "{name}: fine della prova, addebito di {price}"
+  },
+  "categories": {
+    "entertainment": "Intrattenimento",
+    "music": "Musica",
+    "cloud": "Cloud",
+    "games": "Videogiochi",
+    "shopping": "Acquisti",
+    "productivity": "Produttività",
+    "education": "Istruzione",
+    "social": "Social network",
+    "communication": "Comunicazione",
+    "payments": "Pagamenti",
+    "privacy": "Privacy",
+    "other": "Altra"
+  },
+  "cycles": {
+    "weekly": "Settimanale",
+    "monthly": "Mensile",
+    "quarterly": "Trimestrale",
+    "semiannual": "Semestrale",
+    "yearly": "Annuale",
+    "custom": "Personalizzata",
+    "units": {
+      "weeks": "settimane",
+      "months": "mesi",
+      "years": "anni"
+    },
+    "every": {
+      "weeks": {
+        "one": "Ogni settimana",
+        "other": "Ogni {count} settimane"
+      },
+      "months": {
+        "one": "Ogni mese",
+        "other": "Ogni {count} mesi"
+      },
+      "years": {
+        "one": "Ogni anno",
+        "other": "Ogni {count} anni"
+      }
+    }
+  },
+  "subs": {
+    "add": "Aggiungi abbonamento",
+    "active": {
+      "one": "{count} attivo",
+      "other": "{count} attivi"
+    },
+    "search": "Cerca abbonamento",
+    "anyCycle": "Qualsiasi frequenza",
+    "cycle": "Frequenza",
+    "sort": "Ordina per",
+    "sortBy": {
+      "date": "Prossimo addebito",
+      "price": "Più cari",
+      "name": "Nome"
+    },
+    "options": "Opzioni di {name}",
+    "pause": "Metti in pausa",
+    "resume": "Riprendi",
+    "paused": "In pausa, non conta nei totali",
+    "pausedTitle": "In pausa",
+    "perYear": "{amount} all'anno",
+    "renews": "Si rinnova {when}",
+    "trialEnds": "La prova finisce {when}",
+    "empty": "Ancora nessun abbonamento",
+    "emptyHint": "Aggiungi il primo e vedrai quanto paghi al mese e in che giorno.",
+    "editTitle": "Modifica abbonamento",
+    "catalogHint": "Scegli un servizio o creane uno tuo.",
+    "formHint": "Inserisci l'importo e la data del prossimo addebito.",
+    "searchService": "Cerca un servizio",
+    "customService": "Altro servizio",
+    "backToCatalog": "Torna ai servizi",
+    "repeatEvery": "Si ripete ogni",
+    "nextCharge": "Prossimo addebito",
+    "firstCharge": "Fine della prova e primo addebito",
+    "trial": "Sono nel periodo di prova",
+    "invalid": "Inserisci un nome, un importo maggiore di zero e una data.",
+    "deleteTitle": "Eliminare {name}?",
+    "deleteDescription": "Non comparirà più nelle previsioni. Gli addebiti già registrati restano."
+  },
+  "budget": {
+    "title": "Budget mensile",
+    "description": "Imposta un limite e vedi quanto resta ogni mese.",
+    "amount": "Limite al mese ({currency})",
+    "set": "Imposta un budget",
+    "edit": "Cambia budget",
+    "remove": "Togli",
+    "of": "{spent} di un budget di {budget}",
+    "left": "Restano {amount} di {budget}",
+    "over": "{amount} oltre il budget di {budget}"
+  },
+  "overview": {
+    "month": "Previsione di {month}",
+    "spentAndLeft": "{spent} già addebitati, {left} ancora da addebitare",
+    "average": "Media al mese",
+    "yearly": "All'anno",
+    "excluded": {
+      "one": "{count} abbonamento in un'altra valuta non è sommato a questi totali in {currency}.",
+      "other": "{count} abbonamenti in altre valute non sono sommati a questi totali in {currency}."
+    },
+    "upcoming": "Prossimi 30 giorni",
+    "noUpcoming": "Nessun addebito nei prossimi 30 giorni.",
+    "openCalendar": "Vedi il calendario",
+    "categories": "Media mensile per categoria",
+    "empty": "Comincia dal tuo primo abbonamento"
+  },
+  "calendar": {
+    "description": "In che giorno viene addebitato ogni abbonamento.",
+    "today": "Oggi",
+    "previous": "Mese precedente",
+    "next": "Mese successivo",
+    "wholeMonth": "Addebiti del mese",
+    "showAll": "Vedi tutto il mese",
+    "recorded": "Addebitato",
+    "expected": "Previsto",
+    "empty": "Questo mese non ci sono addebiti."
+  },
+  "chart": {
+    "title": {
+      "one": "Spesa di questo mese",
+      "other": "Spesa degli ultimi {count} mesi"
+    },
+    "period": "Periodo",
+    "months": {
+      "one": "{count} mese",
+      "other": "{count} mesi"
+    },
+    "current": "Questo periodo",
+    "previous": "Periodo precedente",
+    "less": "{percent}% in meno rispetto al periodo precedente",
+    "more": "{percent}% in più rispetto al periodo precedente",
+    "noComparison": "Non c'è ancora un periodo precedente da confrontare.",
+    "add": "Aggiungi addebito",
+    "addDescription": "Per un pagamento che non è stato registrato da solo.",
+    "link": "Abbonamento",
+    "invalid": "Inserisci una descrizione e un importo maggiore di zero.",
+    "futureDate": "La data non può essere successiva a oggi.",
+    "history": "Storico degli addebiti ({count})",
+    "noHistory": "Gli addebiti compariranno qui man mano che arrivano le date.",
+    "manual": "aggiunto a mano",
+    "deleteOne": "Elimina l'addebito di {name}",
+    "deleteDescription": "L'addebito di {amount} del {date} sarà tolto dallo storico."
+  },
+  "tickets": {
+    "add": "Aggiungi scontrino",
+    "search": "Cerca scontrino o negozio",
+    "anyCategory": "Tutte le categorie",
+    "summary": {
+      "one": "{count} scontrino, {total}",
+      "other": "{count} scontrini, {total}"
+    },
+    "empty": "Ancora nessuno scontrino",
+    "emptyHint": "Fotografa uno scontrino e lo avrai a portata di mano per resi e garanzie.",
+    "editTitle": "Modifica scontrino",
+    "formHint": "La foto viene salvata cifrata insieme a importo e data.",
+    "photo": "Foto dello scontrino",
+    "photoHint": "Scatta una foto o scegli un'immagine",
+    "changePhoto": "Cambia foto",
+    "photoRequired": "Aggiungi una foto dello scontrino.",
+    "invalid": "Inserisci una descrizione e un importo.",
+    "store": "Negozio",
+    "storeOptional": "Negozio (facoltativo)",
+    "addressOptional": "Indirizzo (facoltativo)",
+    "addLocation": "Aggiungi la mia posizione",
+    "removeLocation": "Togli la posizione",
+    "locationError": "Non è stato possibile ottenere la tua posizione. Controlla il permesso del browser.",
+    "map": "Mappa del negozio",
+    "mapHelp": "Trascina la mappa, tocca un punto o usa le frecce per posizionare il negozio.",
+    "newCategory": "Nuova categoria",
+    "createCategory": "Crea categoria",
+    "deleteTitle": "Eliminare lo scontrino {name}?",
+    "deleteDescription": "Verranno eliminate anche la foto e le note.",
+    "categories": {
+      "food": "Alimentari",
+      "home": "Casa",
+      "tech": "Tecnologia",
+      "clothes": "Abbigliamento",
+      "health": "Salute",
+      "other": "Altro"
+    }
+  },
+  "methods": {
+    "one": "Metodo di pagamento",
+    "description": "Assegnali ad abbonamenti e scontrini per vedere quanto passa da ognuno.",
+    "add": "Aggiungi metodo",
+    "editTitle": "Modifica metodo di pagamento",
+    "empty": "Ancora nessun metodo di pagamento",
+    "emptyHint": "Aggiungi una carta o un conto per sapere cosa viene addebitato su ognuno. Non chiediamo mai il numero completo.",
+    "formHint": "Basta un nome che riconosci.",
+    "type": "Tipo",
+    "types": {
+      "card": "Carta",
+      "bank": "Conto bancario",
+      "wallet": "Portafoglio digitale",
+      "cash": "Contanti",
+      "other": "Altro"
+    },
+    "last4": "Ultimi 4 numeri",
+    "last4Invalid": "Inserisci gli ultimi 4 numeri o lascia il campo vuoto.",
+    "nameRequired": "Inserisci un nome.",
+    "linked": {
+      "one": "{count} abbonamento",
+      "other": "{count} abbonamenti"
+    },
+    "deleteTitle": "Eliminare {name}?",
+    "deleteDescription": "Abbonamenti e scontrini restano, ma senza metodo di pagamento.",
+    "ticketTotal": "Totale scontrini",
+    "monthLeft": "Da addebitare questo mese",
+    "chartTitle": "Questo mese e i cinque successivi",
+    "chartHint": "Tocca una barra per vedere l'importo.",
+    "series": {
+      "tickets": "Scontrini",
+      "expected": "Abbonamenti"
+    }
+  }
+}

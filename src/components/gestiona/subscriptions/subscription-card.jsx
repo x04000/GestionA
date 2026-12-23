@@ -1,7 +1,13 @@
-import { useState } from "react";
-import { CalendarClock, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import {
+  CalendarPlus,
+  MoreHorizontal,
+  Pause,
+  Pencil,
+  Play,
+  Trash2,
+} from "lucide-react";
+import { useI18n } from "../../../i18n/use-i18n";
 import { Button } from "../../ui/button";
-import { Badge } from "../../ui/badge";
 import { Card } from "../../ui/card";
 import {
   DropdownMenu,
@@ -9,32 +15,46 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
-import { cycleLabels } from "./catalog";
-import { formatDate, formatMoney } from "./format";
+import { downloadReminders } from "../libs/ics";
+import { localDateKey, monthlyEquivalent } from "./billing";
 import BrandLogo from "./brand-logo";
+import { categoryName } from "./catalog";
 
-export default function SubscriptionCard({ subscription, onEdit, onDelete }) {
-  const [confirming, setConfirming] = useState(false);
+function cycleName(t, { cycle, customInterval, customUnit }) {
+  return cycle === "custom"
+    ? t(`cycles.every.${customUnit ?? "months"}`, {
+        count: Number(customInterval) || 2,
+      })
+    : t(`cycles.${cycle ?? "monthly"}`);
+}
+
+export default function SubscriptionCard({
+  subscription,
+  onEdit,
+  onDelete,
+  onTogglePause,
+}) {
+  const i18n = useI18n();
+  const { t, money, date, relativeDay } = i18n;
+  const { paused, trial, nextCharge, currency } = subscription;
   const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const renewsToday = subscription.nextCharge === today;
+  const tomorrow = localDateKey(
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1),
+  );
+  const soon = !paused && nextCharge <= tomorrow;
 
   return (
     <Card
-      className={`gap-4 p-5 transition-shadow hover:shadow-md ${
-        renewsToday
-          ? "border-2 border-slate-600/80 ring-1 ring-slate-600/25 dark:border-slate-300/80 dark:ring-slate-300/20"
-          : ""
-      }`}
+      className={`gap-4 p-4 sm:p-5 ${soon ? "ring-2 ring-primary" : ""} ${paused ? "bg-transparent" : ""}`}
     >
       <div className="flex items-start gap-3">
         <BrandLogo subscription={subscription} />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-heading font-semibold">
+          <h3 className="truncate font-heading text-base font-semibold">
             {subscription.name}
           </h3>
-          <p className="mt-0.5 truncate text-xs text-muted-foreground">
-            {subscription.category || "Personalizada"}
+          <p className="truncate text-sm text-muted-foreground">
+            {categoryName(t, subscription.category)}
           </p>
         </div>
         <DropdownMenu>
@@ -42,71 +62,70 @@ export default function SubscriptionCard({ subscription, onEdit, onDelete }) {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label={`Opciones de ${subscription.name}`}
+              aria-label={t("subs.options", { name: subscription.name })}
             >
-              <MoreHorizontal />
+              <MoreHorizontal aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" className="w-auto">
             <DropdownMenuItem onClick={() => onEdit(subscription)}>
-              <Pencil />
-              Editar
+              <Pencil aria-hidden="true" />
+              {t("common.edit")}
+            </DropdownMenuItem>
+            {!paused && (
+              <DropdownMenuItem
+                onClick={() => downloadReminders([subscription], i18n)}
+              >
+                <CalendarPlus aria-hidden="true" />
+                {t("reminder.add")}
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuItem onClick={() => onTogglePause(subscription)}>
+              {paused ? (
+                <Play aria-hidden="true" />
+              ) : (
+                <Pause aria-hidden="true" />
+              )}
+              {t(paused ? "subs.resume" : "subs.pause")}
             </DropdownMenuItem>
             <DropdownMenuItem
               variant="destructive"
-              onClick={() => setConfirming(true)}
+              onClick={() => onDelete(subscription)}
             >
-              <Trash2 />
-              Eliminar
+              <Trash2 aria-hidden="true" />
+              {t("common.delete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="flex items-end justify-between gap-2">
-        <div>
-          <p className="font-heading text-2xl font-semibold tabular-nums">
-            {formatMoney(subscription.price, subscription.currency)}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {cycleLabels[subscription.cycle] ?? "Mensual"}
-          </p>
-        </div>
-        <Badge
-          variant="muted"
-          className={`gap-1.5 font-normal ${
-            renewsToday ? "border-slate-500/50 text-slate-700 dark:text-slate-200" : ""
-          }`}
-        >
-          <CalendarClock className="size-3.5" />
-          {renewsToday ? "Hoy · " : ""}
-          {formatDate(subscription.nextCharge)}
-        </Badge>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <p className="font-heading text-2xl font-semibold tabular-nums">
+          {money(subscription.price, currency)}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {cycleName(t, subscription)}
+          {subscription.cycle !== "yearly" &&
+            ` · ${t("subs.perYear", { amount: money(monthlyEquivalent(subscription) * 12, currency) })}`}
+        </p>
       </div>
+      <p className="border-t pt-3 text-sm">
+        {paused ? (
+          <span className="text-muted-foreground">{t("subs.paused")}</span>
+        ) : (
+          <>
+            <span className={soon || trial ? "font-medium text-primary" : ""}>
+              {trial
+                ? t("subs.trialEnds", { when: relativeDay(nextCharge) })
+                : t("subs.renews", { when: relativeDay(nextCharge) })}
+            </span>
+            <span className="text-muted-foreground"> · {date(nextCharge)}</span>
+          </>
+        )}
+      </p>
       {subscription.notes && (
-        <p className="truncate border-t pt-3 text-xs text-muted-foreground">
+        <p className="line-clamp-2 text-sm text-muted-foreground">
           {subscription.notes}
         </p>
-      )}
-      {confirming && (
-        <div className="flex items-center justify-between gap-2 rounded-lg bg-destructive/5 p-3">
-          <span className="text-xs">¿Eliminar esta suscripción?</span>
-          <div className="flex gap-1">
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setConfirming(false)}
-            >
-              No
-            </Button>
-            <Button
-              size="sm"
-              variant="destructive"
-              onClick={() => onDelete(subscription.id)}
-            >
-              Eliminar
-            </Button>
-          </div>
-        </div>
       )}
     </Card>
   );

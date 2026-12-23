@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
-import { Download, WifiOff } from "lucide-react";
+import { Download } from "lucide-react";
+import { useI18n } from "../../../i18n/use-i18n";
 import { Button } from "../../ui/button";
+import SettingsSection from "./settings-section";
 
 export default function PwaInstallCard() {
+  const { t } = useI18n();
   const [installPrompt, setInstallPrompt] = useState(
     () => window.gestionaInstallPrompt ?? null,
   );
-  const [installed, setInstalled] = useState(false);
+  const [installed, setInstalled] = useState(
+    () => window.matchMedia("(display-mode: standalone)").matches,
+  );
   useEffect(() => {
     const capture = () =>
       setInstallPrompt(window.gestionaInstallPrompt ?? null);
@@ -28,31 +33,23 @@ export default function PwaInstallCard() {
     setInstallPrompt(null);
   };
   return (
-    <section className="grid w-full gap-3 rounded-2xl border bg-card p-5 sm:p-6">
-      <div className="flex items-start gap-3">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <Download className="size-5" />
-        </span>
-        <div>
-          <h3 className="font-heading font-semibold">GestionA en tu móvil</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Instálala en la pantalla de inicio y úsala sin conexión.
-          </p>
-        </div>
-      </div>
+    <SettingsSection
+      title={t("install.title")}
+      description={t("install.description")}
+    >
       {installPrompt ? (
-        <Button className="w-fit gap-2" onClick={install}>
-          <Download className="size-4" />
-          Instalar GestionA
+        <Button className="w-fit" onClick={install}>
+          <Download aria-hidden="true" />
+          {t("install.action")}
         </Button>
+      ) : installed ? (
+        <p className="text-sm">{t("install.done")}</p>
       ) : (
-        <p className="flex items-start gap-2 text-xs text-muted-foreground">
-          <WifiOff className="size-4 shrink-0" />
-          {installed
-            ? "GestionA ya está instalada."
-            : "iPhone: Compartir → Añadir a pantalla de inicio. Android: menú del navegador → Instalar aplicación."}
-        </p>
+        <ul className="grid gap-1 text-sm">
+          <li>{t("install.ios")}</li>
+          <li>{t("install.android")}</li>
+        </ul>
       )}
-    </section>
+    </SettingsSection>
   );
 }
