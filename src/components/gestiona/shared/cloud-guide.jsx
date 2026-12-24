@@ -12,6 +12,7 @@ import {
 } from "../../ui/dialog";
 import { Input } from "../../ui/input";
 import { Label } from "../../ui/label";
+import { redirectUri } from "../libs/dropbox";
 import { hasBuiltInKey, isValidKey } from "../libs/cloud-keys";
 
 const GOOGLE_CONSOLE = "https://console.cloud.google.com";
@@ -19,7 +20,7 @@ const guides = {
   dropbox: {
     title: "Dropbox",
     // Dropbox wants the final slash and Google rejects it.
-    address: () => `${window.location.origin}/`,
+    address: redirectUri,
     placeholder: "a1b2c3d4e5f6g7h",
     steps: [
       { id: "s1", link: "https://www.dropbox.com/developers/apps/create" },

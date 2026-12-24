@@ -21,7 +21,8 @@ const base64Url = (bytes) =>
     .replaceAll("/", "_")
     .replaceAll("=", "");
 const randomText = () => base64Url(crypto.getRandomValues(new Uint8Array(48)));
-const redirectUri = () => `${window.location.origin}/`;
+/** Address of the app, with its folder if it has one and a final slash. */
+export const redirectUri = () => new URL(".", window.location.href).href;
 
 const failure = (key, code) =>
   Object.assign(new Error(translate(key)), { code });

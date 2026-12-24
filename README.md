@@ -66,6 +66,15 @@ GestionA solo ve su propia carpeta en cada servicio. La sesión de Dropbox dura 
 
 Si Google muestra `origin_mismatch`, la dirección autorizada no coincide con la del navegador (protocolo, dominio y puerto).
 
+## Publicar en GitHub Pages
+
+1. En el repositorio, abre **Settings > Pages** y en **Source** elige **GitHub Actions**.
+2. Sube los cambios a `main`. El flujo de `.github/workflows/pages.yml` compila la web y la publica en cada subida; también se puede lanzar a mano en la pestaña **Actions**.
+
+La dirección es `https://USUARIO.github.io/REPOSITORIO/`. Para que cualquiera conecte Dropbox o Google Drive sin crear su clave, añade `VITE_DROPBOX_APP_KEY` y `VITE_GOOGLE_CLIENT_ID` en **Settings > Secrets and variables > Actions > Variables**.
+
+En Dropbox autoriza la dirección completa (`https://USUARIO.github.io/REPOSITORIO/`) y en Google solo el dominio (`https://USUARIO.github.io`).
+
 ## Privacidad
 
 Los datos se cifran con AES-GCM y salen del dispositivo solo cuando se vinculan. Hay dos peticiones externas más: los iconos de los servicios conocidos se piden a Google por su dominio, y el mapa de un ticket carga imágenes de OpenStreetMap.

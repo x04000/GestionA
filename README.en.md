@@ -66,6 +66,15 @@ GestionA only sees its own folder in each service. The Dropbox session lasts unt
 
 If Google shows `origin_mismatch`, the authorized address does not match the one in the browser (protocol, domain and port).
 
+## Publishing on GitHub Pages
+
+1. In the repository, open **Settings > Pages** and choose **GitHub Actions** as the **Source**.
+2. Push to `main`. The workflow in `.github/workflows/pages.yml` builds the site and publishes it on every push; you can also run it by hand from the **Actions** tab.
+
+The address is `https://USER.github.io/REPOSITORY/`. To let anyone connect Dropbox or Google Drive without creating a key, add `VITE_DROPBOX_APP_KEY` and `VITE_GOOGLE_CLIENT_ID` in **Settings > Secrets and variables > Actions > Variables**.
+
+In Dropbox, authorize the full address (`https://USER.github.io/REPOSITORY/`); in Google, only the domain (`https://USER.github.io`).
+
 ## Privacy
 
 Data is encrypted with AES-GCM and only leaves the device when you link it. There are two other external requests: icons of known services are requested from Google by domain, and a receipt's map loads images from OpenStreetMap.

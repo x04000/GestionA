@@ -1,17 +1,18 @@
-const CACHE_NAME = "gestiona-shell-v5";
+const CACHE_NAME = "gestiona-shell-v6";
+// Paths are relative to this file, which may live in a subfolder.
 const CORE_FILES = [
-  "/",
-  "/index.html",
-  "/manifest.webmanifest",
-  "/icons/app-icon-192.png",
-  "/icons/app-icon-512.png",
-  "/brands/netflix.svg",
-  "/brands/spotify.svg",
-  "/brands/youtube.svg",
-  "/brands/disney-plus.svg",
-  "/brands/icloud.svg",
-  "/brands/playstation.svg",
-  "/brands/prime-video.svg",
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/app-icon-192.png",
+  "./icons/app-icon-512.png",
+  "./brands/netflix.svg",
+  "./brands/spotify.svg",
+  "./brands/youtube.svg",
+  "./brands/disney-plus.svg",
+  "./brands/icloud.svg",
+  "./brands/playstation.svg",
+  "./brands/prime-video.svg",
 ];
 
 self.addEventListener("install", (event) => {
@@ -19,12 +20,12 @@ self.addEventListener("install", (event) => {
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       await Promise.allSettled(CORE_FILES.map((path) => cache.add(path)));
-      const response = await fetch("/index.html");
+      const response = await fetch("./index.html");
       if (response.ok) {
-        await cache.put("/index.html", response.clone());
+        await cache.put("./index.html", response.clone());
         const html = await response.text();
         const assets = [
-          ...html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g),
+          ...html.matchAll(/(?:src|href)="(\.\/assets\/[^"?#]+)"/g),
         ].map((match) => match[1]);
         await Promise.allSettled(
           assets.map(async (asset) => {
@@ -34,8 +35,8 @@ self.addEventListener("install", (event) => {
             if (asset.endsWith(".css")) {
               const css = await assetResponse.text();
               const fonts = [
-                ...css.matchAll(/url\(["']?(\/assets\/[^)"']+)["']?\)/g),
-              ].map((match) => match[1]);
+                ...css.matchAll(/url\(["']?([^)"']+\.woff2)["']?\)/g),
+              ].map((match) => new URL(match[1], assetResponse.url).href);
               await Promise.allSettled(
                 fonts.map(async (font) => {
                   const fontResponse = await fetch(font);
@@ -86,10 +87,10 @@ self.addEventListener("message", (event) => {
 async function loadPage(request, cache) {
   try {
     const response = await fetch(request);
-    if (response.ok) await cache.put("/index.html", response.clone());
+    if (response.ok) await cache.put("./index.html", response.clone());
     return response;
   } catch {
-    return (await cache.match("/index.html")) || Response.error();
+    return (await cache.match("./index.html")) || Response.error();
   }
 }
 

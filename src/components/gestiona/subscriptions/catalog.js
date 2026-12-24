@@ -51,7 +51,7 @@ const service = (id, name, category, color, domain, icon, logo) => ({
   color,
   domain,
   icon,
-  logo: logo && `/brands/${logo}.svg`,
+  logo: logo && `${import.meta.env.BASE_URL}brands/${logo}.svg`,
 });
 
 export const subscriptionCatalog = [

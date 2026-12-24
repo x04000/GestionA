@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative, so the same build works at a domain root or in a subfolder.
+  base: "./",
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),

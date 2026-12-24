@@ -24,7 +24,9 @@ loadInitialLanguage().then((initial) => {
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
-      await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.register(
+        `${import.meta.env.BASE_URL}sw.js`,
+      );
       const { active } = await navigator.serviceWorker.ready;
       // The first visit loads its language file before the worker controls the page.
       active.postMessage({
@@ -32,7 +34,9 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
         urls: performance
           .getEntriesByType("resource")
           .map((entry) => entry.name)
-          .filter((url) => url.startsWith(`${location.origin}/assets/`)),
+          .filter((url) =>
+            url.startsWith(new URL("assets/", location.href).href),
+          ),
       });
     } catch (error) {
       console.error("No se pudo activar el modo offline", error);
