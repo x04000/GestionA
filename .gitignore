@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Originales de los logos (GIMP), demasiado grandes para GitHub
+/assets/

@@ -80,3 +80,9 @@ npm run build
 ```
 
 Los textos están en `src/i18n/locales`. Para añadir un idioma, copia `es.json`, tradúcelo y añádelo a la lista `languages` de `src/i18n/core.js`.
+
+## Licencia
+
+GestionA se publica con la [licencia MIT](LICENSE): puedes usarla, modificarla y distribuirla si conservas el aviso de copyright.
+
+Los nombres y logotipos de los servicios que aparecen en la aplicación pertenecen a sus dueños y no están cubiertos por esta licencia.
